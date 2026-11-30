@@ -184,6 +184,7 @@ private:
   // kap. 4.3): TOPSIS nad volnou kapacitou (1 - CBR) * rychlost a oneskorenim v pristupovej vrstve, vid xgDicDecide
   bool m_px = false; //!< xgregorm 2026-11-17: vylepsena predikcia (xgcore::pxGain)
   double m_px_dev = 0.15;
+  bool m_cpm_q = false; // xgregorm: CPM technologiou podla nameranej kvality (802.11p, ak nie je horsie o viac nez margin)
   uint64_t m_px_n[2] = {0, 0}; //!< rozhodnutia s mapou nepouzitou (nesuhlasi) / pouzitou
   bool m_lat_rel = false; //!< xgregorm 2026-11-17: --lat-rel (xgcore::qosRelLat)
   bool m_dic = false;

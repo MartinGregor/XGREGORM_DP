@@ -1,0 +1,48 @@
+diff --git a/../../xgregorm_kod_zaloha/lte-enb-rrc.cc.orig b/model/lte-enb-rrc.cc
+index df4c9658..4ba80c61 100644
+--- a/../../xgregorm_kod_zaloha/lte-enb-rrc.cc.orig
++++ b/model/lte-enb-rrc.cc
+@@ -52,6 +52,13 @@ namespace ns3 {
+ 
+ NS_LOG_COMPONENT_DEFINE ("LteEnbRrc");
+ 
++uint64_t *
++XgLateReconfCompleted ()
++{
++  static uint64_t n[2] = {0, 0};
++  return n;
++}
++
+ ///////////////////////////////////////////
+ // CMAC SAP forwarder
+ ///////////////////////////////////////////
+@@ -1197,6 +1204,14 @@ UeManager::RecvRrcConnectionReconfigurationCompleted (LteRrcSap::RrcConnectionRe
+       }
+       break;
+ 
++    // xgregorm: potvrdenie predoslej rekonfiguracie (napr. pridanie nosica) prislo, ked uz zacalo odovzdanie do inej
++    // bunky; rovnako ako vetvy CONNECTED_NORMALLY a HANDOVER_LEAVING vyssie ho ignorujeme (povodne NS_FATAL_ERROR)
++    case HANDOVER_PREPARATION:
++    case HANDOVER_PATH_SWITCH:
++      XgLateReconfCompleted ()[m_state == HANDOVER_PREPARATION ? 0 : 1]++;
++      NS_LOG_INFO ("xgregorm: ignoring RecvRrcConnectionReconfigurationCompleted in state " << ToString (m_state));
++      break;
++
+     default:
+       NS_FATAL_ERROR ("method unexpected in state " << ToString (m_state));
+       break;
+diff --git a/../../xgregorm_kod_zaloha/lte-enb-rrc.h.orig b/model/lte-enb-rrc.h
+index 60b4a4c9..31f9110e 100644
+--- a/../../xgregorm_kod_zaloha/lte-enb-rrc.h.orig
++++ b/model/lte-enb-rrc.h
+@@ -71,6 +71,10 @@ class Packet;
+  * Manages all the radio bearer information possessed by the ENB RRC for a
+  * single UE.
+  */
++// xgregorm 2026-11-30: pocet neskorych RrcConnectionReconfigurationCompleted (stav UeManager), ktore sa ignoruju
++// namiesto NS_FATAL_ERROR (Acosta, 883 UE, 9 buniek: potvrdenie predoslej rekonfiguracie prislo uz pocas odovzdania)
++uint64_t *XgLateReconfCompleted ();
++
+ class UeManager : public Object
+ {
+   /// allow LtePdcpSpecificLtePdcpSapUser<UeManager> class friend access

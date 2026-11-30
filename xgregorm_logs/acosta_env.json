@@ -1,0 +1,16 @@
+{
+ "out": "acosta_env",
+ "jobs": 1,
+ "seeds": [
+  1,
+  2,
+  3
+ ],
+ "base": "--map city-center --import-dir xgregorm_scenare/acosta --sim-time 60 --warmup 20 --run hybrid --channel urban --security 1 --spat 1 --cpm-share 1.0 --coex 1 --dcc 1 --nr-cr 1 --lte-bw 50 --wifi-bcast-rate 6 --nr-freq 5.885e9 --nr-bw 20 --wifi-rx-min -88 --enb 9 --enb-isd 500 --nr-max-loss 120 --nr-cache-ttl 1 --nr-fading 0 --phones-per-car 2 --phone-kbps 20 --ped-ue 40 --ped-kbps 20 --office-share 0.2 --office-ue 1 --office-kbps 200 --office-wifi-oob -37 --office-wifi-duty 0.3",
+ "configs": {
+  "BEQ": "--clean 1 --init-main 2 --qos-rat 1 --probe-hz 0.5",
+  "BEMIX": "--clean 1 --init-main 2",
+  "BEKH": "--clean 1 --init-main 2 --kh 1 --kh-d1 125 --kh-d2 250 --kh-lthr 0.1",
+  "BEDC": "--clean 1 --init-main 2 --dicart 1 --dic-ctl-hz 2"
+ }
+}

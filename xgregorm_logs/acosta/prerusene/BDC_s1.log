@@ -1,0 +1,181 @@
+Imported scenario xgregorm_scenare/acosta: 883 vehicles, 16 RSU, 1228 buildings, TLS programs as published
+Scenario: src/automotive/examples/xgregorm_BDC_s1/
+  map          : city center, 9 intersections, blocks 171-286 m, 3 lanes per direction, ring road 200 m out (3 lanes, 50 km/h)
+  traffic light: 9 (4-arm intersections only), green 30 s, yellow 3 s
+  gates        : priority (city to bypass connection)
+  traffic      : 883 vehicles (60 ambulances), 120 loops, all start at t=0
+  RSU          : 16
+  buildings    : 357 boxes in the city blocks (--channel urban)
+  preview      : sumo-gui -c src/automotive/examples/xgregorm_BDC_s1/xgregorm_map.sumo.cfg
+
+>>> xgregorm-hybrid
+
+XGREGORM-BUILDINGS,1228
+XGREGORM-DICRATE,W:6e+06,N:3.23505e+07,RB:26
+XGREGORM-COEX,W_MHZ:5900/10,NR_MHZ:5885/20,OVERLAP_MHZ:0,ACLR_DB:30,CCA_ED_DBM:-65
+Sumo: wait for socket: 1s
+Loading configuration ... done.
+***Starting server on port 3405 ***
+Loading net-file from 'src/automotive/examples/xgregorm_BDC_s1/xgregorm_map.net.xml' ... done (26ms).
+Loading additional-files from 'src/automotive/examples/xgregorm_BDC_s1/acosta_vtypes.add.xml' ... done (1ms).
+Loading additional-files from 'src/automotive/examples/xgregorm_BDC_s1/acosta_bus_stops.add.xml' ... done (1ms).
+Loading additional-files from 'src/automotive/examples/xgregorm_BDC_s1/acosta_tls.add.xml' ... done (1ms).
+Loading additional-files from 'src/automotive/examples/xgregorm_BDC_s1/stations.xml' ... done (0ms).
+Loading additional-files from 'src/automotive/examples/xgregorm_BDC_s1/xgregorm_buildings.poly.xml' ... done (3ms).
+Loading done.
+Simulation version 1.18.0 started with time: 0.00.
+INFO-veh253,CAM-SENT:0,DENM-RECEIVED:0
+XGREGORM-VEH,veh253,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh253,P0:0,P1:0,P2:0,P3:0,P4:0,P5:0,P6:0,P7:0,SWITCH:0,PROBE:0,LOADSW:0,DIC:0/0/0
+XGREGORM-GAP,veh253,MIN:-1,MAX:0,LT100:0,GT1000:0
+INFO-veh414,CAM-SENT:0,DENM-RECEIVED:0
+XGREGORM-VEH,veh414,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh414,P0:0,P1:0,P2:0,P3:0,P4:0,P5:0,P6:0,P7:0,SWITCH:0,PROBE:0,LOADSW:0,DIC:0/0/0
+XGREGORM-GAP,veh414,MIN:-1,MAX:0,LT100:0,GT1000:0
+INFO-veh531,CAM-SENT:1,DENM-RECEIVED:0
+XGREGORM-VEH,veh531,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh531,P0:0,P1:0,P2:0,P3:0,P4:0,P5:0,P6:0,P7:0,SWITCH:0,PROBE:0,LOADSW:0,DIC:0/0/0
+XGREGORM-GAP,veh531,MIN:-1,MAX:0,LT100:0,GT1000:0
+  LIVE  time | veh | CONNECTED to infrastructure:   | main technology (sum 100 %):     | as backup:      | load mean (max): 802.11p CBR    NR SL-CBR (est.)  LTE UL PRB
+             |     | 802.11p    NR      LTE         | 802.11p   NR     LTE    none    |  NR     LTE     |
+  LIVE     1 s | 527 |  24.9 %   0.0 %  99.8 %       |  46.7 %  53.3 %   0.0 %   0.0 % |   0.0 %  19.4 % |     17.49 % (61.26)   0.00 % ( 0.00)   2.10 % (15.44)
+INFO-veh532,CAM-SENT:2,DENM-RECEIVED:0
+XGREGORM-VEH,veh532,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh532,P0:0,P1:0,P2:0,P3:0,P4:0,P5:0,P6:0,P7:0,SWITCH:0,PROBE:0,LOADSW:0,DIC:0/0/0
+XGREGORM-GAP,veh532,MIN:300,MAX:300,LT100:0,GT1000:0
+INFO-veh56,CAM-SENT:3,DENM-RECEIVED:0
+XGREGORM-VEH,veh56,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh56,P0:0,P1:0,P2:0,P3:0,P4:0,P5:0,P6:0,P7:0,SWITCH:0,PROBE:0,LOADSW:0,DIC:0/0/0
+XGREGORM-GAP,veh56,MIN:300,MAX:300,LT100:0,GT1000:0
+  LIVE     2 s | 528 |   0.0 %   0.0 %  99.4 %       |  46.4 %  53.6 %   0.0 %   0.0 % |   0.0 %  19.1 % |     19.45 % (66.13)   0.00 % ( 0.00)  12.23 % (51.60)
+INFO-veh254,CAM-SENT:4,DENM-RECEIVED:0
+XGREGORM-VEH,veh254,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh254,P0:0,P1:0,P2:0,P3:0,P4:0,P5:0,P6:0,P7:0,SWITCH:0,PROBE:0,LOADSW:0,DIC:0/0/0
+XGREGORM-GAP,veh254,MIN:400,MAX:400,LT100:0,GT1000:0
+INFO-veh533,CAM-SENT:6,DENM-RECEIVED:0
+XGREGORM-VEH,veh533,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh533,P0:0,P1:0,P2:0,P3:0,P4:0,P5:0,P6:0,P7:0,SWITCH:0,PROBE:0,LOADSW:0,DIC:0/0/0
+XGREGORM-GAP,veh533,MIN:300,MAX:300,LT100:0,GT1000:0
+  LIVE     3 s | 534 |   0.0 %   0.0 %  99.1 %       |  37.1 %  62.9 %   0.0 %   0.0 % |   0.0 %  19.1 % |     21.77 % (63.09)  38.82 % (100.00)  15.33 % (44.66)
+INFO-veh32,CAM-SENT:12,DENM-RECEIVED:0
+XGREGORM-VEH,veh32,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh32,P0:0,P1:0,P2:0,P3:0,P4:0,P5:0,P6:0,P7:0,SWITCH:0,PROBE:0,LOADSW:0,DIC:0/0/0
+XGREGORM-GAP,veh32,MIN:200,MAX:300,LT100:0,GT1000:0
+INFO-veh57,CAM-SENT:11,DENM-RECEIVED:0
+XGREGORM-VEH,veh57,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh57,P0:0,P1:0,P2:0,P3:0,P4:0,P5:0,P6:0,P7:0,SWITCH:0,PROBE:0,LOADSW:0,DIC:0/0/0
+XGREGORM-GAP,veh57,MIN:300,MAX:300,LT100:0,GT1000:0
+INFO-veh534,CAM-SENT:10,DENM-RECEIVED:0
+XGREGORM-VEH,veh534,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh534,P0:0,P1:0,P2:0,P3:0,P4:0,P5:0,P6:0,P7:0,SWITCH:0,PROBE:0,LOADSW:0,DIC:0/0/0
+XGREGORM-GAP,veh534,MIN:300,MAX:300,LT100:0,GT1000:0
+  LIVE     4 s | 534 |   0.0 %   0.0 %  99.6 %       |  44.2 %  55.8 %   0.0 %   0.0 % |   0.0 %  19.1 % |     21.09 % (66.46)  36.95 % (100.00)  18.19 % (57.90)
+  LIVE     5 s | 536 |   0.0 %   0.0 %  99.8 %       |  47.9 %  52.1 %   0.0 %   0.0 % |   0.0 %  19.0 % |     21.23 % (57.44)  38.55 % (100.00)  18.67 % (57.66)
+INFO-veh255,CAM-SENT:11,DENM-RECEIVED:0
+XGREGORM-VEH,veh255,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh255,P0:0,P1:0,P2:0,P3:0,P4:0,P5:0,P6:0,P7:0,SWITCH:0,PROBE:0,LOADSW:0,DIC:0/0/0
+XGREGORM-GAP,veh255,MIN:400,MAX:400,LT100:0,GT1000:0
+INFO-veh415,CAM-SENT:22,DENM-RECEIVED:0
+XGREGORM-VEH,veh415,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh415,P0:0,P1:0,P2:0,P3:0,P4:0,P5:0,P6:0,P7:0,SWITCH:0,PROBE:0,LOADSW:0,DIC:0/0/0
+XGREGORM-GAP,veh415,MIN:100,MAX:300,LT100:0,GT1000:0
+INFO-veh256,CAM-SENT:18,DENM-RECEIVED:0
+XGREGORM-VEH,veh256,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh256,P0:0,P1:0,P2:0,P3:0,P4:0,P5:0,P6:0,P7:0,SWITCH:0,PROBE:0,LOADSW:0,DIC:0/0/0
+XGREGORM-GAP,veh256,MIN:300,MAX:300,LT100:0,GT1000:0
+INFO-veh55,CAM-SENT:18,DENM-RECEIVED:0
+XGREGORM-VEH,veh55,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh55,P0:0,P1:0,P2:0,P3:0,P4:0,P5:0,P6:0,P7:0,SWITCH:0,PROBE:0,LOADSW:0,DIC:0/0/0
+XGREGORM-GAP,veh55,MIN:300,MAX:300,LT100:0,GT1000:0
+  LIVE     6 s | 534 |   0.0 %   0.0 %  99.8 %       |  41.9 %  58.1 %   0.0 %   0.0 % |   0.0 %  18.5 % |     21.62 % (70.51)  35.37 % (100.00)  18.97 % (62.22)
+  LIVE     7 s | 536 |   0.0 %   0.0 %  99.6 %       |  46.6 %  53.4 %   0.0 %   0.0 % |   0.0 %  18.7 % |     21.02 % (57.19)  37.63 % (100.00)  18.46 % (59.40)
+INFO-veh258,CAM-SENT:26,DENM-RECEIVED:0
+XGREGORM-VEH,veh258,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh258,P0:0,P1:0,P2:0,P3:0,P4:0,P5:0,P6:0,P7:0,SWITCH:0,PROBE:0,LOADSW:0,DIC:0/0/0
+XGREGORM-GAP,veh258,MIN:100,MAX:300,LT100:0,GT1000:0
+INFO-veh416,CAM-SENT:22,DENM-RECEIVED:0
+XGREGORM-VEH,veh416,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh416,P0:0,P1:0,P2:0,P3:0,P4:0,P5:0,P6:0,P7:0,SWITCH:0,PROBE:0,LOADSW:0,DIC:0/0/0
+XGREGORM-GAP,veh416,MIN:300,MAX:300,LT100:0,GT1000:0
+INFO-veh259,CAM-SENT:23,DENM-RECEIVED:0
+XGREGORM-VEH,veh259,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh259,P0:0,P1:0,P2:0,P3:0,P4:0,P5:0,P6:0,P7:0,SWITCH:0,PROBE:0,LOADSW:0,DIC:0/0/0
+XGREGORM-GAP,veh259,MIN:300,MAX:300,LT100:0,GT1000:0
+INFO-veh257,CAM-SENT:19,DENM-RECEIVED:0
+XGREGORM-VEH,veh257,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh257,P0:0,P1:0,P2:0,P3:0,P4:0,P5:0,P6:0,P7:0,SWITCH:0,PROBE:0,LOADSW:0,DIC:0/0/0
+XGREGORM-GAP,veh257,MIN:400,MAX:400,LT100:0,GT1000:0
+  LIVE     8 s | 535 |   0.0 %   0.0 %  99.6 %       |  42.4 %  57.6 %   0.0 %   0.0 % |   0.0 %  18.3 % |     21.38 % (56.97)  35.16 % (100.00)  19.22 % (55.26)
+INFO-veh260,CAM-SENT:27,DENM-RECEIVED:0
+XGREGORM-VEH,veh260,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh260,P0:0,P1:0,P2:0,P3:0,P4:0,P5:0,P6:0,P7:0,SWITCH:0,PROBE:0,LOADSW:0,DIC:0/0/0
+XGREGORM-GAP,veh260,MIN:300,MAX:300,LT100:0,GT1000:0
+INFO-veh58,CAM-SENT:21,DENM-RECEIVED:0
+XGREGORM-VEH,veh58,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh58,P0:0,P1:0,P2:0,P3:0,P4:0,P5:0,P6:0,P7:0,SWITCH:0,PROBE:0,LOADSW:0,DIC:0/0/0
+XGREGORM-GAP,veh58,MIN:400,MAX:400,LT100:0,GT1000:0
+  LIVE     9 s | 535 |   0.0 %   0.0 %  99.6 %       |  48.4 %  51.6 %   0.0 %   0.0 % |   0.0 %  17.9 % |     21.01 % (58.10)  36.41 % (100.00)  20.37 % (67.44)
+INFO-veh417,CAM-SENT:29,DENM-RECEIVED:0
+XGREGORM-VEH,veh417,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh417,P0:0,P1:0,P2:0,P3:0,P4:0,P5:0,P6:0,P7:0,SWITCH:0,PROBE:0,LOADSW:0,DIC:0/0/0
+XGREGORM-GAP,veh417,MIN:300,MAX:300,LT100:0,GT1000:0
+INFO-veh262,CAM-SENT:31,DENM-RECEIVED:0
+XGREGORM-VEH,veh262,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh262,P0:0,P1:0,P2:0,P3:0,P4:0,P5:0,P6:0,P7:0,SWITCH:0,PROBE:0,LOADSW:0,DIC:0/0/0
+XGREGORM-GAP,veh262,MIN:300,MAX:300,LT100:0,GT1000:0
+  LIVE    10 s | 536 |   0.0 %   0.0 %  99.4 %       |  44.6 %  55.4 %   0.0 %   0.0 % |   0.0 %  18.1 % |     21.33 % (53.25)  36.41 % (100.00)  21.30 % (59.16)
+INFO-veh59,CAM-SENT:26,DENM-RECEIVED:0
+XGREGORM-VEH,veh59,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh59,P0:0,P1:0,P2:0,P3:0,P4:0,P5:0,P6:0,P7:0,SWITCH:0,PROBE:0,LOADSW:0,DIC:0/0/0
+XGREGORM-GAP,veh59,MIN:300,MAX:400,LT100:0,GT1000:0
+INFO-veh261,CAM-SENT:27,DENM-RECEIVED:0
+XGREGORM-VEH,veh261,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh261,P0:0,P1:0,P2:0,P3:0,P4:0,P5:0,P6:0,P7:0,SWITCH:0,PROBE:0,LOADSW:0,DIC:0/0/0
+XGREGORM-GAP,veh261,MIN:300,MAX:400,LT100:0,GT1000:0
+msg="method unexpected in state +10.858214285s 226 terminate called without an active exception
+Error: tcpip::Socket::recvAndCheck @ recv: peer shutdown
+Quitting (on error).
+Command 'build/src/automotive/examples/ns3-dev-xgregorm-hybrid-optimized --sumo-folder=src/automotive/examples/xgregorm_BDC_s1/ --mob-trace=xgregorm_cars.rou.xml --sumo-config=src/automotive/examples/xgregorm_BDC_s1/xgregorm_map.sumo.cfg --sim-time=60 --met-sup=true --baseline=100 --sumo-updates=0.1 --sumo-gui=false --RngRun=1 --phase-time=30 --threshold=70 --tls-radius=-1 --xg-relax=false --xg-relevance=250 --beacon-ms=200 --range-stats=false --channel=urban --buildings-file=src/automotive/examples/xgregorm_BDC_s1/xgregorm_buildings.txt --load-stats=true --color-tech=false --live-period=1 --enb=9 --enb-isd=500.0 --lte-ue-power=23 --use-80211p=true --use-lte=true --use-nr=true --policy=adaptive --hyb-range=250 --hyb-qmin=0.9 --hyb-dwell=1.0 --load-rat=false --cbr-high=0.3 --cbr-low=0.2 --lte-high=0.6 --qos-rat=false --qos-margin=0.05 --lat-budget=0.1 --nr-max-loss=120.0 --nr-fading=false --nr-cache-ttl=1.0 --lte-bg-ue=0 --lte-bg-kbps=500 --coex=true --coex-aclr=30 --coex-wifi-ch=180 --wifi-bcast-rate=6 --clean=true --init-main=2 --probe-hz=2.0 --cell-dist=150 --wifi-rx-min=-88.0 --dicart=true --nr-freq=5885000000.0 --nr-bw=20.0 --phone-share=0.5 --phone-kbps=20.0 --lte-bw=50 --dcc=true --nr-cr=true --fading=true --nr-noise-figure=-1 --lte-iot=-1 --warmup=20.0 --core-delay=5 --sumo-seed=1 --security=1 --spat=true --mapem-bytes=954 --cpm-share=1.0 --cpm-range=150 --tx-power=23 --summary=true --netstate-dump-file=xgregorm_tmp_BDC_s1/netstate.xml' died with <Signals.SIGABRT: 6>.
+
+================= SUMMARY: xgregorm-hybrid =================
+  WARNING: the run finished with return code 250
+           The numbers below come only from the part that ran before the crash.
+  vehicle   CAM tx  CAM rx  DENM rx  CPM rx  RSU sw.  v [m/s]  stop % stop tot[s] stop max[s]
+  veh32         12       -        0       -        -        -       -           -           -
+  veh55         18       -        0       -        -        -       -           -           -
+  veh56          3       -        0       -        -        -       -           -           -
+  veh57         11       -        0       -        -        -       -           -           -
+  veh58         21       -        0       -        -        -       -           -           -
+  veh59         26       -        0       -        -        -       -           -           -
+  veh253         0       -        0       -        -        -       -           -           -
+  veh254         4       -        0       -        -        -       -           -           -
+  veh255        11       -        0       -        -        -       -           -           -
+  veh256        18       -        0       -        -        -       -           -           -
+  veh257        19       -        0       -        -        -       -           -           -
+  veh258        26       -        0       -        -        -       -           -           -
+  veh259        23       -        0       -        -        -       -           -           -
+  veh260        27       -        0       -        -        -       -           -           -
+  veh261        27       -        0       -        -        -       -           -           -
+  veh262        31       -        0       -        -        -       -           -           -
+  veh414         0       -        0       -        -        -       -           -           -
+  veh415        22       -        0       -        -        -       -           -           -
+  veh416        22       -        0       -        -        -       -           -           -
+  veh417        29       -        0       -        -        -       -           -           -
+  veh531         1       -        0       -        -        -       -           -           -
+  veh532         2       -        0       -        -        -       -           -           -
+  veh533         6       -        0       -        -        -       -           -           -
+  veh534        10       -        0       -        -        -       -           -           -
+  --------------------------------------------------------------------------------------
+  NETWORK:
+    PRR                        : nan   (baseline 100 m)
+    packet loss                : nan %
+    average latency            : nan ms
+    CAM sent / received        : 369 / n/a
+    DENM received              : 0
+    CPM sent / received        : n/a / n/a
+      (n/a = the application does not report this counter; actual delivery is in PRR above)
+  Wall clock: 2892 s | vehicles 883 | RSU 16 | sim-time 60 s | scenario src/automotive/examples/xgregorm_BDC_s1/
+  traffic light control per RSU: none (fixed SUMO programs)
+  CSV: program,vehicles,rsu,sim_time,PRR,loss_%,latency_ms,rsu_switches,speed_ms,stopped_%
+  CSV: xgregorm-hybrid,883,16,60,nan,nan,nan,n/a,nan,nan
+=====================================================

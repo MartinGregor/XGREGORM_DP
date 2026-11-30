@@ -140,6 +140,8 @@ struct Perf
 inline std::array<std::array<Perf, kLoadBins>, 3> &perf () { static std::array<std::array<Perf, kLoadBins>, 3> a; return a; }
 // priebezny vypis hybridu: uzol auta -> funkcia vracajuca masku ciest, ktorymi by prave odisla CAM (bez skusky 802.11p)
 inline std::map<uint32_t, std::function<int ()>> &pathNow () { static std::map<uint32_t, std::function<int ()>> m; return m; }
+// xgregorm: --cpm-q - technologia pre CPM podla nameranej kvality (klient, XgCpmQ)
+inline std::map<uint32_t, std::function<int ()>> &cpmPath () { static std::map<uint32_t, std::function<int ()>> m; return m; }
 // uzol auta -> maska priamych technologii, ktorymi je auto "pripojene" k infrastrukture (pocul RSU za poslednu 1 s);
 // pripojenie k LTE (RRC CONNECTED) urcuje xgregorm-hybrid.cc
 inline std::map<uint32_t, std::function<int ()>> &connNow () { static std::map<uint32_t, std::function<int ()>> m; return m; }
@@ -450,6 +452,13 @@ inline std::array<std::array<uint64_t, kBins>, 4> &rangeBins () { static std::ar
 
 // skutocne PRR medzi autami (poloha zo SUMO, nie z GeoNet EPV, ktora sa obnovuje len raz za 1 s)
 inline std::map<unsigned long, std::pair<double, double>> &vehPos () { static std::map<unsigned long, std::pair<double, double>> m; return m; }
+// xgregorm 2026-11-30: PRR po autach (odosielatel: kolko susedov do 100 m CAM dostalo, prijemca: kolko CAM susedov dostal)
+inline std::map<unsigned long, std::array<uint64_t, 2>> &carSnd () { static std::map<unsigned long, std::array<uint64_t, 2>> m; return m; }
+inline std::map<unsigned long, std::array<uint64_t, 2>> &carRcv () { static std::map<unsigned long, std::array<uint64_t, 2>> m; return m; }
+// vcasna informacia v krizovatke: dvojice aut na kolmych ramenach (uhol 45-135 st. od stredu), obe 10-70 m od stredu
+// krizovatky so semaforom; pre kazdy smer (prijemca, odosielatel) vek poslednej prijatej CAM: [0] vzorky, [1] <= 0.3 s,
+// [2] <= 0.5 s, [3] <= 1.0 s, [4] este nikdy
+inline std::array<uint64_t, 5> &xAware () { static std::array<uint64_t, 5> a {}; return a; }
 inline uint64_t &v2vExp () { static uint64_t n = 0; return n; }
 inline uint64_t &v2vRx () { static uint64_t n = 0; return n; }
 // oneskorenie auto -> auto podla technologie [0] 802.11p, [2] NR (prva kopia CAM)
@@ -515,7 +524,12 @@ onCamTx (unsigned long sid, double x, double y, long gdt, bool direct = true, in
         }
     }
   if (meas)
-    v2vExp () += tx.inRange.size ();
+    {
+      v2vExp () += tx.inRange.size ();
+      carSnd ()[sid][0] += tx.inRange.size ();
+      for (unsigned long r : tx.inRange)
+        carRcv ()[r][0]++;
+    }
   timeline ()[(int) t][2] += tx.inRange.size ();
   std::deque<Tx> &d = lastTx ()[sid];
   d.push_back (tx);
@@ -613,6 +627,8 @@ onVehCamRx (unsigned long receiver, unsigned long sender, long gdt, int path = 0
           if (meas)
             {
               v2vRx ()++;
+              carSnd ()[sender][1]++;
+              carRcv ()[receiver][1]++;
               v2vLatSum ()[path] += now - tx->t;
               v2vLatN ()[path]++;
             }
@@ -698,6 +714,45 @@ sample ()
             r->edgeWrong++;
         }
     }
+  if (now >= warmup ())
+    for (Rsu *r : rsus ())
+      {
+        if (r->tls.empty ())
+          continue;
+        std::vector<std::pair<unsigned long, double>> near;
+        for (const auto &tr : trueRoad)
+          {
+            auto vp = vehPos ().find (tr.first);
+            if (vp == vehPos ().end () || !eqOf (tr.first))
+              continue;
+            double dx = vp->second.first - r->x, dy = vp->second.second - r->y, d = std::hypot (dx, dy);
+            if (d >= 10 && d <= 70)
+              near.push_back ({tr.first, std::atan2 (dy, dx)});
+          }
+        for (size_t i = 0; i < near.size (); i++)
+          for (size_t j = i + 1; j < near.size (); j++)
+            {
+              double a = std::fabs (std::remainder (near[i].second - near[j].second, 2 * M_PI));
+              if (a < M_PI / 4 || a > 3 * M_PI / 4)
+                continue;
+              for (int dir = 0; dir < 2; dir++)
+                {
+                  unsigned long rc = dir ? near[j].first : near[i].first, sn = dir ? near[i].first : near[j].first;
+                  auto lr = lastRxT ().find ({rc, sn});
+                  std::array<uint64_t, 5> &x = xAware ();
+                  x[0]++;
+                  if (lr == lastRxT ().end ())
+                    x[4]++;
+                  else
+                    {
+                      double age = now - lr->second;
+                      x[1] += age <= 0.3;
+                      x[2] += age <= 0.5;
+                      x[3] += age <= 1.0;
+                    }
+                }
+            }
+      }
   // fantomy: radic pocita auto na prijazde (posledna CAM), ale auto uz je inde (vynechane: CAM starsia nez 0.5 s
   // je pri vzorke v pohybe normalna - pocitame len, ak posledna CAM, z ktorej to RSU vie, je starsia nez 2 s)
   for (Rsu *r : rsus ())
@@ -716,6 +771,20 @@ sample ()
         }
     }
   Simulator::Schedule (Seconds (kPeriod), &sample);
+}
+
+inline void
+printCar ()
+{
+  const std::array<uint64_t, 5> &x = xAware ();
+  std::cout << "XGREGORM-XAWARE,N:" << x[0] << ",LE03:" << x[1] << ",LE05:" << x[2] << ",LE10:" << x[3] << ",NEVER:" << x[4] << std::endl;
+  for (int k = 0; k < 2; k++)
+    {
+      std::cout << (k ? "XGREGORM-PRRCAR,R," : "XGREGORM-PRRCAR,S,");
+      for (const auto &e : k ? carRcv () : carSnd ())
+        std::cout << e.first << ":" << e.second[0] << ":" << e.second[1] << ";";
+      std::cout << std::endl;
+    }
 }
 
 // na konci behu: zapocita CAM, ktore este su v evidencii

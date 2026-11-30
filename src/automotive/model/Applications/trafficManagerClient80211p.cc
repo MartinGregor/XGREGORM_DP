@@ -209,6 +209,9 @@ namespace ns3
         .AddAttribute ("XgPredX", "Improved prediction (with XgPredRat): quality map used only when it agrees with the current "
             "measurement; proactive switch / avoided switch from the map along the route", BooleanValue (false),
             MakeBooleanAccessor (&trafficManagerClient80211p::m_px), MakeBooleanChecker ())
+        .AddAttribute ("XgCpmQ", "Clean policy: CPM by the measured quality of the direct technologies, independently of CAM "
+            "(802.11p unless its measured reliability is lower than NR by more than XgQosMargin; without measurement 802.11p)",
+            BooleanValue (false), MakeBooleanAccessor (&trafficManagerClient80211p::m_cpm_q), MakeBooleanChecker ())
         .AddAttribute ("XgPredXDev", "XgPredX: largest difference map - measurement for a fresh map", DoubleValue (0.15),
             MakeDoubleAccessor (&trafficManagerClient80211p::m_px_dev), MakeDoubleChecker<double> (0))
         .AddAttribute ("XgDicart", "Clean policy: comparison method from the literature (DICART, Karoui et al., IWCMC 2022): "
@@ -464,6 +467,15 @@ namespace ns3
         {
           xgstats::pathNow ()[GetNode ()->GetId ()] = [this] () { return xgPathNow (); };
           xgstats::connNow ()[GetNode ()->GetId ()] = [this] () { return xgConnNow (); };
+          if (m_cpm_q)
+            xgstats::cpmPath ()[GetNode ()->GetId ()] = [this] () {
+              // CPM su velke a caste: 802.11p ma vacsiu kapacitu, NR len ked je 802.11p namerane preukazatelne horsie
+              const double kq = 10;
+              if (m_q_exp[0] >= kq && m_q_exp[1] >= kq
+                  && m_q_ok[0] / m_q_exp[0] < m_q_ok[1] / m_q_exp[1] - m_qos_margin)
+                return (int) xghyb::NR;
+              return (int) xghyb::WIFI;
+            };
         }
     }
   }
@@ -1719,6 +1731,7 @@ namespace ns3
     Simulator::Cancel (m_xg_tick_ev);
     Simulator::Cancel (m_xg_color_ev);
     xgstats::pathNow ().erase (GetNode ()->GetId ());
+    xgstats::cpmPath ().erase (GetNode ()->GetId ());
     xgstats::connNow ().erase (GetNode ()->GetId ());
     m_denService.cleanup();
 

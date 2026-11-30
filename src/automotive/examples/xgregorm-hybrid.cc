@@ -463,6 +463,8 @@ receive (uint32_t me, Ptr<Socket> sock)
       uint8_t buf[12];
       if (pkt->CopyData (buf, 12) < 12)
         continue;
+      if (buf[0] > CPM)
+        continue; // kontrolna sprava DICART (--dic-ctl-hz), prijemca ju zahodi
       uint32_t id, seq;
       std::memcpy (&id, buf + 4, 4);
       std::memcpy (&seq, buf + 8, 4);
@@ -513,6 +515,14 @@ cpm (uint32_t id)
   int mask = p & (xghyb::WIFI | xghyb::NR);
   if (adaptive && (mask & xghyb::WIFI))
     mask = xghyb::WIFI;   // hlavna priama technologia (zaloha CAM pre radic sa CPM netyka)
+  // xgregorm: --cpm-q - CPM technologiou podla nameranej kvality (klient), ak ju auto ma a nevypadla
+  auto cq = xgstats::cpmPath ().find (id);
+  if (cq != xgstats::cpmPath ().end ())
+    {
+      int m = cq->second ();
+      if ((m == xghyb::WIFI ? s.w : s.nr) && xghyb::up (m))
+        mask = m;
+    }
   // xgregorm: napad 6 - CPM pevnou technologiou; napad 1 - CPM by cakala na brane DCC dlhsie nez rozpocet -> NR
   if (cpmRat && ((cpmRat & xghyb::WIFI) ? s.w : s.nr))
     mask = cpmRat;
@@ -563,6 +573,39 @@ cpm (uint32_t id)
     send (s, CPM, 50 + 35 * n + (sensorInfo ? 40 : 0), mask);
 }
 
+// xgregorm: --dic-ctl-hz - kontrolne spravy DICART (Karoui a kol. 2022: 2 Hz na kazdom rozhrani, nezavisle od CAM).
+// Samostatny maly paket (ctlBytes + BTP/GN + digest), prijemca ho zahodi; meria sa nim oneskorenie v pristupovej
+// vrstve rozhrania, ktorym prave neodchadzaju CAM (znacka xgdic::tag). Bez volby sa neposiela nic.
+double ctlHz = 0;
+uint32_t ctlBytes = 50;
+uint64_t ctlTx[2] = {};
+void
+ctl (uint32_t id)
+{
+  Simulator::Schedule (Seconds (1.0 / ctlHz), &ctl, id);
+  Station &s = st[id];
+  if (!xgload::active.count (id))
+    return;
+  uint32_t size = ctlBytes + kHdr + secDigest;
+  uint8_t buf[12] = {3};
+  std::memcpy (buf + 4, &id, 4);
+  for (int k = 0; k < 2; k++)
+    {
+      Ptr<Socket> sock = k == 0 ? s.w : s.nr;
+      if (!sock || !xghyb::up (k == 0 ? xghyb::WIFI : xghyb::NR))
+        continue;
+      buf[1] = k;
+      Ptr<Packet> pkt = Create<Packet> (buf, 12);
+      pkt->AddPaddingAtEnd (size - 12);
+      xgdic::tag (pkt, id, k);
+      if (k == 0)
+        xgdcc::wSend (sock, pkt, xgdcc::CTL);
+      else
+        xgdcc::nrSend (sock, pkt);
+      ctlTx[k] += xgstats::measuring ();
+    }
+}
+
 void
 install (Ptr<Node> node, bool rsu, bool sensor, bool spatOn, Ptr<UniformRandomVariable> rnd, int equip = xghyb::WIFI | xghyb::NR)
 {
@@ -606,6 +649,17 @@ install (Ptr<Node> node, bool rsu, bool sensor, bool spatOn, Ptr<UniformRandomVa
     }
   if (sensor)
     Simulator::Schedule (MilliSeconds (rnd->GetInteger (0, 99)), &cpm, id);
+  if (!rsu && ctlHz > 0)
+    {
+      // vlastny generator: ostatne nahodne cisla scenara (senzory, posuny CPM) ostanu rovnake ako bez volby
+      static Ptr<UniformRandomVariable> cr;
+      if (!cr)
+        {
+          cr = CreateObject<UniformRandomVariable> ();
+          cr->SetStream (3410);
+        }
+      Simulator::Schedule (Seconds (cr->GetValue (0, 1.0 / ctlHz)), &ctl, id);
+    }
 }
 
 void
@@ -837,6 +891,7 @@ main (int argc, char *argv[])
   bool lat_rel = false; // xgregorm: --lat-rel
   bool pred_x = false;  // xgregorm: --pred-x (vylepsena predikcia, zapne aj --pred-rat)
   double pred_x_dev = 0.15;
+  bool cpm_q = false; // xgregorm: CPM podla nameranej kvality
   bool dicart = false; // xgregorm: metoda z literatury DICART (Karoui a kol. 2022)
   double dic_gamma = 3;
   bool oracle = false, bandit = false, bandit_probe = false;
@@ -996,6 +1051,8 @@ main (int argc, char *argv[])
   cmd.AddValue ("pred-x","Improved prediction: quality map only when it agrees with the current measurement (implies --pred-rat)",pred_x);
   cmd.AddValue ("pred-x-dev","--pred-x: largest map - measurement difference of a fresh map",pred_x_dev);
   cmd.AddValue ("lat-rel","Quality rule: latency relative to the minimum of the same sender over 10 s (no synchronized clocks)",lat_rel);
+  cmd.AddValue ("dic-ctl-hz","DICART control messages per second on each direct interface (separate small packet, 0 = none; then the probes act as control messages)",xgbg::ctlHz);
+  cmd.AddValue ("cpm-q","Clean policy: CPM by the measured quality (802.11p unless measurably worse than NR), CAM by --qos-rat",cpm_q);
   cmd.AddValue ("dicart","Clean policy: comparison method from the literature (DICART, Karoui et al. 2022), TOPSIS over (1 - CBR) * rate and access layer delay",dicart);
   cmd.AddValue ("dic-gamma","DICART: statistic sample size gamma",dic_gamma);
   cmd.AddValue ("dup-near","Clean policy: CAM copy on the other technology within this distance of the next traffic light [m]",dup_near);
@@ -2118,6 +2175,7 @@ main (int argc, char *argv[])
   clientHelper.SetAttribute ("XgKhLthr", DoubleValue (kh_lthr));
   clientHelper.SetAttribute ("XgKhSthr", DoubleValue (kh_sthr));
   clientHelper.SetAttribute ("XgDicart", BooleanValue (dicart));
+  clientHelper.SetAttribute ("XgCpmQ", BooleanValue (cpm_q));
   clientHelper.SetAttribute ("XgLatRel", BooleanValue (lat_rel));
   clientHelper.SetAttribute ("XgPredX", BooleanValue (pred_x));
   clientHelper.SetAttribute ("XgPredXDev", DoubleValue (pred_x_dev));
@@ -2228,6 +2286,8 @@ main (int argc, char *argv[])
                      t += xgphone::sock[i] ? xgphone::cnt[i] : 0;
                    return t;
                  }() << ",PKT:" << xglbg::phoneN << ",BYTES:" << xglbg::phoneN * xglbg::pkt << std::endl;
+  if (xgdic::on () && xgbg::ctlHz > 0)
+    std::cout << "XGREGORM-DICCTL,HZ:" << xgbg::ctlHz << ",TXW:" << xgbg::ctlTx[0] << ",TXN:" << xgbg::ctlTx[1] << std::endl;
   if (xgdic::on ())
     std::cout << "XGREGORM-DIC,ADW_MS:" << (xgdic::adN ()[0] ? 1000 * xgdic::adSum ()[0] / xgdic::adN ()[0] : -1) << ",NW:"
               << xgdic::adN ()[0] << ",ADN_MS:" << (xgdic::adN ()[1] ? 1000 * xgdic::adSum ()[1] / xgdic::adN ()[1] : -1)
@@ -2270,6 +2330,9 @@ main (int argc, char *argv[])
   // oneskorenie auto -> auto: W = 802.11p, NR = NR-V2X (prva kopia kazdej CAM)
   std::cout << "XGREGORM-V2VLAT,W_SUM:" << xgstats::v2vLatSum ()[0] << ",W_N:" << xgstats::v2vLatN ()[0]
             << ",NR_SUM:" << xgstats::v2vLatSum ()[2] << ",NR_N:" << xgstats::v2vLatN ()[2] << std::endl;
+  xgstats::printCar (); // xgregorm 2026-11-30: PRR po autach, vcasna informacia v krizovatke
+  if (use_lte)
+    std::cout << "XGREGORM-RRCLATE,HO_PREP:" << XgLateReconfCompleted ()[0] << ",HO_PATH:" << XgLateReconfCompleted ()[1] << std::endl;
   // zataz: rozdelenie (vzorka = stanica/bunka za 100 ms) a vykonnost podla kosa zataze odosielatela
   const char *techName[3] = {"W", "LTE", "NR"};
   for (int k = 0; k < 3; k++)

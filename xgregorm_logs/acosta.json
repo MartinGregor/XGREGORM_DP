@@ -1,6 +1,6 @@
 {
  "out": "acosta",
- "jobs": 3,
+ "jobs": 2,
  "seeds": [
   1,
   2,
@@ -12,6 +12,6 @@
   "BMIX": "--clean 1 --init-main 2",
   "BKH": "--clean 1 --init-main 2 --kh 1 --kh-d1 125 --kh-d2 250 --kh-lthr 0.1",
   "BLD": "--clean 1 --init-main 0 --load-rat 1",
-  "BDC": "--clean 1 --init-main 2 --dicart 1 --probe-hz 2"
+  "BDC": "--clean 1 --init-main 2 --dicart 1 --dic-ctl-hz 2"
  }
 }

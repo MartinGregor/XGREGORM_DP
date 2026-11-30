@@ -93,7 +93,7 @@ findDevice (Ptr<Node> node, const std::string &type)
 //           tab. 1, PPPP3-5: <= 0.3 bez limitu, <= 0.65 0.03, <= 0.8 0.006, inak 0.003. Pri CR >= limit sa kopia
 //           spravy cez NR zahodi (3GPP TS 38.321: UE musi CR udrzat pod limitom). SL-CBR = odhad zo scenara (dolny odhad).
 namespace xgdcc {
-enum Kind { CAM = 0, GNB = 1, SPAT = 2, MAP = 3, CPM = 4 };
+enum Kind { CAM = 0, GNB = 1, SPAT = 2, MAP = 3, CPM = 4, CTL = 5 }; // CTL: kontrolna sprava DICART (--dic-ctl-hz)
 inline bool &wOn () { static bool b = false; return b; }
 inline bool &nrOn () { static bool b = false; return b; }
 inline std::function<double (uint32_t)> &cbrW () { static std::function<double (uint32_t)> f; return f; }
@@ -219,7 +219,7 @@ wSend (Ptr<Socket> s, Ptr<Packet> p, int kind)
 {
   if (!wOn ())
     return s->Send (p);
-  static const int prio[5] = {2, 3, 1, 1, 3};
+  static const int prio[6] = {2, 3, 1, 1, 3, 3};
   uint32_t n = s->GetNode ()->GetId ();
   WSt &w = wst ()[n];
   updState (n, w);
