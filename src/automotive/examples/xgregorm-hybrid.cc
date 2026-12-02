@@ -860,6 +860,10 @@ XgRelay (Ptr<Socket> s)
 }
 } // namespace
 
+// xgregorm: --xg-park - poloha eNB podla bunky (odstavenie modemu auta, ktore odislo z mapy)
+static std::map<uint16_t, Vector> &xgCellPos () { static std::map<uint16_t, Vector> m; return m; }
+static bool &xgPark () { static bool b = false; return b; }
+
 int
 main (int argc, char *argv[])
 {
@@ -891,6 +895,8 @@ main (int argc, char *argv[])
   bool lat_rel = false; // xgregorm: --lat-rel
   bool pred_x = false;  // xgregorm: --pred-x (vylepsena predikcia, zapne aj --pred-rat)
   double pred_x_dev = 0.15;
+  bool q_fast = false;   // xgregorm 2026-12-02: --q-fast (rychla reakcia pravidla kvality)
+  double q_fast_drop = 0.15;
   bool cpm_q = false; // xgregorm: CPM podla nameranej kvality
   bool dicart = false; // xgregorm: metoda z literatury DICART (Karoui a kol. 2022)
   double dic_gamma = 3;
@@ -1050,9 +1056,12 @@ main (int argc, char *argv[])
   cmd.AddValue ("kh-sthr","Khalid: speed threshold [km/h]",kh_sthr);
   cmd.AddValue ("pred-x","Improved prediction: quality map only when it agrees with the current measurement (implies --pred-rat)",pred_x);
   cmd.AddValue ("pred-x-dev","--pred-x: largest map - measurement difference of a fresh map",pred_x_dev);
+  cmd.AddValue ("q-fast","Quality rule: immediate switch after a sudden drop of the main technology",q_fast);
+  cmd.AddValue ("q-fast-drop","--q-fast: drop of the 0.5 s window against the 2 s window",q_fast_drop);
   cmd.AddValue ("lat-rel","Quality rule: latency relative to the minimum of the same sender over 10 s (no synchronized clocks)",lat_rel);
   cmd.AddValue ("dic-ctl-hz","DICART control messages per second on each direct interface (separate small packet, 0 = none; then the probes act as control messages)",xgbg::ctlHz);
   cmd.AddValue ("cpm-q","Clean policy: CPM by the measured quality (802.11p unless measurably worse than NR), CAM by --qos-rat",cpm_q);
+  cmd.AddValue ("xg-park","Vehicles leaving the map: no longer neighbours in the statistics, LTE modem parked under its own cell (published scenarios)",xgPark ());
   cmd.AddValue ("dicart","Clean policy: comparison method from the literature (DICART, Karoui et al. 2022), TOPSIS over (1 - CBR) * rate and access layer delay",dicart);
   cmd.AddValue ("dic-gamma","DICART: statistic sample size gamma",dic_gamma);
   cmd.AddValue ("dup-near","Clean policy: CAM copy on the other technology within this distance of the next traffic light [m]",dup_near);
@@ -1698,6 +1707,7 @@ main (int argc, char *argv[])
         {
           Ptr<LteEnbNetDevice> enb = DynamicCast<LteEnbNetDevice> (enbDevs.Get (e));
           xgload::cells.push_back (enb->GetCellId ());
+          xgCellPos ()[enb->GetCellId ()] = enb->GetNode ()->GetObject<MobilityModel> ()->GetPosition ();
           xgload::lteUlRb = enb->GetUlBandwidth ();
         }
       for (uint32_t u = 0; u < ueDevs.GetN (); ++u)
@@ -2179,6 +2189,8 @@ main (int argc, char *argv[])
   clientHelper.SetAttribute ("XgLatRel", BooleanValue (lat_rel));
   clientHelper.SetAttribute ("XgPredX", BooleanValue (pred_x));
   clientHelper.SetAttribute ("XgPredXDev", DoubleValue (pred_x_dev));
+  clientHelper.SetAttribute ("XgQFast", BooleanValue (q_fast));
+  clientHelper.SetAttribute ("XgQFastDrop", DoubleValue (q_fast_drop));
   clientHelper.SetAttribute ("XgDicGamma", DoubleValue (dic_gamma));
   clientHelper.SetAttribute ("XgGeoRat", DoubleValue (geo_rat));
   clientHelper.SetAttribute ("XgOracle", BooleanValue (oracle));
@@ -2220,6 +2232,30 @@ main (int argc, char *argv[])
   SHUTDOWN_FCN shutdownNode = [] (Ptr<Node> exNode,std::string vehicleID)
     {
       xgload::active.erase (exNode->GetId ());
+      // xgregorm: --xg-park (publikovane scenare, auta odchadzaju z mapy): auto uz nie je sused (merania) a jeho modem LTE
+      // sa odstavi pod svoju bunku (1.5 m), nie 250 m vysoko mimo mapy - tam spustal odovzdavania LTE a pad RRC
+      if (xgPark ())
+        {
+          xgstats::vehPos ().erase (std::stoul (vehicleID.substr (3)));
+          if (exNode->GetNApplications () > 0)
+            {
+              Ptr<trafficManagerClient80211p> a = exNode->GetApplication (0)->GetObject<trafficManagerClient80211p> ();
+              if (a)
+                a->StopApplicationNow ();
+            }
+          Ptr<LteUeNetDevice> ue = DynamicCast<LteUeNetDevice> (xghyb::findDevice (exNode, "ns3::LteUeNetDevice"));
+          auto cp = ue ? xgCellPos ().find (ue->GetRrc ()->GetCellId ()) : xgCellPos ().end ();
+          Vector v = cp != xgCellPos ().end () ? cp->second : Vector (-1000.0, 320.0, 1.5);
+          static Ptr<UniformRandomVariable> pr;
+          if (!pr)
+            {
+              pr = CreateObject<UniformRandomVariable> ();
+              pr->SetStream (3420);
+            }
+          double ang = pr->GetValue (0, 2 * M_PI), r = pr->GetValue (20, 60);
+          exNode->GetObject<ConstantPositionMobilityModel> ()->SetPosition (Vector (v.x + r * std::cos (ang), v.y + r * std::sin (ang), 1.5));
+          return;
+        }
       if (exNode->GetNApplications () == 0) // xgregorm: auto bez V2X (--equip) nema klienta
         return;
       Ptr<trafficManagerClient80211p> app = exNode->GetApplication(0)->GetObject<trafficManagerClient80211p>();
@@ -2332,7 +2368,12 @@ main (int argc, char *argv[])
             << ",NR_SUM:" << xgstats::v2vLatSum ()[2] << ",NR_N:" << xgstats::v2vLatN ()[2] << std::endl;
   xgstats::printCar (); // xgregorm 2026-11-30: PRR po autach, vcasna informacia v krizovatke
   if (use_lte)
-    std::cout << "XGREGORM-RRCLATE,HO_PREP:" << XgLateReconfCompleted ()[0] << ",HO_PATH:" << XgLateReconfCompleted ()[1] << std::endl;
+    {
+      std::cout << "XGREGORM-RRCLATE";
+      for (int i = 0; i < UeManager::NUM_STATES; i++)
+        std::cout << "," << XgUeManagerStateName (i) << ":" << XgLateReconfCompleted ()[i];
+      std::cout << ",NOUE:" << XgReconfNoUe () << std::endl;
+    }
   // zataz: rozdelenie (vzorka = stanica/bunka za 100 ms) a vykonnost podla kosa zataze odosielatela
   const char *techName[3] = {"W", "LTE", "NR"};
   for (int k = 0; k < 3; k++)

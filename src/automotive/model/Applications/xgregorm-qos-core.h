@@ -167,6 +167,17 @@ qosDecide (bool known, double gain, double margin, double loadOther, double load
   return u < std::min (1.0, gain / scale) ? QDecision::Switch : QDecision::Stay;
 }
 
+// xgregorm 2026-12-02: rychla reakcia (QF). Popri klzavom okne ~2 s auto meria hlavnu technologiu aj v kratkom okne
+// (~0.5 s). Prudky pokles (kratke okno je o viac nez drop horsie nez dlhe, aspon nmin ocakavanych CAM) znamena zmenu
+// podmienok; ak je druha technologia podla dlheho okna lepsia nez hlavna v kratkom okne o viac nez margin a nie je
+// zahltena, auto prejde hned (bez losu a bez cakania na periodu rozhodnutia).
+inline bool
+qosFastSwitch (double eS, double rS, double rL, bool knownOther, double rOther, double drop, double margin, double loadOther,
+               double loadHigh, double nmin = 5)
+{
+  return eS >= nmin && knownOther && rL - rS > drop && rOther - rS > margin && loadOther < loadHigh;
+}
+
 // xgregorm 2026-11-17: vylepsena predikcia (PX). Zaklad je pravidlo kvality (zisk z aktualneho merania). Mapa kvality
 // (spolahlivost technologii v bunkach, z minulych merani aut) sa pouzije len ak je "cerstva": jej hodnota v bunke, kde auto
 // prave je, sa s aktualnym meranim auta zhoduje do dev pre obe technologie. Po zmene podmienok (zona zmizla / vznikla)

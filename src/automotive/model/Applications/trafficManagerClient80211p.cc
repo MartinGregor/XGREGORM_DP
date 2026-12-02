@@ -209,6 +209,11 @@ namespace ns3
         .AddAttribute ("XgPredX", "Improved prediction (with XgPredRat): quality map used only when it agrees with the current "
             "measurement; proactive switch / avoided switch from the map along the route", BooleanValue (false),
             MakeBooleanAccessor (&trafficManagerClient80211p::m_px), MakeBooleanChecker ())
+        .AddAttribute ("XgQFast", "Quality rule: immediate switch after a sudden drop of the main technology (short window "
+            "~0.5 s worse than the ~2 s window by more than XgQFastDrop)", BooleanValue (false),
+            MakeBooleanAccessor (&trafficManagerClient80211p::m_qf), MakeBooleanChecker ())
+        .AddAttribute ("XgQFastDrop", "XgQFast: drop of the short window against the long window", DoubleValue (0.15),
+            MakeDoubleAccessor (&trafficManagerClient80211p::m_qf_drop), MakeDoubleChecker<double> (0))
         .AddAttribute ("XgCpmQ", "Clean policy: CPM by the measured quality of the direct technologies, independently of CAM "
             "(802.11p unless its measured reliability is lower than NR by more than XgQosMargin; without measurement 802.11p)",
             BooleanValue (false), MakeBooleanAccessor (&trafficManagerClient80211p::m_cpm_q), MakeBooleanChecker ())
@@ -890,6 +895,31 @@ namespace ns3
         if (d && d != m_main)
           m_main = d;
         return;
+      }
+    if (m_qf)
+      {
+        // xgregorm 2026-12-02: rychla reakcia na prudky pokles hlavnej technologie (xgcore::qosFastSwitch), kazdych 100 ms
+        double ff = xgcore::qosDecay (0.1, 0.5);
+        for (int k = 0; k < 2; k++)
+          {
+            m_qf_exp[k] *= ff;
+            m_qf_ok[k] *= ff;
+          }
+        int fm = m_main == xghyb::WIFI ? 0 : 1, fo = 1 - fm;
+        const double fQmin = m_xg_clean ? 10 : 20;
+        if (m_xg_qos && !m_nb_equip && !m_oracle && m_q_exp[fm] >= fQmin && now - m_qf_last >= 1.0)
+          {
+            double rS = m_qf_exp[fm] > 0 ? m_qf_ok[fm] / m_qf_exp[fm] : 1, rL = m_q_ok[fm] / m_q_exp[fm];
+            bool ko = m_q_exp[fo] >= fQmin;
+            double ro = ko ? m_q_ok[fo] / m_q_exp[fo] : 0, lo = fo == 0 ? m_load_avg[0] : m_load_avg[2];
+            if (xgcore::qosFastSwitch (m_qf_exp[fm], rS, rL, ko, ro, m_qf_drop, m_qos_margin, lo, m_cbr_high))
+              {
+                m_main = xgOtherDirect (m_main);
+                m_qf_last = now;
+                m_qf_sw += xgstats::measuring ();
+                return;
+              }
+          }
       }
     if (now - m_load_eval_t < m_load_period)
       return;
@@ -1647,6 +1677,11 @@ namespace ns3
           bool ok = xgcore::qosOnTime (r, k, m_lat_budget);
           m_q_exp[k] += e;
           m_q_ok[k] += ok;
+          if (m_qf)
+            {
+              m_qf_exp[k] += e;
+              m_qf_ok[k] += ok;
+            }
           if (m_bandit)
             {
               m_bd_exp[k] += e;
@@ -1759,6 +1794,8 @@ namespace ns3
             std::cout << ",KH:" << m_kh_dec[0] << "/" << m_kh_dec[1] << "/" << m_kh_dec[2] << "/" << m_kh_dec[3] << "/" << m_kh_dec[4];
           if (m_px)
             std::cout << ",PX:" << m_px_n[0] << "/" << m_px_n[1];
+          if (m_qf)
+            std::cout << ",QF:" << m_qf_sw;
           if (m_dic)
             std::cout << ",DIC:" << m_dic_dec[0] << "/" << m_dic_dec[1] << "/" << m_dic_dec[2];
           std::cout << std::endl;

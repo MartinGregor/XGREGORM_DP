@@ -155,12 +155,15 @@ ap.add_argument("--kh", type=int, default=0, help="clean: comparison method from
 ap.add_argument("--kh-d1", type=float, default=125, help="Khalid: Dthr1 = effective range of 802.11p [m]")
 ap.add_argument("--kh-d2", type=float, default=250, help="Khalid: Dthr2 = effective range of NR-V2X [m]")
 ap.add_argument("--kh-lthr", type=float, default=0.1, help="Khalid: latency threshold [s]")
+ap.add_argument("--q-fast", type=int, default=0, help="quality rule: immediate switch after a sudden drop of the main technology")
+ap.add_argument("--q-fast-drop", type=float, default=0.15, help="--q-fast: drop of the 0.5 s window against the 2 s window")
 ap.add_argument("--pred-x", type=int, default=0, help="improved prediction: quality map used only when it agrees with the "
                 "current measurement, proactive / avoided switch from the map along the route (implies --pred-rat)")
 ap.add_argument("--lat-rel", type=int, default=0, help="quality rule: latency relative to the minimum of the same sender "
                 "over 10 s, so no synchronized clocks are needed")
 ap.add_argument("--dic-ctl-hz", type=float, default=0, help="DICART control messages per second on each direct interface as a separate small packet (0 = probes act as control messages)")
 ap.add_argument("--cpm-q", type=int, default=0, help="clean + qos-rat: CPM by the measured quality (802.11p unless measurably worse than NR)")
+ap.add_argument("--xg-park", type=int, default=-1, help="vehicles leaving the map: drop from statistics, park LTE modem under its cell (-1 = on with --import-dir)")
 ap.add_argument("--dicart", type=int, default=0, help="clean: comparison method from the literature, DICART (Karoui et al. 2022): "
                 "TOPSIS over (1 - CBR) * rate and access layer delay; use with --probe-hz 2 (control messages of the paper)")
 ap.add_argument("--dup-near", type=float, default=0, help="clean: CAM copy within this distance of the next traffic light [m]")
@@ -902,7 +905,7 @@ HYB = (f"{TM} --tls-radius={a.tls_radius}"
        + (f" --dcc-offload={a.dcc_offload}" if a.dcc_offload else "") + (" --nb-equip=true" if a.nb_equip else "")
        + (f" --rsu-equip={a.rsu_equip}" if a.rsu_equip else "") + (" --rsu-route=true" if a.rsu_route else "")
        + (f" --kh=true --kh-d1={a.kh_d1} --kh-d2={a.kh_d2} --kh-lthr={a.kh_lthr}" if a.kh else "")
-       + (" --dicart=true" if a.dicart else "") + (" --cpm-q=true" if a.cpm_q else "") + (f" --dic-ctl-hz={a.dic_ctl_hz}" if a.dic_ctl_hz else "") + (" --pred-x=true" if a.pred_x else "") + (" --lat-rel=true" if a.lat_rel else "")
+       + (" --dicart=true" if a.dicart else "") + (" --xg-park=true" if (a.xg_park == 1 or (a.xg_park < 0 and a.import_dir)) else "") + (" --cpm-q=true" if a.cpm_q else "") + (f" --dic-ctl-hz={a.dic_ctl_hz}" if a.dic_ctl_hz else "") + (" --pred-x=true" if a.pred_x else "") + (" --q-fast=true" if a.q_fast else "") + (f" --q-fast-drop={a.q_fast_drop}" if a.q_fast and a.q_fast_drop != 0.15 else "") + (" --lat-rel=true" if a.lat_rel else "")
        + (f" --dup-near={a.dup_near}" if a.dup_near else "") + (f" --geo-rat={a.geo_rat}" if a.geo_rat else "")
        + (f" --cpm-rat={a.cpm_rat}" if a.cpm_rat else "")
        + (f" --feat-log={a.feat_log}" if a.feat_log else "") + (f" --pred-model={a.pred_model}" if a.pred_model else "")

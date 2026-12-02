@@ -1,0 +1,75 @@
+Imported scenario xgregorm_scenare/acosta: 883 vehicles, 16 RSU, 1228 buildings, TLS programs as published
+Scenario: src/automotive/examples/xgregorm_BMIX_s1/
+  map          : city center, 9 intersections, blocks 171-286 m, 3 lanes per direction, ring road 200 m out (3 lanes, 50 km/h)
+  traffic light: 9 (4-arm intersections only), green 30 s, yellow 3 s
+  gates        : priority (city to bypass connection)
+  traffic      : 883 vehicles (60 ambulances), 120 loops, all start at t=0
+  RSU          : 16
+  buildings    : 357 boxes in the city blocks (--channel urban)
+  preview      : sumo-gui -c src/automotive/examples/xgregorm_BMIX_s1/xgregorm_map.sumo.cfg
+
+>>> xgregorm-hybrid
+
+XGREGORM-BUILDINGS,1228
+XGREGORM-COEX,W_MHZ:5900/10,NR_MHZ:5885/20,OVERLAP_MHZ:0,ACLR_DB:30,CCA_ED_DBM:-65
+Sumo: wait for socket: 1s
+Loading configuration ... done.
+***Starting server on port 3401 ***
+Loading net-file from 'src/automotive/examples/xgregorm_BMIX_s1/xgregorm_map.net.xml' ... done (15ms).
+Loading additional-files from 'src/automotive/examples/xgregorm_BMIX_s1/acosta_vtypes.add.xml' ... done (1ms).
+Loading additional-files from 'src/automotive/examples/xgregorm_BMIX_s1/acosta_bus_stops.add.xml' ... done (0ms).
+Loading additional-files from 'src/automotive/examples/xgregorm_BMIX_s1/acosta_tls.add.xml' ... done (1ms).
+Loading additional-files from 'src/automotive/examples/xgregorm_BMIX_s1/stations.xml' ... done (0ms).
+Loading additional-files from 'src/automotive/examples/xgregorm_BMIX_s1/xgregorm_buildings.poly.xml' ... done (1ms).
+Loading done.
+Simulation version 1.18.0 started with time: 0.00.
+INFO-veh253,CAM-SENT:0,DENM-RECEIVED:0
+XGREGORM-VEH,veh253,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh253,P0:0,P1:0,P2:0,P3:0,P4:0,P5:0,P6:0,P7:0,SWITCH:0,PROBE:0,LOADSW:0
+XGREGORM-GAP,veh253,MIN:-1,MAX:0,LT100:0,GT1000:0
+INFO-veh414,CAM-SENT:0,DENM-RECEIVED:0
+XGREGORM-VEH,veh414,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh414,P0:0,P1:0,P2:0,P3:0,P4:0,P5:0,P6:0,P7:0,SWITCH:0,PROBE:0,LOADSW:0
+XGREGORM-GAP,veh414,MIN:-1,MAX:0,LT100:0,GT1000:0
+INFO-veh531,CAM-SENT:1,DENM-RECEIVED:0
+XGREGORM-VEH,veh531,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh531,P0:0,P1:0,P2:0,P3:0,P4:0,P5:0,P6:0,P7:0,SWITCH:0,PROBE:0,LOADSW:0
+XGREGORM-GAP,veh531,MIN:-1,MAX:0,LT100:0,GT1000:0
+  LIVE  time | veh | CONNECTED to infrastructure:   | main technology (sum 100 %):     | as backup:      | load mean (max): 802.11p CBR    NR SL-CBR (est.)  LTE UL PRB
+             |     | 802.11p    NR      LTE         | 802.11p   NR     LTE    none    |  NR     LTE     |
+  LIVE     1 s | 527 |  24.9 %   0.0 %  99.8 %       |  46.7 %  53.3 %   0.0 %   0.0 % |   0.0 %  19.4 % |     16.96 % (55.57)   0.00 % ( 0.00)   2.10 % (15.44)
+INFO-veh532,CAM-SENT:2,DENM-RECEIVED:0
+XGREGORM-VEH,veh532,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh532,P0:0,P1:0,P2:0,P3:0,P4:0,P5:0,P6:0,P7:0,SWITCH:0,PROBE:0,LOADSW:0
+XGREGORM-GAP,veh532,MIN:300,MAX:300,LT100:0,GT1000:0
+INFO-veh56,CAM-SENT:3,DENM-RECEIVED:0
+XGREGORM-VEH,veh56,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh56,P0:0,P1:0,P2:0,P3:0,P4:0,P5:0,P6:0,P7:0,SWITCH:0,PROBE:0,LOADSW:0
+XGREGORM-GAP,veh56,MIN:300,MAX:300,LT100:0,GT1000:0
+  LIVE     2 s | 528 |   0.0 %   0.0 %  99.4 %       |  46.4 %  53.6 %   0.0 %   0.0 % |   0.0 %  19.1 % |     17.43 % (67.05)   0.00 % ( 0.00)  12.23 % (51.60)
+Interrupt signal received, trying to exit gracefully.
+Error: tcpip::Socket::recvAndCheck @ recv: peer shutdown
+Quitting (on error).
+
+================= SUMMARY: xgregorm-hybrid =================
+  WARNING: the run finished with return code -15
+  vehicle   CAM tx  CAM rx  DENM rx  CPM rx  RSU sw.  v [m/s]  stop % stop tot[s] stop max[s]
+  veh56          3       -        0       -        -        -       -           -           -
+  veh253         0       -        0       -        -        -       -           -           -
+  veh414         0       -        0       -        -        -       -           -           -
+  veh531         1       -        0       -        -        -       -           -           -
+  veh532         2       -        0       -        -        -       -           -           -
+  --------------------------------------------------------------------------------------
+  NETWORK:
+    PRR                        : nan   (baseline 100 m)
+    packet loss                : nan %
+    average latency            : nan ms
+    CAM sent / received        : 6 / n/a
+    DENM received              : 0
+    CPM sent / received        : n/a / n/a
+      (n/a = the application does not report this counter; actual delivery is in PRR above)
+  Wall clock: 171 s | vehicles 883 | RSU 16 | sim-time 60 s | scenario src/automotive/examples/xgregorm_BMIX_s1/
+  traffic light control per RSU: none (fixed SUMO programs)
+  CSV: program,vehicles,rsu,sim_time,PRR,loss_%,latency_ms,rsu_switches,speed_ms,stopped_%
+  CSV: xgregorm-hybrid,883,16,60,nan,nan,nan,n/a,nan,nan
+=====================================================
