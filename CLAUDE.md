@@ -1332,6 +1332,11 @@ python3 xgregorm_car_eval.py xgregorm_logs/ext 201-203 XFW XMIX XQ XKH          
   - **140 áut:** PRR **+0.017** (+0.007, +0.027), CPM −0.011 (−0.018, −0.005), uplink +0.002 (n. s.).
   - **280 áut:** Q 0.851 / 0.689 / 0.908 / 0.732, MIX 0.736 / 0.659 / 0.815 / 0.676; PRR **+0.115** (+0.087, +0.143), CPM **+0.030** (+0.016, +0.044), uplink **+0.094** (+0.063, +0.124), SPATEM **+0.056** (+0.040, +0.073); presuny len 0.32 na auto za min (70 áut 1.39, 140 áut 1.72).
   - **Záver:** prínos výberu podľa kvality rastie s hustotou. Pri hustej premávke (280 áut, kanály preťažené) je zisk rádovo väčší než pri 70-140 autách a zlepšia sa všetky metriky vrátane CPM a SPATEM; pri 140 autách sa nevýhoda Q pri CPM prejaví len bez rozšírenia `--cpm-q` (viď `qt`).
+- **2026-12-04** – **CPM podľa kvality a DCC offload v zónach (`qtz`, zóny C a D, seedy 1-5, párovo s CQ/DQ a CMIX/DMIX z `final1`)** (`xgregorm_logs/qtz/qtz_eval.txt`; 30 behov, 0 zlyhaných). PRR / CPM spolu / uplink, rozdiel (95 % interval):
+  - **QT − Q** (CPM podľa kvality): C PRR +0.007 (−0.000, +0.014), **CPM +0.028** (+0.018, +0.037); D PRR −0.002 (n. s.), **CPM +0.035** (+0.028, +0.043); uplink a SPATEM bez zmeny.
+  - **QI1 − Q** (DCC offload 20 ms): C **PRR −0.060** (−0.084, −0.036), uplink −0.041, CPM n. s.; D PRR −0.001 (n. s.), uplink −0.019.
+  - **QTI1 − Q**: C **PRR −0.079** (−0.093, −0.066), CPM +0.038, uplink −0.053; D **PRR −0.037** (−0.053, −0.021), CPM +0.048, uplink −0.034. Voči MIX ostáva lepšie (C PRR +0.051, CPM +0.144; D +0.040, +0.098), SPATEM −0.006 až −0.010.
+  - **Záver:** CPM podľa kvality (`--cpm-q`) zlepší CPM aj v zónach bez straty pri CAM – je to bezpečné rozšírenie Q. DCC offload, ktorý v meste bez zón pomáhal (QTI1 najlepšie, viď `qt`), v zónach škodí CAM a uplinku: správa čakajúca na DCC ide cez NR bez ohľadu na nameranú kvalitu, teda aj do zóny, kde je NR zlé. Odporúčaná konfigurácia: **Q + `--cpm-q`**; offload len s kontrolou kvality cieľovej technológie (nerealizované).
 - Pozn.: v sekcii „Tok komunikácie“ je prehľad, čo ide cez ns-3 (CAM, kábel RSU-RSU) a čo cez
   TraCI (RSU -> semafor, mapa).
 
