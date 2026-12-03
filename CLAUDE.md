@@ -1327,6 +1327,11 @@ python3 xgregorm_car_eval.py xgregorm_logs/ext 201-203 XFW XMIX XQ XKH          
   - **Voči férovému DICART (DCX, `lit`):** QT − DCX PRR +0.055, CPM −0.008 (−0.014, −0.002); **QTI1 − DCX PRR +0.059 (+0.053, +0.064), CPM +0.010 (−0.002, +0.022), uplink +0.028; QI1 − DCX PRR +0.046, CPM +0.017 (+0.011, +0.023)**. Rozšírené Q (CPM podľa kvality + DCC offload) je teda pri CAM jasne lepšie a pri CPM aspoň rovnaké ako DICART. Zóny (`qtz`) bežia.
   - **`envx`, realistické okolie, férový DICART, seedy 201-203** (`env/envx_eval.txt`): EQ − EDCX PRR **+0.035** (+0.031, +0.038), CPM −0.020 (−0.033, −0.007), uplink +0.017; EDCX − EMIX PRR −0.019 (−0.028, −0.010). Rovnaký obraz ako v meste bez okolia (DCX − Q −0.037 / CPM +0.020).
   - **Overenie opravy LTE na Acoste** (883 áut, 9 buniek, Q, seed 1, 20 s, `xgregorm_logs/acosta/actest20.log`): dobehlo bez pádu (predtým vždy pád v 10.86 s); odovzdania LTE 557/557 OK, 40 RLF, zahodené správy pre zrušený kontext UE `NOUE:8`. Prvý pokus Claude Code zastavil pre nedostatok pamäte v 15. s, druhý bežal v systémovom scope s `MemoryHigh=5G`.
+- **2026-12-03** – **Hustota premávky (`dens`, 70 / 140 / 280 áut, Q a MIX, mesto bez zón, seedy 201-203)** (`xgregorm_pair.py`, výstup `xgregorm_logs/dens/dens_eval.txt`; 140 áut = `idea1`; 0 zlyhaných behov; beh s 280 autami ~3-4 h). PRR / CPM spolu / uplink / SPATEM, Q − MIX (95 % interval):
+  - **70 áut:** Q 0.934 / 0.904 / 0.974, MIX 0.920 / 0.908 / 0.969; PRR **+0.013** (+0.001, +0.026), CPM −0.004 (n. s.), uplink +0.005.
+  - **140 áut:** PRR **+0.017** (+0.007, +0.027), CPM −0.011 (−0.018, −0.005), uplink +0.002 (n. s.).
+  - **280 áut:** Q 0.851 / 0.689 / 0.908 / 0.732, MIX 0.736 / 0.659 / 0.815 / 0.676; PRR **+0.115** (+0.087, +0.143), CPM **+0.030** (+0.016, +0.044), uplink **+0.094** (+0.063, +0.124), SPATEM **+0.056** (+0.040, +0.073); presuny len 0.32 na auto za min (70 áut 1.39, 140 áut 1.72).
+  - **Záver:** prínos výberu podľa kvality rastie s hustotou. Pri hustej premávke (280 áut, kanály preťažené) je zisk rádovo väčší než pri 70-140 autách a zlepšia sa všetky metriky vrátane CPM a SPATEM; pri 140 autách sa nevýhoda Q pri CPM prejaví len bez rozšírenia `--cpm-q` (viď `qt`).
 - Pozn.: v sekcii „Tok komunikácie“ je prehľad, čo ide cez ns-3 (CAM, kábel RSU-RSU) a čo cez
   TraCI (RSU -> semafor, mapa).
 
