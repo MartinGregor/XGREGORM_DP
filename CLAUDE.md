@@ -1350,6 +1350,10 @@ python3 xgregorm_car_eval.py xgregorm_logs/ext 201-203 XFW XMIX XQ XKH          
   - Voči mape PM: A +0.008, **C +0.030, D +0.018** (všetko preukázané).
   - Podiel dosiahnuteľného zisku PRR (voči O3): A Q 86.8 % → **PX 92.9 %**, C 84.3 → 85.5 %, D 74.7 → 77.6 %; voči O0 (okamžitá znalosť bez výhľadu) v A PX 99.9 %.
   - **Záver (potvrdené na 10 seedoch):** PX je pri stálych zónach preukázateľne lepšie než Q vo všetkých metrikách a pri zmenách v čase neškodí (na rozdiel od PM). Prínos je však malý (+0.01 PRR) a obmedzený na prostredie, kde sa kvalita mení podľa miesta, nie času.
+- **2026-12-04** – **Spravodlivosť po autách a informácia v križovatke v zónach (`extz`, zóny C a D, 140 áut, MIX a Q, seedy 1-3)** (`xgregorm_car_eval.py`, `xgregorm_pair.py`, výstup `xgregorm_logs/extz/extz_eval.txt`; 12 behov, 0 zlyhaných). Odosielateľ 5. / 10. percentil PRR, podiel áut s PRR < 0.9; križovatka ≤ 0.5 / ≤ 1 s, nikdy:
+  - **C:** MIX 0.443 / 0.491, 95.5 %; 0.590 / 0.759, 5.7 % – **Q 0.650 / 0.690, 89.8 %; 0.702 / 0.874, 2.3 %**. Q − MIX: 10. percentil **+0.200** (+0.147, +0.253), autá < 0.9 −5.7 p. b. (−7.5, −3.9), križovatka ≤ 1 s **+0.116** (+0.079, +0.152); priemer PRR +0.129, CPM +0.103, uplink +0.095, SPATEM −0.009 (n. s.).
+  - **D:** MIX 0.511 / 0.551, 95.2 %; 0.655 / 0.817, 5.1 % – **Q 0.676 / 0.707, 87.9 %; 0.728 / 0.901, 1.8 %**. Q − MIX: 10. percentil **+0.156** (+0.075, +0.237), autá < 0.9 −7.4 p. b. (n. s.), ≤ 1 s **+0.084** (+0.042, +0.127); priemer PRR +0.079, CPM +0.049, uplink +0.066, SPATEM −0.009 (−0.017, −0.001).
+  - **Záver:** v zónach Q zdvihne najhoršie autá ešte viac než bez zón (10. percentil +0.16 až +0.20 oproti +0.02 v `ext`) a čerstvá informácia o aute na kolmom ramene križovatky (≤ 1 s) stúpne z 76-82 % na 87-90 % času. Pod 0.9 je však v zónach stále väčšina áut (88-90 %), zóny zhoršujú príjem pre všetkých.
 - Pozn.: v sekcii „Tok komunikácie“ je prehľad, čo ide cez ns-3 (CAM, kábel RSU-RSU) a čo cez
   TraCI (RSU -> semafor, mapa).
 
