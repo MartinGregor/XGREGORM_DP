@@ -1354,6 +1354,14 @@ python3 xgregorm_car_eval.py xgregorm_logs/ext 201-203 XFW XMIX XQ XKH          
   - **C:** MIX 0.443 / 0.491, 95.5 %; 0.590 / 0.759, 5.7 % – **Q 0.650 / 0.690, 89.8 %; 0.702 / 0.874, 2.3 %**. Q − MIX: 10. percentil **+0.200** (+0.147, +0.253), autá < 0.9 −5.7 p. b. (−7.5, −3.9), križovatka ≤ 1 s **+0.116** (+0.079, +0.152); priemer PRR +0.129, CPM +0.103, uplink +0.095, SPATEM −0.009 (n. s.).
   - **D:** MIX 0.511 / 0.551, 95.2 %; 0.655 / 0.817, 5.1 % – **Q 0.676 / 0.707, 87.9 %; 0.728 / 0.901, 1.8 %**. Q − MIX: 10. percentil **+0.156** (+0.075, +0.237), autá < 0.9 −7.4 p. b. (n. s.), ≤ 1 s **+0.084** (+0.042, +0.127); priemer PRR +0.079, CPM +0.049, uplink +0.066, SPATEM −0.009 (−0.017, −0.001).
   - **Záver:** v zónach Q zdvihne najhoršie autá ešte viac než bez zón (10. percentil +0.16 až +0.20 oproti +0.02 v `ext`) a čerstvá informácia o aute na kolmom ramene križovatky (≤ 1 s) stúpne z 76-82 % na 87-90 % času. Pod 0.9 je však v zónach stále väčšina áut (88-90 %), zóny zhoršujú príjem pre všetkých.
+- **2026-12-04** – **Rýchla reakcia Q (`qf`, `--q-fast 1`, zóny A, C, D a bez zón T, seedy 1-5, párovo s Q z `final1`, oraklami z `final2` a PX z `px`)** (`xgregorm_pair.py`, výstup `xgregorm_logs/qf/qf_eval.txt`; 20 behov, 0 zlyhaných). QF − Q (95 % interval):
+  - **A: PRR +0.017 (+0.011, +0.024)**, CPM +0.021, uplink +0.013, presuny −0.26 na auto za min.
+  - **C: PRR +0.018 (+0.013, +0.023)**, CPM +0.020, uplink +0.013, presuny −0.48.
+  - **D: PRR +0.014 (+0.008, +0.019)**, CPM +0.012, uplink +0.009, presuny −0.35.
+  - T (bez zón): PRR +0.000 (−0.005, +0.006), CPM −0.001 – bez rozdielu; presuny −0.63 (1.85 → 1.22 na auto za min). SPATEM vo všetkých bez zmeny.
+  - **Voči PX:** A +0.007 (+0.004, +0.010), **C +0.017**, **D +0.011** (všetko preukázané, aj CPM +0.007 až +0.016).
+  - **Voči orákulam:** QF − O0 (okamžitá znalosť bez skúšok) A +0.006 (+0.000, +0.012), C +0.001 (n. s.), D −0.007; QF − O3 A −0.005, C −0.010, D −0.014. CPM ostáva pod orákulami o 0.014-0.044 (oráky nemajú skúšky).
+  - **Záver:** rýchla reakcia na prudký pokles krátkeho okna je doteraz najlepšia realizovateľná politika: v zónach preukázateľne lepšia než Q aj PX vo všetkých metrikách, bez zón neškodí, a pritom prepína menej (bez losovania, len pri skutočnom poklese). Zo zvyšného rozdielu Q − O3 (seedy 1-5: A 0.022, C 0.028, D 0.027) uzavrie asi 77 / 65 / 50 %; v A a C je PRR na úrovni okamžitej znalosti O0. Odporúčaná konfigurácia sa mení na **Q + `--q-fast` + `--cpm-q`** (kombinácia zatiaľ nemeraná spolu).
 - Pozn.: v sekcii „Tok komunikácie“ je prehľad, čo ide cez ns-3 (CAM, kábel RSU-RSU) a čo cez
   TraCI (RSU -> semafor, mapa).
 
