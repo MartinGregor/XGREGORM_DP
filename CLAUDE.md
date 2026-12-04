@@ -1337,6 +1337,13 @@ python3 xgregorm_car_eval.py xgregorm_logs/ext 201-203 XFW XMIX XQ XKH          
   - **QI1 − Q** (DCC offload 20 ms): C **PRR −0.060** (−0.084, −0.036), uplink −0.041, CPM n. s.; D PRR −0.001 (n. s.), uplink −0.019.
   - **QTI1 − Q**: C **PRR −0.079** (−0.093, −0.066), CPM +0.038, uplink −0.053; D **PRR −0.037** (−0.053, −0.021), CPM +0.048, uplink −0.034. Voči MIX ostáva lepšie (C PRR +0.051, CPM +0.144; D +0.040, +0.098), SPATEM −0.006 až −0.010.
   - **Záver:** CPM podľa kvality (`--cpm-q`) zlepší CPM aj v zónach bez straty pri CAM – je to bezpečné rozšírenie Q. DCC offload, ktorý v meste bez zón pomáhal (QTI1 najlepšie, viď `qt`), v zónach škodí CAM a uplinku: správa čakajúca na DCC ide cez NR bez ohľadu na nameranú kvalitu, teda aj do zóny, kde je NR zlé. Odporúčaná konfigurácia: **Q + `--cpm-q`**; offload len s kontrolou kvality cieľovej technológie (nerealizované).
+- **2026-12-04** – **Spravodlivosť po autách a informácia v križovatke (`ext`, mesto bez zón, 140 áut, FW / MIX / Q / KH, seedy 201-203)** (`xgregorm_car_eval.py`, výstup `xgregorm_logs/ext/ext_eval.txt`; 12 behov, 0 zlyhaných). PRR po autách (odosielateľ: 5. / 10. percentil, podiel áut s PRR < 0.9; prijímač: 5. percentil, podiel < 0.9) a dvojice áut na kolmých ramenách križovatky (podiel času, keď je posledná CAM od druhého auta staršia najviac 0.5 / 1.0 s, nikdy):
+  - FW 0.764 / 0.793, 78 %; 0.820, 97 %; 0.734 / 0.917, 1.8 %
+  - MIX 0.830 / 0.847, 54 %; 0.843, 62 %; 0.754 / 0.922, 3.0 %
+  - **Q 0.846 / 0.866, 31 %; 0.877, 33 %; 0.782 / 0.957, 0.8 %**
+  - KH 0.677 / 0.698, 99.5 %; 0.702, 100 %; 0.664 / 0.841, 4.7 %
+  - Párovo Q − MIX: 10. percentil odosielateľa +0.019 (+0.006, +0.032), autá s PRR < 0.9 **−23 p. b.** (−30, −16), križovatka ≤ 0.5 s +0.028 (+0.027, +0.029), ≤ 1 s **+0.035** (+0.024, +0.047). Q − FW: autá < 0.9 −47 p. b., ≤ 1 s +0.041. Q − KH: autá < 0.9 −69 p. b., ≤ 1 s +0.116.
+  - **Záver:** zisk Q nie je len v priemere – zdvihne najhoršie autá (podiel áut pod 0.9 klesne z 54 % pri MIX na 31 %) a v križovatke má auto čerstvú informáciu (≤ 1 s) o aute na kolmom ramene v 95.7 % času (MIX 92.2 %, FW 91.7 %), dvojice bez akejkoľvek CAM 0.8 % (MIX 3.0 %).
 - Pozn.: v sekcii „Tok komunikácie“ je prehľad, čo ide cez ns-3 (CAM, kábel RSU-RSU) a čo cez
   TraCI (RSU -> semafor, mapa).
 
