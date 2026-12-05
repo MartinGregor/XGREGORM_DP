@@ -5,7 +5,7 @@ a čo všetko sa spravilo**. Podrobné tabuľky a závery sú v Denníku v `CLAU
 
 ## 00. Fronta pozastavená 2026-12-05 17:15 (má prednosť pred zvyškom súboru)
 
-Na želanie: rozbehnuté behy sa dorobia, nové sa nespúšťajú. Spúšťače (`xgregorm_tmp_lane.sh`, `xgregorm_tmp_bologna.sh`, `xgregorm_series.py`) sú ukončené, dobiehajú len **BMIX_s2** (Acosta) a **PEKH_s2** (Pasubio env).
+Na želanie: rozbehnuté behy sa dorobia, nové sa nespúšťajú. Spúšťače (`xgregorm_tmp_lane.sh`, `xgregorm_tmp_bologna.sh`, `xgregorm_series.py`) sú ukončené, BMIX_s2 dobehol, PEKH_s2 zastavený na želanie 2026-12-05 19:05 (v 38. s, nič nebeží).
 
 **Hotové a vyhodnotené** (Denník v `CLAUDE.md`): všetko okrem Bologne – sens, envx, qt, qtz, px2, dens, ext, extz, qf.
 
@@ -13,10 +13,10 @@ Na želanie: rozbehnuté behy sa dorobia, nové sa nespúšťajú. Spúšťače 
 
 | séria | spec | hotové | zostáva |
 |---|---|---|---|
-| Acosta | `xgregorm_logs/acosta.json` | s1 všetky (BQ, BMIX, BKH, BLD, BDC), BQ_s2 (+ BMIX_s2, ak dobehne) | s2: BKH, BLD, BDC; s3 všetky |
+| Acosta | `xgregorm_logs/acosta.json` | s1 všetky (BQ, BMIX, BKH, BLD, BDC), BQ_s2, BMIX_s2 | s2: BKH, BLD, BDC; s3 všetky |
 | Pasubio | `pasubio.json` | nič | 15 behov |
 | Acosta env | `acosta_env.json` | nič | 12 behov |
-| Pasubio env | `pasubio_env.json` | s1 všetky (PEQ, PEMIX, PEKH, PEDC), PEQ_s2, PEMIX_s2 (+ PEKH_s2, ak dobehne) | PEDC_s2, s3 všetky |
+| Pasubio env | `pasubio_env.json` | s1 všetky (PEQ, PEMIX, PEKH, PEDC), PEQ_s2, PEMIX_s2 | PEKH_s2 (zastavený v 38. s, pustí sa znova), PEDC_s2, s3 všetky |
 | 1000 áut | `big1000.json` | nič | Q, MIX (MEM 12G) |
 
 **Pokračovanie** (`xgregorm_series.py` hotové behy preskočí, nedokončené pustí znova; po reštarte WSL `systemd-run --user` nefunguje, preto sudo):
