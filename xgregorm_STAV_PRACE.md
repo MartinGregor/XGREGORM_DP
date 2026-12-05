@@ -3,6 +3,31 @@
 Zapísané 2026-11-02 po zastavení behov. Tento súbor hovorí, **kde sa práca zastavila, ako v nej pokračovať
 a čo všetko sa spravilo**. Podrobné tabuľky a závery sú v Denníku v `CLAUDE.md`, pravidlá projektu tiež tam.
 
+## 00. Fronta pozastavená 2026-12-05 17:15 (má prednosť pred zvyškom súboru)
+
+Na želanie: rozbehnuté behy sa dorobia, nové sa nespúšťajú. Spúšťače (`xgregorm_tmp_lane.sh`, `xgregorm_tmp_bologna.sh`, `xgregorm_series.py`) sú ukončené, dobiehajú len **BMIX_s2** (Acosta) a **PEKH_s2** (Pasubio env).
+
+**Hotové a vyhodnotené** (Denník v `CLAUDE.md`): všetko okrem Bologne – sens, envx, qt, qtz, px2, dens, ext, extz, qf.
+
+**Zostáva (Bologna, 60 s simulácie, ~3-4.5 h na beh, 1 beh ~10-15 GB RAM):**
+
+| séria | spec | hotové | zostáva |
+|---|---|---|---|
+| Acosta | `xgregorm_logs/acosta.json` | s1 všetky (BQ, BMIX, BKH, BLD, BDC), BQ_s2 (+ BMIX_s2, ak dobehne) | s2: BKH, BLD, BDC; s3 všetky |
+| Pasubio | `pasubio.json` | nič | 15 behov |
+| Acosta env | `acosta_env.json` | nič | 12 behov |
+| Pasubio env | `pasubio_env.json` | s1 všetky (PEQ, PEMIX, PEKH, PEDC), PEQ_s2, PEMIX_s2 (+ PEKH_s2, ak dobehne) | PEDC_s2, s3 všetky |
+| 1000 áut | `big1000.json` | nič | Q, MIX (MEM 12G) |
+
+**Pokračovanie** (`xgregorm_series.py` hotové behy preskočí, nedokončené pustí znova; po reštarte WSL `systemd-run --user` nefunguje, preto sudo):
+```bash
+cd ~/VaN3Twin/ns-3-dev
+# rad 1 (Acosta -> Pasubio -> 1000 aut) a rad 2 (env série), kazdy 1 beh naraz
+echo <heslo> | setsid nohup sudo -S env JOBS=1 MEM=11500M setsid nohup bash ./xgregorm_tmp_lane.sh acosta.json pasubio.json big1000.json >/dev/null 2>&1 & disown
+echo <heslo> | setsid nohup sudo -S env JOBS=1 MEM=12500M setsid nohup bash ./xgregorm_tmp_lane.sh pasubio_env.json acosta_env.json >/dev/null 2>&1 & disown
+```
+Pozor na pamäť (22 GB): dva behy Bologne naraz sa zmestia len vtedy, keď nemajú vrchol súčasne (Acosta ~12 GB, Pasubio env až ~15 GB pri DICART). Pri súbehu jeden scope zmraziť (`echo 1 > /sys/fs/cgroup/<ControlGroup>/cgroup.freeze`, `echo 4G > .../memory.reclaim`) a rozmraziť po dobehu druhého. Swapfile `/swapfile_xg` (8 GB) platí do reštartu WSL. Pred spustením zmazať zvyšky `src/automotive/examples/xgregorm_<beh>/` a `xgregorm_tmp_<beh>/` (series.py ich zmaže aj sám pri štarte behu).
+
 ## 0. Aktuálny stav (2026-11-17, má prednosť pred zvyškom súboru)
 
 Po pripomienkach z obhajoby (podrobne v Denníku 2026-11-17 v `CLAUDE.md`):
