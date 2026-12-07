@@ -1362,6 +1362,11 @@ python3 xgregorm_car_eval.py xgregorm_logs/ext 201-203 XFW XMIX XQ XKH          
   - **Voči PX:** A +0.007 (+0.004, +0.010), **C +0.017**, **D +0.011** (všetko preukázané, aj CPM +0.007 až +0.016).
   - **Voči orákulam:** QF − O0 (okamžitá znalosť bez skúšok) A +0.006 (+0.000, +0.012), C +0.001 (n. s.), D −0.007; QF − O3 A −0.005, C −0.010, D −0.014. CPM ostáva pod orákulami o 0.014-0.044 (oráky nemajú skúšky).
   - **Záver:** rýchla reakcia na prudký pokles krátkeho okna je doteraz najlepšia realizovateľná politika: v zónach preukázateľne lepšia než Q aj PX vo všetkých metrikách, bez zón neškodí, a pritom prepína menej (bez losovania, len pri skutočnom poklese). Zo zvyšného rozdielu Q − O3 (seedy 1-5: A 0.022, C 0.028, D 0.027) uzavrie asi 77 / 65 / 50 %; v A a C je PRR na úrovni okamžitej znalosti O0. Odporúčaná konfigurácia sa mení na **Q + `--q-fast` + `--cpm-q`** (kombinácia zatiaľ nemeraná spolu).
+- **2026-12-08** – **Bologna Pasubio s realistickým okolím (`pasubio_env`, 704 áut, 15 RSU, 9 buniek, 60 s, od 20 s, seedy 1-3; PEQ, PEMIX, PEKH, PEDC = Q, MIX, Khalid, férový DICART `--dic-ctl-hz 2`)** (`xgregorm_pair.py`, výstup `xgregorm_logs/pasubio_env/pasubio_env_eval.txt`; 12 behov, 0 zlyhaných, beh 3.5-4.6 h). PRR / CPM spolu / uplink / SPATEM: PEQ 0.856 / 0.658 / 0.879 / 0.620, PEMIX 0.817 / 0.685 / 0.840 / 0.654, PEKH 0.557 / 0.535 / 0.620 / 0.654, PEDC 0.702 / 0.671 / 0.755 / 0.515. Párovo (95 % interval, n = 3):
+  - **Q − MIX:** PRR **+0.039** (+0.025, +0.053), uplink **+0.039** (+0.027, +0.051), CPM **−0.028** (−0.035, −0.021), SPATEM −0.035 (−0.042, −0.028); presuny 0.61 na auto za min.
+  - **Q − KH:** PRR **+0.299** (+0.295, +0.302), CPM +0.123, uplink +0.260, SPATEM −0.034 (−0.053, −0.016).
+  - **Q − DCX:** PRR **+0.154** (+0.142, +0.166), uplink +0.125, SPATEM +0.104, CPM −0.013 (−0.021, −0.006).
+  - **Záver:** na publikovanom scenári s hustou premávkou a realistickým okolím je poradie pri CAM a uplinku rovnaké ako v meste (Q > MIX > DCX > KH) a zisk Q voči MIX je väčší než v meste bez zón (+0.039 oproti +0.018). Q bez `--cpm-q` má horšie CPM a SPATEM než MIX (CPM ide hlavnou technológiou), rovnako ako v meste; to rieši rozšírenie z `qt` (tu nemerané).
 - Pozn.: v sekcii „Tok komunikácie“ je prehľad, čo ide cez ns-3 (CAM, kábel RSU-RSU) a čo cez
   TraCI (RSU -> semafor, mapa).
 
