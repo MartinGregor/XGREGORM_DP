@@ -1367,6 +1367,12 @@ python3 xgregorm_car_eval.py xgregorm_logs/ext 201-203 XFW XMIX XQ XKH          
   - **Q − KH:** PRR **+0.299** (+0.295, +0.302), CPM +0.123, uplink +0.260, SPATEM −0.034 (−0.053, −0.016).
   - **Q − DCX:** PRR **+0.154** (+0.142, +0.166), uplink +0.125, SPATEM +0.104, CPM −0.013 (−0.021, −0.006).
   - **Záver:** na publikovanom scenári s hustou premávkou a realistickým okolím je poradie pri CAM a uplinku rovnaké ako v meste (Q > MIX > DCX > KH) a zisk Q voči MIX je väčší než v meste bez zón (+0.039 oproti +0.018). Q bez `--cpm-q` má horšie CPM a SPATEM než MIX (CPM ide hlavnou technológiou), rovnako ako v meste; to rieši rozšírenie z `qt` (tu nemerané).
+- **2026-12-08** – **Bologna Acosta (`acosta`, publikovaný scenár iTETRIS, 883 áut, 9 buniek LTE, 60 s, od 20 s, seedy 1-3; BQ, BMIX, BKH, BLD, BDC = Q, MIX, Khalid, podľa vyťaženia, férový DICART `--dic-ctl-hz 2`)** (`xgregorm_pair.py`, výstup `xgregorm_logs/acosta/acosta_eval.txt`; 15 behov po oprave LTE z 2026-12-02, 0 zlyhaných, beh 2.7-5.9 h; zahodené správy RRC pre zrušený kontext UE `NOUE` 0-8 na beh). PRR / CPM spolu / uplink / SPATEM: BQ 0.853 / 0.640 / 0.864 / 0.583, BMIX 0.809 / 0.652 / 0.828 / 0.579, BLD 0.800 / 0.619 / 0.804 / 0.587, BDC 0.683 / 0.627 / 0.720 / 0.428, BKH 0.561 / 0.503 / 0.625 / 0.633. Párovo (95 % interval, n = 3):
+  - **Q − MIX:** PRR **+0.044** (+0.030, +0.058), uplink **+0.036** (+0.025, +0.046), CPM −0.013 (−0.026, −0.000), SPATEM +0.004 (n. s.); presuny 0.83 na auto za min.
+  - **Q − LD:** PRR **+0.053** (+0.042, +0.063), CPM +0.021, uplink +0.060.
+  - **Q − DCX:** PRR **+0.169** (+0.158, +0.181), uplink +0.144, SPATEM +0.155, CPM +0.013 (+0.001, +0.025).
+  - **Q − KH:** PRR **+0.291** (+0.281, +0.302), CPM +0.137, uplink +0.239, SPATEM −0.049.
+  - **Záver:** aj na druhom publikovanom scenári (bez realistického okolia) je poradie pri CAM a uplinku Q > MIX ≈ LD > DCX > KH, zisk Q voči MIX +0.044 PRR (Pasubio s okolím +0.039, mesto bez zón +0.018). Na rozdiel od mesta je Q pri CPM lepšie než DICART aj LD; voči MIX má CPM o 0.013 horšie (CPM hlavnou technológiou, `--cpm-q` tu nemerané).
 - Pozn.: v sekcii „Tok komunikácie“ je prehľad, čo ide cez ns-3 (CAM, kábel RSU-RSU) a čo cez
   TraCI (RSU -> semafor, mapa).
 
