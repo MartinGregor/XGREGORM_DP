@@ -1378,6 +1378,12 @@ python3 xgregorm_car_eval.py xgregorm_logs/ext 201-203 XFW XMIX XQ XKH          
   - **Q − DCX:** PRR **+0.168** (+0.164, +0.173), uplink +0.148, SPATEM +0.162, CPM +0.013 (+0.008, +0.019).
   - **Q − KH:** PRR **+0.295** (+0.285, +0.304), CPM +0.139, uplink +0.255, SPATEM −0.048 (−0.065, −0.031).
   - **Záver:** okolie výsledky na Acoste takmer nemení (bez okolia Q − MIX +0.044, DCX +0.169, KH +0.291); poradie pri CAM a uplinku Q > MIX > DCX > KH je rovnaké na oboch publikovaných scenároch s okolím aj bez neho. Q má voči MIX o 0.012 horšie CPM (CPM hlavnou technológiou, `--cpm-q` tu nemerané).
+- **2026-12-10** – **Bologna Pasubio bez okolia (`pasubio`, publikovaný scenár iTETRIS, 704 áut, 15 RSU, 9 buniek LTE, 60 s, od 20 s, seedy 1-3; PQ, PMIX, PKH, PLD, PDC = Q, MIX, Khalid, podľa vyťaženia, férový DICART `--dic-ctl-hz 2`)** (`xgregorm_pair.py`, výstup `xgregorm_logs/pasubio/pasubio_eval.txt`; 15 behov, 0 zlyhaných, beh 2.2-5.4 h, `NOUE` 0, zahodené NR pakety 0-4 na beh). PRR / CPM spolu / uplink / SPATEM: PQ 0.853 / 0.658 / 0.877 / 0.618, PMIX 0.816 / 0.684 / 0.840 / 0.640, PLD 0.803 / 0.649 / 0.821 / 0.602, PDC 0.700 / 0.670 / 0.752 / 0.515, PKH 0.557 / 0.534 / 0.620 / 0.665. Párovo (95 % interval, n = 3):
+  - **Q − MIX:** PRR **+0.038** (+0.029, +0.046), uplink **+0.038** (+0.034, +0.041), CPM **−0.027** (−0.036, −0.018), SPATEM −0.021 (n. s.); presuny 0.59 na auto za min.
+  - **Q − LD:** PRR **+0.050** (+0.049, +0.051), uplink +0.056, CPM +0.008 (n. s.), SPATEM +0.017 (n. s.).
+  - **Q − DCX:** PRR **+0.153** (+0.146, +0.161), uplink +0.126, SPATEM +0.103, CPM −0.012 (−0.024, −0.000).
+  - **Q − KH:** PRR **+0.296** (+0.285, +0.307), CPM +0.123, uplink +0.258, SPATEM −0.047 (−0.064, −0.030).
+  - **Záver:** výsledky Pasubia bez okolia sú prakticky rovnaké ako s okolím (Q − MIX +0.039, DCX +0.154, KH +0.299). Na oboch publikovaných scenároch, s okolím aj bez neho, je poradie pri CAM a uplinku Q > MIX ≈ LD > DCX > KH a zisk Q voči MIX +0.033 až +0.044 PRR. Q bez `--cpm-q` má voči MIX horšie CPM (−0.012 až −0.028, CPM ide hlavnou technológiou).
 - Pozn.: v sekcii „Tok komunikácie“ je prehľad, čo ide cez ns-3 (CAM, kábel RSU-RSU) a čo cez
   TraCI (RSU -> semafor, mapa).
 
