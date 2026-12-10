@@ -1373,6 +1373,11 @@ python3 xgregorm_car_eval.py xgregorm_logs/ext 201-203 XFW XMIX XQ XKH          
   - **Q − DCX:** PRR **+0.169** (+0.158, +0.181), uplink +0.144, SPATEM +0.155, CPM +0.013 (+0.001, +0.025).
   - **Q − KH:** PRR **+0.291** (+0.281, +0.302), CPM +0.137, uplink +0.239, SPATEM −0.049.
   - **Záver:** aj na druhom publikovanom scenári (bez realistického okolia) je poradie pri CAM a uplinku Q > MIX ≈ LD > DCX > KH, zisk Q voči MIX +0.044 PRR (Pasubio s okolím +0.039, mesto bez zón +0.018). Na rozdiel od mesta je Q pri CPM lepšie než DICART aj LD; voči MIX má CPM o 0.013 horšie (CPM hlavnou technológiou, `--cpm-q` tu nemerané).
+- **2026-12-10** – **Bologna Acosta s realistickým okolím (`acosta_env`, 883 áut, 9 buniek LTE, 60 s, od 20 s, seedy 1-3; BEQ, BEMIX, BEKH, BEDC = Q, MIX, Khalid, férový DICART `--dic-ctl-hz 2`; okolie ako `env.json`: 1726 telefónov v 757 autách, 40 chodcov, 272 kancelárií s Wi-Fi 6E)** (`xgregorm_pair.py`, výstup `xgregorm_logs/acosta_env/acosta_env_eval.txt`; 12 behov, 0 zlyhaných, strážca pamäte ich niekoľkokrát pozastavil, `NOUE` 0-8 na beh). PRR / CPM spolu / uplink / SPATEM: BEQ 0.853 / 0.641 / 0.866 / 0.584, BEMIX 0.820 / 0.652 / 0.836 / 0.583, BEDC 0.685 / 0.627 / 0.718 / 0.422, BEKH 0.558 / 0.502 / 0.611 / 0.632. Párovo (95 % interval, n = 3):
+  - **Q − MIX:** PRR **+0.033** (+0.025, +0.041), uplink **+0.029** (+0.014, +0.045), CPM −0.012 (−0.020, −0.004), SPATEM +0.001 (n. s.); presuny 0.81 na auto za min.
+  - **Q − DCX:** PRR **+0.168** (+0.164, +0.173), uplink +0.148, SPATEM +0.162, CPM +0.013 (+0.008, +0.019).
+  - **Q − KH:** PRR **+0.295** (+0.285, +0.304), CPM +0.139, uplink +0.255, SPATEM −0.048 (−0.065, −0.031).
+  - **Záver:** okolie výsledky na Acoste takmer nemení (bez okolia Q − MIX +0.044, DCX +0.169, KH +0.291); poradie pri CAM a uplinku Q > MIX > DCX > KH je rovnaké na oboch publikovaných scenároch s okolím aj bez neho. Q má voči MIX o 0.012 horšie CPM (CPM hlavnou technológiou, `--cpm-q` tu nemerané).
 - Pozn.: v sekcii „Tok komunikácie“ je prehľad, čo ide cez ns-3 (CAM, kábel RSU-RSU) a čo cez
   TraCI (RSU -> semafor, mapa).
 
