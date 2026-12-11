@@ -1651,7 +1651,14 @@ NrSpectrumPhy::StartTxSlCtrlFrames (const Ptr<PacketBurst>& pb, Time duration)
   switch (m_state)
     {
     case RX_DATA:
-      /* no break */
+      if (!m_slRxSigParamInfo.empty ())
+        {
+          // xgregorm: povodne NS_FATAL_ERROR; prijem sidelinku sa ukonci a vysiela sa (half-duplex)
+          XgAbortSlRxForTx ();
+          goto xg_tx;
+        }
+      NS_FATAL_ERROR ("Cannot TX while RX.");
+      break;
     case RX_DL_CTRL:
       /* no break */
     case RX_UL_CTRL:
@@ -1664,6 +1671,7 @@ NrSpectrumPhy::StartTxSlCtrlFrames (const Ptr<PacketBurst>& pb, Time duration)
       NS_LOG_WARN ("Start transmitting NR SL CTRL while in CCA_BUSY state.");
       /* no break */
       case IDLE:
+      xg_tx: // xgregorm
       {
         NS_ASSERT (m_txPsd);
 
@@ -1703,7 +1711,14 @@ NrSpectrumPhy::StartTxSlDataFrames (const Ptr<PacketBurst>& pb, Time duration)
   switch (m_state)
     {
     case RX_DATA:
-      /* no break */
+      if (!m_slRxSigParamInfo.empty ())
+        {
+          // xgregorm: povodne NS_FATAL_ERROR; prijem sidelinku sa ukonci a vysiela sa (half-duplex)
+          XgAbortSlRxForTx ();
+          goto xg_tx;
+        }
+      NS_FATAL_ERROR ("Cannot TX while RX.");
+      break;
     case RX_DL_CTRL:
       /* no break */
     case RX_UL_CTRL:
@@ -1716,6 +1731,7 @@ NrSpectrumPhy::StartTxSlDataFrames (const Ptr<PacketBurst>& pb, Time duration)
       NS_LOG_WARN ("Start transmitting NR SL DATA while in CCA_BUSY state.");
       /* no break */
       case IDLE:
+      xg_tx: // xgregorm
       {
         NS_ASSERT (m_txPsd);
 
@@ -1780,7 +1796,7 @@ NrSpectrumPhy::StartRxSlFrame (Ptr<NrSpectrumSignalParametersSlFrame> params)
             m_firstRxStart = Simulator::Now ();
             m_firstRxDuration = params->duration;
             NS_LOG_LOGIC ("Scheduling EndRxSlFrame with delay " << params->duration.GetSeconds () << "s");
-            Simulator::Schedule (params->duration, &NrSpectrumPhy::EndRxSlFrame, this);
+            m_xgEndRxSlEvent = Simulator::Schedule (params->duration, &NrSpectrumPhy::EndRxSlFrame, this); // xgregorm: EventId
           }
         else
           {
@@ -1818,6 +1834,18 @@ NrSpectrumPhy::StartRxSlFrame (Ptr<NrSpectrumSignalParametersSlFrame> params)
         break;
       }
     }
+}
+
+uint64_t NrSpectrumPhy::m_xgTxDuringSlRx = 0; // xgregorm
+
+void
+NrSpectrumPhy::XgAbortSlRxForTx ()
+{
+  // xgregorm: vysielanie zacina, kym este dobieha prijem sidelinku (signal z predosleho slotu oneskoreny
+  // sirenim). Prijem sa ukonci hned - dekoduje sa s interferenciou nameranou doteraz -, potom sa vysiela.
+  m_xgTxDuringSlRx++;
+  m_xgEndRxSlEvent.Cancel ();
+  EndRxSlFrame ();
 }
 
 void

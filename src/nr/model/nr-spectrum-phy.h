@@ -86,6 +86,10 @@ class UniformPlanarArray;
 class NrSpectrumPhy : public SpectrumPhy
 {
 public:
+  // xgregorm: pocet vysielani sidelinku, ktore zacali pocas prebiehajuceho prijmu sidelinku (povodne NS_FATAL_ERROR
+  // "Cannot TX while RX." - pad pri 1000 autach v 42 s); prijem sa predcasne ukonci (dekoduje sa, co prislo) a vysiela sa
+  // (half-duplex, vysielanie ma prednost). Vypis XGREGORM-NRHDX v xgregorm-hybrid.
+  static uint64_t m_xgTxDuringSlRx;
   /**
    * \brief Get the object TypeId
    * \return the object TypeId
@@ -944,6 +948,8 @@ private:
   std::vector<SpectrumValue> m_slSinrPerceived; //!< SINR for each NR Sidelink packet received
   std::vector<SpectrumValue> m_slSigPerceived; //!< PSD for each NR Sidelink packet received
   std::vector< SlRxSigParamInfo > m_slRxSigParamInfo; //!< NR Sidelink received signal parameter info
+  EventId m_xgEndRxSlEvent; //!< xgregorm: naplanovany EndRxSlFrame (aby sa dal pri vysielani zrusit)
+  void XgAbortSlRxForTx (); //!< xgregorm: predcasne ukoncenie prijmu sidelinku pred vysielanim
   bool m_dropTbOnRbCollisionEnabled {false}; //!< when true, drop all receptions on colliding RBs regardless SINR value.
   bool m_slDataErrorModelEnabled {true}; //!< whether the phy error model for NR Sidelink DATA is enabled, by default is enabled
   bool m_slCtrlErrorModelEnabled {true}; //!< whether the phy error model for NR Sidelink CTRL is enabled, by default is enabled

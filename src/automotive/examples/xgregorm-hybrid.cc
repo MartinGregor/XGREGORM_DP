@@ -2344,6 +2344,7 @@ main (int argc, char *argv[])
     xgbg::print ();
   std::cout << "XGREGORM-WIFIFRAMES,N:" << xgload::wFrames << ",BYTES:" << xgload::wBytes << std::endl;
   std::cout << "XGREGORM-NRDROP,N:" << NrNetDevice::m_xgUnknownIpDrops << std::endl;
+  std::cout << "XGREGORM-NRHDX,N:" << NrSpectrumPhy::m_xgTxDuringSlRx << std::endl; // xgregorm: vysielanie NR pocas prijmu (povodne pad)
   std::cout << "XGREGORM-LTEHO,START:" << g_ho[0] << ",OK:" << g_ho[1] << ",ERR:" << g_ho[2] << ",RLF:" << g_ho[3] << std::endl;
   // casova os po 1 s: T<sekunda>:pocet CAM pre masku 0..7 (oddelene /)
   std::cout << "XGREGORM-HYBT";
