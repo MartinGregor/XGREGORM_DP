@@ -1,0 +1,39 @@
+Scenario: src/automotive/examples/xgregorm_Q_s1/
+  map          : city center, 25 intersections, blocks 165-307 m, 3 lanes per direction, ring road 200 m out (3 lanes, 50 km/h)
+  traffic light: 25 (4-arm intersections only), green 30 s, yellow 3 s
+  gates        : priority (city to bypass connection)
+  traffic      : 1000 vehicles (100 ambulances), 360 loops, all start at t=0
+  RSU          : 25
+  buildings    : 543 boxes in the city blocks (--channel urban)
+  preview      : sumo-gui -c src/automotive/examples/xgregorm_Q_s1/xgregorm_map.sumo.cfg
+
+>>> xgregorm-hybrid
+
+[0/2] Re-checking globbed directories...
+ninja: no work to do.
+XGREGORM-BUILDINGS,543
+XGREGORM-COEX,W_MHZ:5900/10,NR_MHZ:5885/20,OVERLAP_MHZ:0,ACLR_DB:30,CCA_ED_DBM:-65
+Sumo: wait for socket: 1s
+Loading configuration ... done.
+***Starting server on port 3401 ***
+Loading net-file from 'src/automotive/examples/xgregorm_Q_s1/xgregorm_map.net.xml' ... done (26ms).
+Loading additional-files from 'src/automotive/examples/xgregorm_Q_s1/stations.xml' ... done (0ms).
+Loading additional-files from 'src/automotive/examples/xgregorm_Q_s1/xgregorm_buildings.poly.xml' ... done (1ms).
+Loading done.
+Simulation version 1.18.0 started with time: 0.00.
+  LIVE  time | veh | CONNECTED to infrastructure:   | main technology (sum 100 %):     | as backup:      | load mean (max): 802.11p CBR    NR SL-CBR (est.)  LTE UL PRB
+             |     | 802.11p    NR      LTE         | 802.11p   NR     LTE    none    |  NR     LTE     |
+  LIVE     1 s | 1000 |  27.3 %   0.0 % 100.0 %       |  50.6 %  49.4 %   0.0 %   0.0 % |   0.0 %  16.6 % |     15.30 % (52.70)   0.00 % ( 0.00)   3.83 % (22.74)
+  LIVE     2 s | 1000 |   0.0 %   0.0 % 100.0 %       |  50.6 %  49.4 %   0.0 %   0.0 % |   0.0 %  15.4 % |     23.67 % (94.79)   0.00 % ( 0.00)  19.07 % (48.18)
+  LIVE     3 s | 1000 |   0.0 %   0.0 % 100.0 %       |  56.0 %  44.0 %   0.0 %   0.0 % |   0.0 %  13.7 % |     26.13 % (80.87)  50.50 % (100.00)  24.69 % (49.50)
+  LIVE     4 s | 1000 |   0.0 %   0.0 % 100.0 %       |  63.7 %  36.3 %   0.0 %   0.0 % |   0.0 %  12.4 % |     27.12 % (67.37)  46.09 % (100.00)  25.95 % (54.04)
+  LIVE     5 s | 1000 |   0.0 %   0.0 %  99.9 %       |  65.3 %  34.7 %   0.0 %   0.0 % |   0.0 %  12.2 % |     29.68 % (79.85)  42.70 % (100.00)  26.95 % (59.66)
+  LIVE     6 s | 1000 |   0.0 %   0.0 %  99.8 %       |  64.9 %  35.1 %   0.0 %   0.0 % |   0.0 %  11.3 % |     30.17 % (73.03)  47.03 % (100.00)  25.52 % (59.94)
+  LIVE     7 s | 1000 |   0.0 %   0.0 % 100.0 %       |  63.5 %  36.5 %   0.0 %   0.0 % |   0.0 %  11.0 % |     30.35 % (69.63)  46.19 % (100.00)  25.09 % (53.70)
+  LIVE     8 s | 1000 |   0.0 %   0.0 %  99.9 %       |  62.6 %  37.4 %   0.0 %   0.0 % |   0.0 %  11.8 % |     30.76 % (75.43)  51.12 % (100.00)  28.17 % (53.46)
+  LIVE     9 s | 1000 |   0.0 %   0.0 % 100.0 %       |  62.2 %  37.8 %   0.0 %   0.0 % |   0.0 %  11.5 % |     30.40 % (66.67)  49.03 % (100.00)  27.04 % (52.92)
+  LIVE    10 s | 1000 |   0.0 %   0.0 %  99.9 %       |  62.2 %  37.8 %   0.0 %   0.0 % |   0.0 %  12.5 % |     31.64 % (73.03)  51.93 % (100.00)  26.42 % (46.08)
+  LIVE    11 s | 1000 |   0.0 %   0.0 % 100.0 %       |  61.5 %  38.5 %   0.0 %   0.0 % |   0.0 %  12.4 % |     31.46 % (70.99)  50.78 % (100.00)  23.71 % (55.14)
+  LIVE    12 s | 1000 |   0.0 %   0.0 % 100.0 %       |  61.2 %  38.8 %   0.0 %   0.0 % |   0.0 %  13.5 % |     31.74 % (72.32)  52.23 % (100.00)  22.76 % (54.48)
+  LIVE    13 s | 1000 |   0.0 %   0.0 % 100.0 %       |  61.4 %  38.6 %   0.0 %   0.0 % |   0.0 %  13.2 % |     32.46 % (70.17)  53.61 % (100.00)  26.16 % (57.30)
+Terminated
