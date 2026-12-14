@@ -7,7 +7,7 @@ Na vyhodnotenie vzniklo simulačné prostredie postavené na ns-3, SUMO a VaN3Tw
 Hlavné zistenia:
 
 \begin{enumerate}
-\item Výber podľa nameranej kvality preukázateľne zlepšuje doručenie CAM vo všetkých scenároch. Pri lokálnych zhoršeniach a hustej premávke zlepšuje aj uplink k infraštruktúre, vek informácie a spravodlivosť medzi vozidlami. Zisk rastie s nerovnorodosťou prostredia a s hustotou: od +1,8 bodu v ustálenom meste po +13 bodov pri lokálnych zhoršeniach a +11,5 bodu pri hustej premávke.
+\item Výber podľa nameranej kvality preukázateľne zlepšuje doručenie CAM vo všetkých scenároch. Pri lokálnych zhoršeniach a hustej premávke zlepšuje aj uplink k infraštruktúre, vek informácie a spravodlivosť medzi vozidlami. Zisk rastie s nerovnorodosťou prostredia a s hustotou: od +1,8 bodu v ustálenom meste (tam však takmer celý z kópií v skúškach, bez nich +0,4 bodu a nepreukázane) po +13 bodov pri lokálnych zhoršeniach a +11,5 bodu pri hustej premávke.
 \item Metóda prekonáva publikované metódy, ktoré rozhodujú podľa nepriamych ukazovateľov (Khalid a kol. 2024, Mir a kol. 2015, DICART 2022), na vlastnej mape aj na scenároch Bologna.
 \item Predikcia kvality má malú hornú hranicu prínosu (do +1,1 bodu). Mapa bez kontroly a naučené modely pri zmenách škodia. Rýchla reakcia na meranie prináša viac než predikcia a v dvoch z troch scenárov so zónami dosahuje úroveň dokonalej okamžitej znalosti.
 \item Metóda je jednoduchá, lacná na výpočet, nepotrebuje infraštruktúru ani synchronizované hodiny a jej jadro je nezávislé od simulátora.
@@ -17,7 +17,7 @@ Hlavné zistenia:
 
 \begin{itemize}
 \item normalizovať značku poradového čísla a technológie (napríklad ako rozšírenie CAM),
-\item vyhodnotiť kombináciu Q + QF + CPM-Q a rozšírenie CPM-Q na scenároch Bologna,
+\item vyhodnotiť kombináciu Q + QF + CPM-Q a rozšírenie CPM-Q na scenároch Bologna a pri hustej premávke, aj s PRR bez skúšok,
 \item zopakovať porovnanie s ray tracingom VaN3Twin a s NR so sensingom,
 \item doplniť výber medzi priamou komunikáciou a 5G Uu pre služby s dlhším rozpočtom oneskorenia,
 \item rozšíriť meranie kvality na ďalšie typy správ (VAM, DENM).

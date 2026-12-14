@@ -34,7 +34,7 @@ VaN3Twin/ms-van3t. Model obsahuje mestský rádiový kanál 3GPP s budovami, vz�
 5,9 GHz, riadenie zahltenia podľa ETSI, podpisy správ, infraštruktúrne správy SPATEM/MAPEM, kolektívne vnímanie
 a prevádzku telefónov v bunkách LTE. Porovnanie je párové na nezávislých náhodných behoch, v ktorých sa nič
 neladilo. Výber podľa nameranej kvality zvýšil podiel doručených CAM v okruhu 100 m oproti náhodnému rozdeleniu
-50/50 o 1,8 percentuálneho bodu v ustálenom meste, o 8 až 13 bodov pri lokálnych zhoršeniach príjmu, o 11,5 bodu
+50/50 o 1,8 percentuálneho bodu v ustálenom meste (bez započítania kópií v skúškach len o 0,4 bodu, nepreukázane), o 8 až 13 bodov pri lokálnych zhoršeniach príjmu, o 11,5 bodu
 pri 280 vozidlách a o 7,5 bodu pri 1000 vozidlách. Na dvoch publikovaných scenároch mesta Bologna dosiahol
 3,3 až 4,4 bodu. Metóda prekonala obe porovnávané metódy z literatúry: rozhodovací strom Khalida a kol. (2024)
 o 15 až 30 bodov a viackriteriálnu metódu DICART (Karoui a kol., 2022) o 3,7 až 17 bodov. Rýchla reakcia uzavrela
@@ -904,6 +904,8 @@ technológiou CAM, takže Q mierne zvýši záťaž NR. Rozšírenie CPM-Q (kapi
 Na nezávislých seedoch 1–10 finálnej série v tom istom scenári (T) bol rozdiel Q − MIX +0,021 (+0,018; +0,024),
 n = 10. Výsledok je teda stabilný naprieč sadami seedov.
 
+**PRR bez skúšok.** Hlavná metrika počíta CAM ako doručenú, ak prišla aspoň jednou technológiou, a skúšky (asi 15 % CAM) idú oboma. Preto sa doplnkovo meralo aj PRR, v ktorom sa pri skúške započíta len kópia hlavnou technológiou (seedy 201–205; Q je pritom bit po bite rovnaké ako v tabuľke 7.1). Skúšky zvyšujú PRR pri Q o 1,4 bodu (+0,014; interval +0,013 až +0,015). Bez nich je rozdiel Q − MIX len +0,004 (−0,001; +0,008) a **nie je preukázateľný**, voči FW ostáva +0,039 (+0,032; +0,046). V ustálenom meste teda zisk Q voči náhodnému rozdeleniu pri CAM pochádza takmer celý z kópií v skúškach, nie zo samotného výberu. Kópie sú skutočné doručenie, susedia správu naozaj dostanú, stoja však asi 15 % CAM navyše. Pri zónach (seedy 1–5) zvyšujú skúšky PRR pri Q o 2,0 až 2,2 bodu, zisk Q − MIX bez skúšok však ostáva veľký a preukázaný: A +0,106, C +0,111, D +0,055. Pri hustej premávke a na scenároch Bologna sa PRR bez skúšok nemeralo. Ak by skúšky pridali podobne 1,4 až 2,2 bodu, zisk tam ostane kladný, ide však len o odhad.
+
 ## 7.3 Lokálne zhoršenia príjmu a horná hranica predikcie
 
 *Tabuľka 7.2: Scenáre so zónami, seedy 1–10 (n = 10), PRR / CPM / uplink. Zdroj: `xgregorm_logs/final1/`,
@@ -980,6 +982,8 @@ interval +0,000 až +0,012) a v C bez preukázaného rozdielu (+0,001). Zo zvyš
 (+0,015; +0,022) a CPM o +0,012 (+0,007; +0,017). Voči MIX je QT lepšie pri PRR o +0,036 a pri CPM sa už nelíši
 (+0,002, nepreukázané). V zónach (C, D, seedy 1–5) CPM-Q zlepší CPM o +0,028 a +0,035 bez zmeny PRR. Je to teda
 bezpečné rozšírenie, ktoré odstraňuje jedinú slabinu Q.
+
+**Kombinácia Q + QF + CPM-Q (QFT).** Bez zón (seedy 201–205, n = 5) je QFT voči Q lepšie pri PRR o +0,012 (+0,006; +0,017) a pri CPM o +0,007 (+0,001; +0,013) a prepína menej (1,77 → 1,02 na vozidlo za minútu). Voči MIX je PRR +0,029 (+0,024; +0,034) a CPM −0,003 (nepreukázané). Bez skúšok je QFT − MIX +0,017 (+0,012; +0,023), teda na rozdiel od samotného Q preukázané. Voči QT je však PRR o 0,007 horšie (−0,011; −0,003). V zónach (seedy 1–5) je QFT − Q v A PRR +0,001 (−0,022; +0,024) a CPM +0,036, v C PRR +0,015 (+0,005; +0,025) a CPM +0,024, v D PRR +0,010 (−0,002; +0,021) a CPM +0,029. V C a D má QFT PRR ako QF (−0,003 a −0,004, nepreukázané) a CPM ako QT alebo lepšie. V A je PRR voči QF o 0,016 nižšie (nepreukázané, po seedoch od −0,035 po +0,004). Rozšírenia sa teda nesčítajú: kombinácia zlepší CPM vo všetkých scenároch, PRR však nie je všade na úrovni lepšieho z oboch rozšírení. Príčina sa neoverovala. Zdroj: `xgregorm_logs/qft/qft_eval.txt`, `qft_np_eval.txt`.
 
 **Kombinácia s DCC offload.** Pravidlo, že správa čakajúca na DCC 802.11p dlhšie než 20 ms ide cez NR, zlepšilo
 v meste bez zón CPM výrazne (Q + offload: CPM +0,037 oproti Q, s CPM-Q PRR +0,022 a CPM +0,030). V zónach však
@@ -1260,7 +1264,7 @@ sekundu). Pri 280 vozidlách s CPM všetkých vozidiel tak obsadenosť 802.11p s
 **VO1: Zlepší výber podľa nameranej kvality doručenie oproti stavu bez reaktívnej logiky?** Áno, vo všetkých
 skúmaných scenároch, s preukázateľným rozdielom. Veľkosť zisku závisí od toho, ako veľmi sa kvalita technológií
 líši v priestore a čase. V ustálenom meste so 140 vozidlami sú obe technológie väčšinou dobré a zisk voči
-náhodnému rozdeleniu je 1,8 až 2,1 bodu PRR. Voči jednej technológii je zisk 5 bodov (len 802.11p) a 16 bodov
+náhodnému rozdeleniu je 1,8 až 2,1 bodu PRR. Takmer celý tento zisk však pochádza z kópií v skúškach: bez nich je +0,4 bodu a nie je preukázaný, s rýchlou reakciou a CPM-Q (QFT) +1,7 bodu a preukázaný (kapitola 7.2, 7.4). Voči jednej technológii je zisk 5 bodov (len 802.11p) a 16 bodov
 (len NR). Pri lokálnych zhoršeniach príjmu stúpne zisk na 8 až 13 bodov. Pri hustej premávke (280 a 1000 vozidiel)
 je 7,5 až 11,5 bodu a na publikovaných scenároch Bologna 3,3 až 4,4 bodu. Zlepšenie sa neobmedzuje na priemer.
 Najviac sa zlepšia najhoršie vozidlá a čerstvosť informácie v križovatke, teda veličiny dôležité pre bezpečnosť.
@@ -1302,7 +1306,7 @@ simulátor.
 Vopred stanovené kritérium úspechu vyžaduje aj nehoršie doručenie CPM. Základná metóda Q ho voči MIX v meste
 bez zón (CPM −0,010) a na scenároch Bologna (−0,012 až −0,028) **nesplnila**, pretože CPM posiela hlavnou
 technológiou. Rozšírenie CPM-Q (QT) kritérium splnilo: PRR +0,036 a CPM +0,002 (nepreukázané) voči MIX. Preto je
-súčasťou odporúčanej konfigurácie. Na scenároch Bologna sa QT nevyhodnocovalo.
+súčasťou odporúčanej konfigurácie. Na scenároch Bologna sa QT nevyhodnocovalo. Kritérium splnila aj kombinácia QFT (PRR +0,029, CPM −0,003 nepreukázané voči MIX). Jej zisk voči MIX v ustálenom meste je preukázateľný aj bez skúšok (+1,7 bodu); pri QT sa PRR bez skúšok nemeralo.
 
 ## 8.2 Vedecký a praktický prínos
 
@@ -1357,13 +1361,8 @@ prudký pokles. Ak je k dispozícii mapa kvality, má ju použiť len vtedy, ke�
   2 Mbit/s v 10 MHz) sa javí vysoké, pravdepodobne preto, že plánovač prideľuje viac blokov, než zariadenie
   potrebuje. Príčina sa neoverovala, PRB preto slúži len na porovnanie politík medzi sebou. Výber medzi priamou komunikáciou a 5G Uu pre
   komunikáciu medzi vozidlami nebol predmetom práce.
-- **Nekombinované rozšírenia.** Odporúčaná kombinácia Q + QF + CPM-Q nebola vyhodnotená v jednom behu.
-- **Skúšky a metrika „aspoň jednou kópiou“.** Hlavná metrika počíta CAM ako doručenú, ak prišla aspoň jednou
-  technológiou. Q posiela asi 15 % CAM ako skúšky oboma technológiami, MIX žiadne. Časť zisku Q voči MIX môže
-  preto pochádzať z tejto redundancie. Hrubý odhad: ak by zisk z kópií rástol úmerne ich podielu, 15 % kópií
-  by vysvetlilo najviac asi 0,8 bodu (15 % z rozdielu ALL − MIX = 5,5 bodu), teda menej než polovicu zisku
-  v meste bez zón (1,8 bodu). Pri zónach a hustej premávke (8 až 13 bodov) je tento podiel malý. Orákulá O0 a O3
-  skúšky nemajú, a predsa sú lepšie než Q. Samostatný beh, ktorý by skúšky do PRR nezapočítal, sa nerobil.
+- **Kombinované rozšírenia.** Kombinácia Q + QF + CPM-Q (QFT) bola vyhodnotená až dodatočne (kapitola 7.4). Rozšírenia sa v nej nesčítajú a príčina sa neoverovala. Pri hustej premávke a na scenároch Bologna sa kombinácia nemerala.
+- **Skúšky a metrika „aspoň jednou kópiou“.** Hlavná metrika počíta CAM ako doručenú, ak prišla aspoň jednou technológiou. Q posiela asi 15 % CAM ako skúšky oboma technológiami, MIX žiadne. Doplnkové meranie PRR bez skúšok (kapitola 7.2) ukázalo, že skúšky zvyšujú PRR pri Q o 1,4 bodu bez zón a o 2,0 až 2,2 bodu v zónach. To je viac než pôvodný hrubý odhad (najviac 0,8 bodu). V ustálenom meste preto samotné Q bez skúšok nie je preukázateľne lepšie než MIX, v zónach ostáva zisk 5,5 až 11 bodov. Pri hustej premávke, na scenároch Bologna a v ďalších sériách sa PRR bez skúšok nemeralo, lebo staršie behy tento výpis nemajú. Uvádzané zisky Q tam teda obsahujú aj príspevok skúšok.
 - **Odhad SL-CBR.** Obsadenosť NR sa v 5G-LENA nedá zmerať podľa TS 38.215. Odhaduje sa z dekódovaných PSCCH,
   teda zdola. Týka sa to rovnako Q (podmienka nezahltenia), LD a DICART (voľná kapacita).
 - **T_off pre dlhé rámce.** Norma TS 102 687 uvádza T_off len pre rámce do 1 ms. Pre dlhšie rámce (podpísané
@@ -1396,7 +1395,7 @@ Hlavné zistenia:
 1. Výber podľa nameranej kvality preukázateľne zlepšuje doručenie CAM vo všetkých scenároch. Pri lokálnych
    zhoršeniach a hustej premávke zlepšuje aj uplink k infraštruktúre, vek informácie a spravodlivosť medzi
    vozidlami. Zisk rastie s nerovnorodosťou prostredia a s hustotou:
-   od +1,8 bodu v ustálenom meste po +13 bodov pri lokálnych zhoršeniach a +11,5 bodu pri hustej premávke.
+   od +1,8 bodu v ustálenom meste (tam však takmer celý z kópií v skúškach, bez nich +0,4 bodu a nepreukázane) po +13 bodov pri lokálnych zhoršeniach a +11,5 bodu pri hustej premávke.
 2. Metóda prekonáva publikované metódy, ktoré rozhodujú podľa nepriamych ukazovateľov (Khalid a kol. 2024,
    Mir a kol. 2015, DICART 2022), na vlastnej mape aj na scenároch Bologna.
 3. Predikcia kvality má malú hornú hranicu prínosu (do +1,1 bodu). Mapa bez kontroly a naučené modely pri zmenách
@@ -1409,7 +1408,7 @@ Hlavné zistenia:
 experimentálnom zariadení podobnom tomu, ktoré použili Khalid a kol. [@khalid2024hybrid]. Ďalej by bolo vhodné:
 
 - normalizovať značku poradového čísla a technológie (napríklad ako rozšírenie CAM),
-- vyhodnotiť kombináciu Q + QF + CPM-Q a rozšírenie CPM-Q na scenároch Bologna,
+- vyhodnotiť kombináciu Q + QF + CPM-Q a rozšírenie CPM-Q na scenároch Bologna a pri hustej premávke, aj s PRR bez skúšok,
 - zopakovať porovnanie s ray tracingom VaN3Twin a s NR so sensingom,
 - doplniť výber medzi priamou komunikáciou a 5G Uu pre služby s dlhším rozpočtom oneskorenia,
 - rozšíriť meranie kvality na ďalšie typy správ (VAM, DENM).
