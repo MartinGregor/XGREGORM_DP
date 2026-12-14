@@ -1,0 +1,79 @@
+% TEMPLATE AUTHOR: https://bitbucket.org/m_by/fiit-stu-thesis-template-for-latex
+% EDIT: Jozef Gáborík
+
+
+% SETTINGS - LATEX
+% to change name, title, supervisor etc. go to preamble/preamble.tex
+\newcommand{\mySpacing}[0] {1.5}
+\newcommand{\myBibliography}[0] {bib/refs, appendices/refs1, appendices/refs2, appendices/refs3, appendices/refs4, appendices/refs5, appendices/picrefs, bib/prakticka}
+
+\documentclass[12pt, a4paper,twoside,openright,slovak]{book}
+\include{preamble/preamble}
+
+\begin{document}
+
+% Minted
+% pygmentize -L styles
+%\usemintedstyle{autumn}
+
+% Title page
+\include{preamble/title}
+
+
+% Table of contents
+\tableofcontents{}
+
+\clearpage % Ensures separation from ToC
+\input{content/skratky}
+\clearpage
+\thispagestyle{empty}
+
+% List of listings
+%\listoffigures\newpage{}
+%\renewcommand\listoflistingscaption{List of Listings}
+%\listoflistings\newpage{}
+
+% References segment
+\begin{refsegment}
+
+% Analýza
+
+\input{content/1_Úvod}
+
+\input{content/2_Autonómna_Doprava}
+
+\input{content/3_VANET}
+
+\input{content/4_RAT}
+
+\input{content/5_Riešenia}
+
+\input{content/6_Vylepšenie}
+
+\input{content/7_Simulátory}
+
+\input{content/8_Záver}
+
+% Praktická časť
+\input{content/prakticka/00_Uvod}
+\input{content/prakticka/01}
+\input{content/prakticka/03}
+\input{content/prakticka/04}
+\input{content/prakticka/05}
+\input{content/prakticka/06}
+\input{content/prakticka/07}
+\input{content/prakticka/08}
+\input{content/prakticka/09}
+
+
+% Bibliography
+\clearpage\null
+\printbibliography[heading=references,segment=\therefsegment]
+\end{refsegment}
+
+% Prílohy
+\appendix
+\include{appendices/appendix1}
+\input{appendices/prilohy_prakticka}
+
+\end{document}

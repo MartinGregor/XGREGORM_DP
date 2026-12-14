@@ -1,0 +1,89 @@
+\clearpage
+\setcounter{page}{1}
+\renewcommand{\thepage}{B-\arabic{page}}
+\chapter{Implementácia}\label{app:pA}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\caption{Hlavné súčasti vlastnej implementácie.}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+\hline
+Súčasť & Súbor & Opis \\ \hline
+jadro metódy & \texttt{src/automotive/model/Applications/xgregorm-qos-core.h} & C++17 bez závislosti od simulátora: záznam CAM, uzavretie, chýbajúce poradové čísla, zabúdanie, relatívne oneskorenie, rozhodnutie Q, QF, PX \\ \hline
+klient vozidla & \texttt{trafficManagerClient80211p.cc/.h} & volanie jadra, skúšky, CPM-Q, porovnávacie metódy KH, LD, DICART, bandit, stromy \\ \hline
+prepínač ciest & \texttt{xgregorm-hybrid-socket.h} & soket pod GeoNetworking, značkovanie, DCC 802.11p, limit CR pre NR, výpadky technológií \\ \hline
+scenár ns-3 & \texttt{src/automotive/examples/xgregorm-hybrid.cc} & hybridná sieť, mestský kanál a budovy, koexistencia, pozadie SPATEM/MAPEM/CPM, telefóny a okolie, merania \\ \hline
+merania & \texttt{xgregorm-stats.h} & skutočné PRR, uplink, vek informácie, PRR po vozidlách, informácia v križovatke, záťaž technológií \\ \hline
+naučené stromy & \texttt{xgregorm-gbm.h}, \texttt{xgregorm\_gbm\_export.py} & vyhodnotenie stromov GBM vo vozidle \\ \hline
+generátor scenárov & \texttt{xgregorm\_gen\_scenario.py} & mapy, budovy, RSU, spustenie a súhrn behu \\ \hline
+import scenárov & \texttt{xgregorm\_import\_scenario.py} & prehranie publikovaného scenára SUMO do zvoleného času \\ \hline
+OMNeT++ & \texttt{xgregorm\_omnet/} & aplikácia CAM s dvoma rádiami, mestský kanál, porovnávací skript \\ \hline
+vyhodnotenie & \texttt{xgregorm\_pair.py}, \texttt{xgregorm\_eval.py}, \texttt{xgregorm\_gap\_eval.py}, \texttt{xgregorm\_car\_eval.py} & párové porovnanie, podiel dosiahnuteľného zisku, metriky po vozidlách \\ \hline
+spúšťač sérií & \texttt{xgregorm\_logs/xgregorm\_series.py} & spúšťanie sérií podľa JSON, pokračovanie po prerušení \\ \hline
+\end{tabularx}
+\end{table}
+
+
+\clearpage
+\setcounter{page}{1}
+\renewcommand{\thepage}{C-\arabic{page}}
+\chapter{Prehľad politík}\label{app:pB}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+\hline
+Kód & Politika \\ \hline
+FW / FN & len 802.11p / len NR-V2X \\ \hline
+MIX & náhodne 50/50, bez zmeny \\ \hline
+ALL & každá CAM všetkými technológiami \\ \hline
+Q & výber podľa nameranej kvality (navrhovaná metóda) \\ \hline
+QF & Q + rýchla reakcia na prudký pokles \\ \hline
+QT & Q + CPM podľa kvality \\ \hline
+PX & Q + predikcia z mapy s kontrolou čerstvosti \\ \hline
+PM & predikcia z mapy bez kontroly \\ \hline
+GS & predikcia naučenými stromami GBM \\ \hline
+B, B2 & kontextový bandit, s obmedzenými / plnými skúškami \\ \hline
+O0, O3, O8 & orákulum s dokonalou znalosťou zón, výhľad 0 / 3 / 8 s \\ \hline
+KH & Khalid a kol. 2024, rozhodovací strom \\ \hline
+LD & Mir a kol. 2015, podľa záťaže kanála \\ \hline
+DCX & DICART, Karoui a kol. 2022, TOPSIS s kontrolnými správami \\ \hline
+I1–I6 & jednoduché pravidlá bez merania (kapitola~\ref{sec:p6.6}) \\ \hline
+\end{tabularx}
+\end{table}
+
+
+\clearpage
+\setcounter{page}{1}
+\renewcommand{\thepage}{D-\arabic{page}}
+\chapter{Parametre základnej konfigurácie}\label{app:pC}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+\hline
+Parameter & Hodnota \\ \hline
+mapa & city-center, 9 križovatiek so semaforom, 3 pruhy, 9 RSU \\ \hline
+vozidlá & 140 (citlivosť 70, 280, 1000) \\ \hline
+dĺžka behu / meranie od & 120 s / 30 s \\ \hline
+802.11p & 5900 MHz, 10 MHz, 6 Mbit/s, 23 dBm, prah $-$88 dBm, Nakagami \\ \hline
+NR-V2X & 5885 MHz, 20 MHz, režim 2, 23 dBm, MCS 14, šumové číslo 9 dB \\ \hline
+LTE & 1 bunka, 10 MHz (50 PRB), UMa, UE 23 dBm \\ \hline
+kanál & 3GPP TR 37.885 V2V Urban s budovami, obnova stavu 100 ms; LTE TR 38.901 UMa \\ \hline
+správy & CAM (EN 302 637-2), CPM 100 \% vozidiel, SPATEM 10 Hz, MAPEM 1 Hz, podpis (model veľkosti) \\ \hline
+riadenie zahltenia & DCC reaktívne (TS 102 687), limit CR (TS 103 574) \\ \hline
+koexistencia & áno, ACLR 30 dB, CCA podľa energie $-$65 dBm \\ \hline
+telefóny & 50 \% vozidiel, 20 kbit/s \\ \hline
+Q & rozpočet 100 ms, uzavretie 200 ms, $\tau$ = 2 s, rezerva $m$ = 0,05, perióda 1 s, pravdepodobnosť zisk/0,4, skúšky 0,5 Hz, prah zahltenia 0,3 \\ \hline
+QF & krátke okno 0,5 s, pokles 0,15, aspoň 5 CAM, kontrola 100 ms \\ \hline
+PX & bunky 20 $\times$ 20 m, $\tau$ mapy 30 s, horizont 1–3 s, tolerancia súhlasu 0,15 \\ \hline
+\end{tabularx}
+\end{table}
+
+

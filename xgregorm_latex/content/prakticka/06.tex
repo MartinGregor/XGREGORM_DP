@@ -1,0 +1,62 @@
+\chapter{Skúmané alternatívy}\label{chap:p6}
+
+K navrhovanej metóde sa práca dostala postupne, cez viaceré prístupy, z ktorých niektoré neuspeli. Táto kapitola ich stručne opisuje, pretože vysvetľujú, prečo je výsledné riešenie navrhnuté práve takto. Čísla sú v kapitole~\ref{chap:p7}.
+
+\section{Pravidlá podľa hustoty, potvrdení a záťaže}\label{sec:p6.1}
+
+Pravidlá podľa hustoty. Prvým overovaným prístupom bol výber podľa hustoty siete, ako ho predpokladala analýza (kapitola~\ref{chap:a8}). Vozidlo každých 100 ms počítalo susedov počutých za poslednú sekundu cez 802.11p a cez NR a meralo obsadenosť kanála 802.11p. Merania ešte s jednoduchším kanálom bez budov ukázali, že pri samotných CAM sa hustota prejaví ako riedkosť, nie ako preťaženie: priemerné CBR 802.11p bolo pri 10 až 200 vozidlách 0,001 až 0,006, ďaleko pod prahom 0,3, pri ktorom ETSI začína obmedzovať vysielanie. Pravidlo P1 preto pridávalo NR vozidlu, ktoré 2 s nepočulo cez 802.11p žiadneho suseda. Pri 10 vozidlách zlepšilo doručenie na 200 až 600 m z 0,17--0,29 na 0,66--0,70, pri 100 vozidlách sa však uplatnilo len v 0,7 \% rozhodnutí a doručenie do 100 m sa nezmenilo v žiadnom prípade. Varianty, ktoré pridávali NR aj pri prítomnosti susedov, posielali cez NR takmer stále (82 až 87 \% rozhodnutí) bez ohľadu na hustotu. Hustota teda pomáhala len izolovaným vozidlám a o tom, či správa dôjde k blízkym susedom, nevypovedala. Po zavedení mestského kanála s budovami sa ukázalo, že straty určuje hlavne miesto (budovy, rušenie), nie počet vozidiel. Pravidlá podľa hustoty boli preto z riešenia odstránené.
+
+Adaptívne pravidlo s potvrdeniami RSU. Prvá verzia hybridu rozhodovala podľa spätnej väzby z infraštruktúry. RSU posielala majáky so zoznamom vozidiel, ktorých CAM počula. Vozidlo, ktoré potrebovalo radič semafora a nemalo potvrdenie, pridalo zálohu cez druhú priamu technológiu a cez LTE. Pravidlo spoľahlivo zvládalo výpadky technológií, pri ktorých sa nestratila ani jedna CAM. Pri realistickom mestskom kanáli a plnej záťaži však nepotvrdené vozidlá posielali kópie všetkými technológiami: 60 \% CAM odchádzalo všetkými tromi. Jediná bunka LTE sa tým zahltila. Zálohy LTE stúpli z 22 na 54 \% CAM, priemerné vyťaženie bunky bolo 0,48 PRB a oneskorenie p99 presahovalo 1 s. Pravidlo teda presúvalo záťaž na najdrahší zdroj, hoci NR malo rezervu. Navyše potrebovalo neštandardné majáky RSU. Výsledkom bola čistá politika: každá CAM ide jednou hlavnou priamou technológiou a druhá technológia slúži len na skúšky.
+
+Pravidlo podľa záťaže. Pri CBR 802.11p $\geq$ 0,3 sa časť vozidiel presunula na NR s pravdepodobnosťou (CBR $-$ 0,25)/CBR. Mechanicky pravidlo fungovalo: čas, keď bolo 802.11p v stave Active, klesol z 37 na 24 \%. Doručenie sa však nezlepšilo (skutočné PRR 0,892 pred aj po), pretože straty 802.11p v meste spôsobuje hlavne kanál (NLOS za rohom), nie zahltenie. Rovnaké pravidlo pre LTE ukázalo hromadné prepínanie: keď bunka prekročila prah, zálohu vyplo naraz celé mesto. Táto skúsenosť priamo viedla k pravdepodobnostnému prepínaniu v metóde Q.
+
+\section{Predikcia z mapy kvality (PM)}\label{sec:p6.2}
+
+PM nahrádza aktuálne meranie priemerom aktuálneho merania a hodnôt mapy kvality v bodoch trasy o 1, 2 a 3 s. Hlásenia do mapy idú ako skutočné pakety cez LTE, takže mapa má oneskorenie aj cenu. Predikcia z mapy bola v zmysle H1 presnejšia než persistencia. Napríklad stredná absolútna chyba odhadu na 3 s pre 802.11p bola 0,070 oproti 0,081 a pre NR 0,039 oproti 0,047 (280 vozidiel, mesto bez zón). Pri stálych zónach mala PM rovnaké PRR ako Q a o 29 \% menej prepnutí. Pri zmenách v čase však preukázateľne škodila, pretože mapa po zmene držala staré hodnoty. Z tohto zistenia vychádza kontrola čerstvosti v PX (kapitola~\ref{sec:p5.5}).
+
+\section{Naučené modely (GS)}\label{sec:p6.3}
+
+Z behov s politikou Q sa zaznamenala dátová sada vstupov, ktoré vozidlo v skutočnosti má: vlastné merania, obsadenosti, údaje z prijatých SPATEM (podiel doručených po technológiách), MAPEM a CPM, počty susedov a ich pohyb, polohu voči semaforu. Cieľom bola skutočná spoľahlivosť technológie o 3 s. Mimo simulácie siete sa porovnali persistencia („zostane ako teraz“), mapa, Kalmanov filter \cite{kalman1960}, logistická regresia, gradientné boostovanie stromov (GBM) \cite{friedman2001gbm}, viacvrstvový perceptrón a rekurentná sieť GRU \cite{cho2014gru}. Test bol vždy na seede mimo učenia. Najlepšie vychádzal GBM so vstupmi z prijatých správ, bez mapy: 200 stromov, 28 vstupov, model s veľkosťou 0,4 MB a niekoľko stoviek porovnaní na predikciu.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\caption{Spoľahlivosť technológie zvolenej podľa predikcie na 3 s, vyhodnotená na záznamoch (mimo siete). Učenie na scenároch A, B, C a T, test vždy na seede mimo učenia. Posledný stĺpec je nedosiahnuteľné optimum. Zdroj: \texttt{xgregorm\_logs/dev6\_algo/}.}\label{tab:p6.1}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+\hline
+Test & Persistencia (= Q) & Mapa & Kalman & GBM s mapou & GBM + správy, bez mapy & Optimum \\ \hline
+A & 0,7873 & 0,7929 & 0,7872 & 0,7940 & 0,7918 & 0,8069 \\ \hline
+B & 0,8682 & 0,8687 & 0,8678 & 0,8700 & 0,8690 & 0,8944 \\ \hline
+C & 0,7779 & 0,7501 & 0,7802 & 0,7800 & 0,7951 & 0,8167 \\ \hline
+T & 0,8814 & 0,8806 & 0,8818 & 0,8822 & 0,8822 & 0,9099 \\ \hline
+\end{tabularx}
+\end{table}
+
+Z tabuľky vyplývajú tri poznatky. Mapa pri zmenách v čase (C) volí horšie než persistencia. Vstupy z prijatých správ, najmä podiel doručených SPATEM po technológiách, pomáhajú práve pri zmenách. A v ustálenom meste (T) nepredikuje žiadny model prakticky nič navyše (+0,0008), hoci optimum je o 0,028 vyššie. Rozdiel medzi persistenciou a optimom tam tvorí najmä náhodný šum, ktorý sa z dostupných vstupov predpovedať nedá. Keď sa model učil len na niektorých scenároch a testoval na inom (A + B $\rightarrow$ C), bol horší než persistencia ($-$0,016). Prenos na nevidené podmienky je teda hlavnou slabinou naučených modelov.
+
+Na záznamoch zo scenára D, ktorý model nikdy nevidel, model volil lepšie než persistencia (napríklad 0,8234 oproti 0,8194) a mal menšiu chybu (MAE 0,076–0,079 oproti 0,101–0,105). V samotnej simulácii siete (politika GS) však bolo PRR preukázateľne horšie než pri Q. Lepšia predikcia sa do siete nepreniesla. Možné vysvetlenie je, že predikcia zužuje rozdiel medzi technológiami: v scenári D bol rozdiel aspoň 0,05 v 50–55 \% prípadov, kým pri meraní v 72–74 \% prípadov. Vozidlo potom reaguje pomalšie. Významnú úlohu hrá aj spätná väzba, ktorú záznamy nemajú: rozhodnutie vozidla mení záťaž a kvalitu, z ktorej sa učilo.
+
+\section{Učenie za jazdy (bandit)}\label{sec:p6.4}
+
+Výber technológie sa dá chápať ako problém mnohorukého banditu \cite{auer2002bandit}: vozidlo skúša technológie (ramená) a učí sa z vlastnej odmeny. Implementovaný bol kontextový bandit s 8 situáciami (pred semaforom, stojí, husto), zabúdajúcim priemerom doručenia a bonusom za málo skúseností. Bandit dosiahol nižšie PRR než Q. Väčšinu straty vysvetľoval úbytok skúšok: bandit skúšal o 61–80 \% menej. Ani s plným počtom skúšok však Q neprekonal.
+
+\section{Orákulá: horná hranica predikcie}\label{sec:p6.5}
+
+Na otázku, koľko by predikcia mohla priniesť, odpovedajú referencie s dokonalou znalosťou. O0 pozná zóny presne v aktuálnom okamihu, O3 a O8 aj na 3 a 8 s dopredu. Nepotrebujú skúšky. Rozdiel O3 $-$ O0 je najviac, čo môže priniesť akékoľvek pozeranie dopredu. Rozdiel O0 $-$ Q je hodnota dokonalej okamžitej znalosti oproti meraniu vrátane ceny skúšok.
+
+\section{Jednoduché pravidlá bez merania (nápady 1–6)}\label{sec:p6.6}
+
+Popri reaktívnom výbere sa vyhodnotilo šesť pravidiel, ktoré kvalitu nemerajú a využívajú inú znalosť:
+
+\begin{enumerate}
+\item DCC offload: správa, ktorá by na bráne DCC 802.11p čakala dlhšie než 20, 50 alebo 100 ms, ide cez NR.
+\item Výbava susedov: pri zmiešanej výbave (vozidlá len s 802.11p, len s NR, s oboma, bez V2X) vozidlo volí technológiu, ktorou dosiahne viac susedov zistených z prijatých CAM.
+\item Výbava RSU na trase: zo statickej mapy vie vozidlo, akú technológiu má ďalšia RSU, a prepne vopred.
+\item Selektívna redundancia: kópia druhou technológiou len blízko križovatky (do 30, 60 alebo 100 m).
+\item Geometria LOS/NLOS: pred križovatkou bez priamej viditeľnosti technológia odolnejšia za rohom.
+\item Podľa typu správy: CAM cez NR, CPM cez 802.11p (I6R).
+\end{enumerate}
+
+Ide o jednoduché pravidlá, ktoré sa ponúkajú samy a nemusia byť nové. Ich prínos sa preto uvádza ako meranie voči referencii bez reaktívnej logiky, nie ako vedecký prínos práce. Kritérium úspechu pre každý nápad bolo stanovené pred behmi.
+

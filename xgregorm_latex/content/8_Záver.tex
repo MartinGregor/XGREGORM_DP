@@ -1,0 +1,43 @@
+\chapter{Zhrnutie analýzy a predpoklad implementácie}\label{chap:a8}
+
+\section{Predpoklad implementácie}
+
+Na základe analýzy sme zistili, že vozidlá budú mať k dispozícii viacero komunikačných technológií (802.11p, NR-V2X a mobilnú sieť) a že väčšina publikovaných metód výberu medzi nimi rozhoduje podľa veličín, ktoré s doručením správ súvisia len nepriamo.
+
+Cieľom bude návrh a implementácia adaptívneho výberu technológie vo vozidle, ktorý bude meniť technológiu pre správy CAM podľa aktuálneho stavu komunikačného prostredia. Ako prvý vstup sa overí hustota siete (kapitola~\ref{chap:a6}). Ak sa ukáže, že s doručením správ nesúvisí dostatočne, rozhodovanie sa postaví na nameranej kvalite doručenia.
+
+Predpokladom je, že adaptívny výber dosiahne vyššiu spoľahlivosť doručenia ako pevné použitie jednej technológie aj ako náhodné rozdelenie vozidiel medzi technológie, a to bez výrazného nárastu prevádzky a počtu prepnutí.
+
+\subsection{Scenáre simulácie}
+
+Riešenie bude testované v mestskom prostredí s budovami, semaformi a cestnými jednotkami. V rámci experimentov budú analyzované najmä situácie:
+\begin{itemize}
+    \item s rôznou hustotou vozidiel, od riedkej po hustú premávku,
+    \item s výpadkom alebo lokálnym zhoršením jednej z technológií,
+    \item so zmenou podmienok v čase,
+    \item s realistickou záťažou kanála (ďalšie správy, podpisy, rušenie medzi technológiami),
+    \item na publikovaných dopravných scenároch reálneho mesta.
+\end{itemize}
+
+\subsection{Metriky}
+
+Vyhodnotenie bude realizované pomocou metrík z kapitoly~\ref{chap:a4}:
+\begin{itemize}
+    \item \textbf{Spoľahlivosť doručenia} – podiel správ, ktoré okolité vozidlá prijali, pre správy vysielané všetkým v okolí počítaný ako PRR \cite{3gpp_tr37885},
+    \item \textbf{Latencia} doručenia správ,
+    \item \textbf{Obsadenosť kanála (CBR)} každej technológie,
+    \item \textbf{Počet prepnutí} technológie,
+    \item \textbf{Réžia} – počet správ navyše a záťaž mobilnej siete.
+\end{itemize}
+
+\subsection{Simulačný nástroj}
+
+Implementácia a vyhodnotenie budú realizované v ns-3 so simulátorom dopravy SUMO \cite{riley2010ns3} \cite{lopez2018sumo}, prepojených cez VaN3Twin \cite{pegurri2026van3twin}, ktorý obsahuje modely 802.11p, LTE aj NR-V2X a normy ETSI pre správy vozidiel. Výsledky sa overia aj v OMNeT++ s Veins \cite{varga2008omnet} \cite{Standards2}, aby nezáviseli od jedného simulátora (kapitola~\ref{chap:a7}).
+
+\section{Zhrnutie analýzy}
+
+Analýza ukázala, že vehikulárne siete sú heterogénne: priama komunikácia 802.11p a NR-V2X slúži na výmenu správ medzi blízkymi vozidlami, mobilná sieť na spojenie s infraštruktúrou. Žiadna z technológií nie je najlepšia všade a vždy, pretože kvalitu komunikácie ovplyvňuje záťaž, budovy aj rušenie.
+
+Publikované metódy výberu technológie rozhodujú podľa záťaže, kapacity, oneskorenia, vzdialenosti počutých vozidiel alebo podľa naučeného modelu. Doručenie správ k susedom, o ktoré vozidlu ide, priamo nemerajú. Pri smerovaní sa ukázalo, že užitočné je rozhodovať podľa aktuálneho stavu siete a podľa kvality spojenia.
+
+Z tohto dôvodu sa ako perspektívny javí adaptívny výber technológie priamo vo vozidle, ktorý bude vychádzať z lokálnych meraní a bude odolný voči hromadnému prepínaniu. Praktická časť overí, ktorý vstup je na takéto rozhodovanie vhodný.

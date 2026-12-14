@@ -166,7 +166,14 @@ struct Tx
   std::array<int, 3> lbin {{-1, -1, -1}}; // kos zataze odosielatela pri vyslani (-1 = nemerane)
   std::set<unsigned long> gotW, gotN; // auta v dosahu, ktore ju dostali cez 802.11p / NR
   bool gotL = false;                  // aspon jedna RSU ju dostala cez LTE
+  int mainPath = 0;                   // xgregorm 2026-12-14: pri skuske (CAM oboma) hlavna technologia (1 / 4), inak 0
+  std::set<unsigned long> pendNP;     // auta v dosahu, ktore ju este nedostali hlavnou technologiou (PRR bez skusok)
 };
+
+// xgregorm 2026-12-14: PRR bez skusok - pri CAM poslanej ako skuska (oboma priamymi technologiami) sa za dorucenu
+// povazuje len kopia hlavnou technologiou; ostatne CAM rovnako ako v PRR. Len meranie, spravanie bez zmeny.
+inline int &txMainPath () { static int m = 0; return m; }
+inline uint64_t &v2vRxNP () { static uint64_t n = 0; return n; }
 
 // NR sidelink bearer vznika az v case nrFrom (autori: 2 s) - CAM poslane cez NR skor sa nemohli dorucit (artefakt
 // nastavenia simulacie, nie vlastnost technologie), do vykonnosti NR podla zataze sa nepocitaju
@@ -502,6 +509,9 @@ onCamTx (unsigned long sid, double x, double y, long gdt, bool direct = true, in
     if (v.first != sid && eqOf (v.first) && std::hypot (x - v.second.first, y - v.second.second) <= kRange)
       tx.inRange.insert (v.first);
   tx.pending = tx.inRange;
+  tx.mainPath = txMainPath ();
+  txMainPath () = 0;
+  tx.pendNP = tx.inRange;
   if (rangeOn () && meas)
     {
       for (auto &v : vehPos ())
@@ -621,6 +631,8 @@ onVehCamRx (unsigned long receiver, unsigned long sender, long gdt, int path = 0
           if (got.insert (receiver).second && tx->lbin[k] >= 0 && meas)
             perf ()[k][tx->lbin[k]].lat.add (now - tx->t);
         }
+      if ((tx->mainPath == 0 || tx->mainPath == (path == 2 ? 4 : 1)) && tx->pendNP.erase (receiver) && meas)
+        v2vRxNP ()++;
       if (tx->pending.erase (receiver))
         {
           timeline ()[(int) tx->t][3]++;

@@ -1,0 +1,62 @@
+\chapter{Hypotézy a metodika vyhodnotenia}\label{chap:p3}
+
+\section{Výskumné otázky a hypotézy}\label{sec:p3.1}
+
+Práca odpovedá na tieto otázky:
+
+\begin{itemize}
+\item VO1: Zlepší výber technológie podľa nameranej kvality doručenie správ V2X oproti stavu bez reaktívnej logiky (jedna technológia, pevné rozdelenie)? Za akých podmienok je zisk veľký a kedy malý?
+\item VO2: Je výber podľa nameranej kvality lepší než publikované metódy, ktoré rozhodujú podľa nepriamych ukazovateľov?
+\item VO3: Koľko by mohla priniesť predikcia kvality (pozeranie dopredu) a koľko z toho dokážu realizovateľné prediktívne metódy využiť?
+\item VO4: Je metóda robustná voči nastaveniu parametrov, hustote premávky, presnosti hodín a voľbe simulátora?
+\end{itemize}
+
+Pred spustením vyhodnocovacích behov boli stanovené tieto hypotézy a kritériá:
+
+\begin{itemize}
+\item H1 (presnosť predikcie): predikcia spoľahlivosti na horizonte 3 s má menšiu strednú absolútnu chybu než predpoklad „zostane ako teraz“.
+\item H2 (načasovanie): prediktívna politika prepne pred zhoršením, nie až po ňom.
+\item H3 (prínos predikcie): v scenároch s meniacou sa kvalitou má prediktívna politika vyššie PRR než výber podľa aktuálneho merania.
+\item H4 (kontrola): v ustálenom scenári bez lokálnych zhoršení je rozdiel medzi prediktívnou a reaktívnou politikou približne nulový.
+\item H5 (cena): réžia (hlásenia do mapy, skúšky, prepnutia) je prijateľná vzhľadom na prínos.
+\end{itemize}
+
+Kritérium úspechu nového mechanizmu voči referencii: rozdiel PRR aspoň +0,01 s 95 \% intervalom spoľahlivosti, ktorý neobsahuje nulu, pri nehoršom doručení CPM a nehoršej záťaži LTE. Ak sa testuje viac variantov, p-hodnoty sa upravia Holmovou metódou \cite{holm1979}.
+
+\section{Rámec porovnania}\label{sec:p3.2}
+
+Mechanizmy výberu sa hodnotia hlavne voči stavu bez akejkoľvek reaktívnej logiky:
+
+\begin{itemize}
+\item FW: všetky vozidlá posielajú len cez 802.11p,
+\item FN: len cez NR-V2X,
+\item MIX: každé vozidlo si na začiatku náhodne zvolí jednu z dvoch priamych technológií (50/50) a nemení ju,
+\item ALL: každá CAM ide všetkými technológiami naraz (redundancia bez rozhodovania).
+\end{itemize}
+
+Popri tom sa uvádza rozdiel voči výberu podľa kvality Q, ktorý je hlavnou navrhovanou metódou, a voči metódam z literatúry. Hornou hranicou sú orákulá O0, O3 a O8. Tie poznajú lokálne zhoršenia príjmu presne a s výhľadom 0, 3 alebo 8 s a nepotrebujú žiadne skúšky. V realite sa takto rozhodovať nedá, ale ukazujú, koľko sa dá najviac získať.
+
+\section{Metriky}\label{sec:p3.3}
+
+Hlavná metrika je skutočné PRR CAM medzi vozidlami do vzdialenosti 100 m. Pre každú odoslanú CAM a každé vozidlo, ktoré bolo v okamihu odoslania do 100 m od odosielateľa, sa zistí, či CAM dostalo aspoň jednou technológiou. Polohy pochádzajú priamo zo SUMO v okamihu vysielania. Metrika teda nie je skreslená zastaranou polohou v tabuľke susedov GeoNetworking, ako je to pri pôvodnom nástroji ms-van3t (kapitola~\ref{sec:p4.8}). CAM poslaná viacerými technológiami sa počíta raz.
+
+Vedľajšie metriky:
+
+\begin{itemize}
+\item doručenie CPM a SPATEM (podiel očakávaných príjemcov, ktorí kópiu dostali),
+\item uplink do cestnej jednotky (podiel CAM vozidiel do 100 m od RSU, ktoré RSU prijala),
+\item vek informácie, ktorú má RSU o vozidlách,
+\item oneskorenie po technológiách (priemer, p50, p95, p99),
+\item PIR (p95, p99),
+\item PRR po vozidlách (5. a 10. percentil, podiel vozidiel s PRR pod 0,9),
+\item čerstvosť informácie v križovatke: podiel času, keď má vozidlo o vozidle na kolmom ramene križovatky CAM nie staršiu než 0,5 alebo 1 s.
+\end{itemize}
+
+Cena: počet prepnutí hlavnej technológie na vozidlo za minútu, skúšky na vozidlo za sekundu, obsadenosť kanálov (CBR 802.11p, SL-CBR NR, PRB LTE) a objem prenesený cez LTE.
+
+\section{Štatistika}\label{sec:p3.4}
+
+Každá konfigurácia sa spúšťa s viacerými náhodnými semienkami (seedmi). Seed určuje náhodné procesy v ns-3 aj v SUMO. Pre daný seed majú všetky politiky rovnakú premávku, rovnaké rozmiestnenie vozidiel a rovnaké realizácie náhody, ktorá od politiky nezávisí. Porovnanie je preto párové. Pre každý seed sa vypočíta rozdiel metriky medzi dvoma politikami a z rozdielov sa určí priemer a 95 \% interval spoľahlivosti podľa Studentovho t-rozdelenia. Podiel dosiahnuteľného zisku sa určuje bootstrapom \cite{efron1979bootstrap}.
+
+Seedy sú rozdelené na ladiace (101–103) a vyhodnocovacie (1–10 pre scenáre so zónami, 201–205 pre mesto bez zón). Parametre metód sa nastavovali len na ladiacich seedoch a pred vyhodnocovacími behmi sa zmrazili. Definícia každej série (konfigurácie, seedy, kritérium) bola zapísaná pred jej spustením. Výsledky, ktoré kritérium nesplnili, sa uvádzajú tiež.
+

@@ -344,8 +344,12 @@ namespace ns3
       if (m_xg_hybrid)
         {
           // cesty, ktorymi CAM naozaj odisla (zvolene, v aute dostupne a nevypadnute)
+          bool probe = m_xg_clean && m_probe_due;
           sent = xgEffectivePath ();
           m_probe_due = false; // skuska (ak bola) prave odisla
+          // xgregorm 2026-12-14: hlavna technologia skusky pre PRR bez skusok (len meranie)
+          if (probe && (sent & xghyb::WIFI) && (sent & xghyb::NR))
+            xgstats::txMainPath () = m_hyb_base & (xghyb::WIFI | xghyb::NR);
           for (int b : {xghyb::WIFI, xghyb::LTE, xghyb::NR})
             if (sent & b)
               m_hyb_last_tx[xghyb::idx (b)] = t;

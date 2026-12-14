@@ -1,0 +1,126 @@
+\chapter{Simulačné prostredie a model}\label{chap:p4}
+
+\section{Nástroje}\label{sec:p4.1}
+
+Simulátory ns-3, SUMO a OMNeT++ s rámcom Veins opisuje kapitola~\ref{chap:a7}. Sieť sa simuluje v ns-3 \cite{riley2010ns3} s modelmi 802.11p, LTE \cite{piro2011lte} a priameho 5G z modulu 5G-LENA \cite{patriciello2019lena} \cite{ali2021nrv2x}. Pohyb vozidiel a semafory zabezpečuje SUMO \cite{lopez2018sumo}. Oba simulátory sú prepojené obojsmerne: ns-3 číta polohy, rýchlosti a trasy vozidiel a aplikácie môžu meniť fázy semaforov.
+
+Základom je otvorený rámec ms-van3t, ktorý ns-3 dopĺňa o zásobník ETSI C-ITS (GeoNetworking, BTP, CA služba, CPM, DENM, kódovanie ASN.1) a o aplikácie V2X \cite{raviglione2024msvan3t}. Použitá verzia VaN3Twin rozširuje ms-van3t o viac technológií naraz a o koexistenčné scenáre \cite{pegurri2026van3twin}. Z VaN3Twin práca preberá zásobník ETSI, prepojenie so SUMO, aplikáciu riadenia semaforov (trafficManager) a konfigurácie 802.11p, LTE a NR-V2X. Všetko ostatné, čo opisuje táto kapitola a kapitola~\ref{chap:p5}, je vlastná implementácia.
+
+Použité verzie: VaN3Twin (snapshot \texttt{0e70bb36}) s vývojovou vetvou ns-3 a modulom 5G-LENA NR-v2.2, SUMO 1.18.0 (skompilované v režime Release), OMNeT++ 6.0.3 a Veins 5.2. Celý zdrojový kód práce, konfigurácie sérií v tvare JSON, záznamy všetkých behov a vyhodnocovacie skripty sú v repozitári práce, takže každé číslo v kapitole~\ref{chap:p7} sa dá zopakovať a prepočítať.
+
+Na overenie nezávislosti výsledkov od simulátora bol ten istý scenár implementovaný aj v OMNeT++ \cite{varga2008omnet} s rámcom Veins \cite{Standards2} (kapitola~\ref{sec:p7.10}).
+
+\section{Hybridná architektúra vozidla}\label{sec:p4.2}
+
+Každé vozidlo má tri rozhrania: 802.11p, NR-V2X sidelink (režim 2, bez základňovej stanice) a LTE UE. Cestné jednotky (RSU) stoja pri každej križovatke so semaforom. Majú 802.11p a NR-V2X a sú pripojené pevnou sieťou (CSMA 100 Mbit/s) k serveru v jadre mobilnej siete. Radič semafora beží na RSU a riadi len semafor svojej križovatky podľa počtu vozidiel na jednotlivých príjazdoch, ktorý odhaduje z prijatých CAM.
+
+Kľúčovým prvkom architektúry je prepínač ciest pod vrstvou GeoNetworking (obr.~\ref{fig:p4.1}). Služba kooperatívneho povedomia rozhoduje podľa ETSI, \textit{kedy} sa CAM odošle. Prepínač rozhoduje, \textit{ktorými rozhraniami} odíde. Pre vyššie vrstvy sa prepínač správa ako jeden soket. Vďaka tomu sa zásobník ETSI nemení a výber technológie je oddelený od generovania správ. Prijaté správy z 802.11p aj z NR prechádzajú tým istým zásobníkom. Vozidlo prijaté kópie tej istej CAM rozpozná podľa času vzniku a spracuje len prvú.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}{0.95\textwidth}
+\footnotesize
+\begin{verbatim}
+        Aplikácia (trafficManager klient)  -- CA služba (EN 302 637-2), CPM (TS 103 324)
+                         |
+                 BTP / GeoNetworking (EN 302 636-4-1)
+                         |
+            +---- prepínač ciest (výber RAT) ----+
+            |                |                   |
+        802.11p          NR-V2X PC5           LTE Uu
+     (ITS-G5, 6 Mbit/s)  (režim 2, 20 MHz)   (uplink k RSU/serveru)
+\end{verbatim}
+\end{minipage}
+\caption{Hybridný zásobník vozidla. Výber technológie je pod sieťovou vrstvou a nemení generovanie správ.}\label{fig:p4.1}
+\end{figure}
+
+V základnej („čistej“) konfigurácii posiela vozidlo každú CAM jednou hlavnou priamou technológiou (802.11p alebo NR). Mobilná sieť sa pridá len vtedy, keď vozidlo potrebuje radič semafora, ale je od RSU ďalej než 150 m. LTE totiž susedné vozidlá nedosiahne. Kópie CAM druhou priamou technológiou idú len ako skúšky, ktorými sa meria kvalita druhej technológie (kapitola~\ref{sec:p5.4}).
+
+\section{Rádiový kanál}\label{sec:p4.3}
+
+Výber technológie má zmysel len vtedy, keď sa kvalita technológií v priestore a čase líši tak, ako v realite. Práca preto používa mestský kanál, v ktorom je kvalita oboch priamych technológií daná rovnakou fyzikou:
+
+\begin{itemize}
+\item Budovy. Generátor scenára vytvorí budovy z blokov medzi ulicami (na mape city-center 357 kvádrov, výška 15 až 30 m). Budova rozhoduje, či je spojenie LOS alebo NLOS.
+\item Útlm šírením. 802.11p aj NR-V2X používajú model 3GPP TR 37.885 V2V Urban \cite{3gpp_tr37885}. Mimo budov sa stav LOS/NLOSv určuje pravdepodobnostne podľa vzdialenosti a výšky antén. Model zahŕňa korelované tienenie a stav kanála sa obnovuje každých 100 ms. LTE používa model TR 38.901 UMa s budovami \cite{3gpp_tr38901}.
+\item Rýchle úniky. 802.11p má Nakagamiho úniky s parametrom m = 3 do 50 m, 1,5 do 150 m a 1 ďalej \cite{cheng2007channel}. NR používa model rýchlych únikov 3GPP zo spektrálneho modelu 5G-LENA.
+\item Šum a výkon. Šumové číslo NR UE je 9 dB podľa TR 37.885 (5G-LENA má predvolených 5 dB). Rušenie zo susedných buniek LTE je vyjadrené rezervou +3 dB. Výkon vozidiel je 23 dBm pre 802.11p aj NR, výška antén je 1,5 m pre vozidlá, 5 m pre RSU a 25 m pre eNB.
+\item Citlivosť 802.11p. Prah detekcie je $-$88 dBm, čo zodpovedá požiadavke EN 302 663 pri 6 Mbit/s \cite{etsi_en302663}. Predvolený prah ns-3 ($-$82 dBm) by 802.11p znevýhodňoval o 6 dB.
+\end{itemize}
+
+\section{Prevádzka}\label{sec:p4.4}
+
+Aby výber technológie prebiehal pri realistickej záťaži, simulácia neobsahuje len CAM:
+
+\begin{itemize}
+\item CAM podľa EN 302 637-2 (generovanie riadené dynamikou vozidla, 100 až 1000 ms),
+\item CPM všetkých vozidiel podľa TS 103 324: kontrola každých 100 ms, objekty do 150 m s priamou viditeľnosťou cez budovy, veľkosť 50 + 35 $\cdot$ n B,
+\item SPATEM (10 Hz, 190 B) a MAPEM (1 Hz) z každej RSU oboma priamymi technológiami,
+\item podpis podľa TS 103 097 ako model veľkosti: +93 B digest, raz za sekundu +242 B certifikát. Hodnoty sú zmerané zo skutočnej kryptografickej implementácie ms-van3t, pri ktorej by bol beh trikrát pomalší.
+\item telefóny vo vozidlách: polovica vozidiel má telefón s uplinkom 20 kbit/s (zapínanie a vypínanie) cez LTE bunku so šírkou pásma 10 MHz (50 PRB),
+\item realistické okolie (len v časti scenárov): niekoľko telefónov na vozidlo s Poissonovým rozdelením, stojaci chodci s telefónom, kancelárske budovy so skupinami zariadení LTE (útlm prechodu stenou podľa TR 38.901 \cite{3gpp_tr38901}) a vyžarovanie Wi-Fi 6E z kancelárií mimo pásma na limite EÚ ($-$37 dBm/MHz) \cite{eu_2021_1067}.
+\end{itemize}
+
+\section{Riadenie zahltenia a koexistencia}\label{sec:p4.5}
+
+DCC pre 802.11p je implementované reaktívne podľa TS 102 687, prílohy A tejto normy \cite{etsi_ts102687}. Stav stanice sa určuje z CBR (priemer dvoch 100 ms okien) s hranicami 0,30, 0,40, 0,50 a 0,65. Po každom rámci je brána zatvorená na T\_off podľa stavu. Pri rámcoch dlhších než 1 ms, pre ktoré tabuľka normy hodnoty nemá, sa T\_off škáluje úmerne dĺžke rámca. Správy čakajú vo fronte podľa priority a novšia správa rovnakého druhu nahradí čakajúcu. Limit CR pre NR sa riadi TS 103 574 \cite{etsi_ts103574}: pri SL-CBR do 0,3 bez obmedzenia, inak klesajúci limit podielu vlastného obsadenia.
+
+Koexistencia. 802.11p a NR sú v ns-3 dva oddelené kanály. Pri každom vysielaní jednej technológie sa prijímačom druhej pridá cudzí signál vo výkone, ktorý zodpovedá prekrytiu pásiem, plus únik do susedného pásma potlačený o ACLR 30 dB \cite{3gpp_ts38101_1}. Útlm sa počíta samostatným modelom rovnakého typu ako kanál 802.11p. Pri 802.11p sa cudzí signál započíta do SINR aj do počúvania kanála podľa energie od $-$65 dBm \cite{etsi_en302571}, takže 802.11p pred NR ustúpi. Pri NR sa započíta do interferencie sidelinku. Táto implementácia nezasahuje do jadra ns-3 a je vypínateľná.
+
+Pásmo bolo nastavené ako variant rozdelenia pásma z časti~\ref{sec:p1.6}: 802.11p na 5900 MHz (10 MHz, 6 Mbit/s), NR-V2X 20 MHz pri 5885 MHz, teda susedné kanály bez prekrytia. Únik do susedného kanála sa modeluje mechanizmom koexistencie s ACLR 30 dB. Kalibrácia ukázala, že pri NR so šírkou 40 MHz na tom istom kanáli, ako má pôvodná konfigurácia VaN3Twin, je NR natoľko zvýhodnené, že všetky vozidlá skončia na NR a nie je o čom rozhodovať. V zvolenej konfigurácii majú obe technológie porovnateľnú kapacitu a výber má reálnu protiváhu.
+
+\section{Scenáre}\label{sec:p4.6}
+
+Mesto (city-center). Vlastná mapa centra s 9 križovatkami so semaformi. Všetky križovatky sú štvorramenné s tromi pruhmi v každom smere a samostatným ľavým odbočovacím pruhom. Bloky majú 171 až 286 m a ulice sú mierne posunuté, nejde o pravidelnú šachovnicu. Okolo centra vedie jednosmerný okruh. V centre je 9 RSU a 1 bunka LTE. Základný počet je 140 vozidiel. Beh trvá 120 s a štatistiky sa zbierajú od 30. s, po rozbehu premávky.
+
+Lokálne zhoršenia príjmu (zóny). Na kontrolovaný test výberu technológie sa používajú kruhové zóny s polomerom 150 m okolo vybraných RSU. V zóne prijímač stratí 70 \% rámcov danej technológie. Zóna modeluje napríklad lokálny zdroj rušenia alebo stavbu. Nejde o fyzikálny model, ale o kontrolovaný experiment, v ktorom je známe, kde a kedy je ktorá technológia zlá.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+\hline
+Scenár & Zóny \\ \hline
+T & bez zón (len fyzika kanála a záťaž) \\ \hline
+A & stále zóny: dve pre 802.11p, dve pre NR \\ \hline
+B & stále zóny na iných miestach \\ \hline
+C & zmeny v čase: do 60 s ako A, 60–90 s rovnaké miesta s vymenenými technológiami, od 90 s ako B \\ \hline
+D & iné rozloženie a iné časy zmien (50. a 85. s), počas návrhu metód nikdy nepoužité \\ \hline
+\end{tabularx}
+\end{table}
+
+Hustota. Mesto so 70, 140 a 280 vozidlami a rozšírená mapa s 5 $\times$ 5 križovatkami, 25 RSU, 9 bunkami LTE a 1000 vozidlami.
+
+Publikované scenáre Bologna. Na overenie mimo vlastnej mapy práca používa oficiálne scenáre SUMO z mesta Bologna, ktoré vznikli v projekte iTETRIS \cite{bieker2015bologna}. Acosta je štvrť asi 1,8 $\times$ 1,4 km s hodinou premávky, autobusmi a skutočnými programami semaforov. Pasubio je ďalšia časť mesta. Scenár sa prehrá v SUMO do zvoleného času (Acosta 30. min, Pasubio 5. min), aby premávka bola ustálená. ns-3 potom začne s vozidlami na ich miestach a so zvyškom ich trás. Mapa, trasy ani semafory sa nemenia. Budovy, ktoré scenáre nemajú, sú doplnené mimo vozovky a 4 m chodníka. RSU stoja pri semaforizovaných križovatkách (Acosta 16, Pasubio 15) a mobilnú sieť tvorí 9 buniek. V simulácii je 883 (Acosta) a 704 (Pasubio) vozidiel, naraz asi 550. Semafory tu idú podľa programov scenára, aby rádio neovplyvňovalo pohyb vozidiel.
+
+\section{Rozsah výpočtov}\label{sec:p4.7}
+
+Jeden beh mesta so 140 vozidlami a 120 s simulácie trval 1 až 1,5 h. Behy na scenároch Bologna (60 s) trvali 2 až 6 h a beh s 1000 vozidlami 8 až 12 h a potreboval asi 25 GB pamäte. Spolu bolo vykonaných niekoľko stoviek behov. Behy sa spúšťali paralelne vlastným spúšťačom sérií, ktorý po prerušení pokračuje od nedokončených behov a riadi pamäť cez skupiny cgroup.
+
+\section{Úpravy prevzatého softvéru}\label{sec:p4.8}
+
+Pri tvorbe prostredia bolo nutné opraviť niekoľko chýb v prevzatom softvéri. Opravy sú uvedené len stručne, pretože nie sú vedeckým prínosom práce. Bez nich by však výsledky neboli platné.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+\hline
+Komponent & Problém & Riešenie \\ \hline
+aplikácie V2I ms-van3t & vozidlá vzniknuté v rovnakom okamihu vysielali CAM synchronizovane (rovnaké semienko \texttt{srand}) a kolidovali & náhodný posun cez generátor ns-3, ako v iných aplikáciách autorov \\ \hline
+GeoNetworking ms-van3t & únik pamäte: zoznamy CBR v tabuľke polôh rástli s každým prijatým paketom & ukladajú sa len pri zapnutom module DCC autorov \\ \hline
+5G-LENA, MAC & pri viac než 255 zariadeniach sa 8-bitové zdrojové ID v SCI opakovalo & plné ID sa prenáša ako značka paketu \\ \hline
+5G-LENA, RRC & prijímací kanál sidelinku sa vkladal do zlej tabuľky & oprava tabuľky \\ \hline
+5G-LENA, PHY & vysielanie počas dobiehajúceho príjmu ukončilo simuláciu & príjem sa predčasne ukončí (half-duplex) \\ \hline
+5G-LENA, sieťové zariadenie & poškodený paket ukončil simuláciu & paket sa zahodí a započíta \\ \hline
+LTE RRC (ns-3) & neskoré správy RRC pre zrušený kontext UE pri odovzdaní ukončili simuláciu & správy sa zahodia a započítajú \\ \hline
+meranie PRR v ms-van3t & poloha odosielateľa z tabuľky polôh starej až 1 s & vlastné meranie s polohami zo SUMO \\ \hline
+riadenie semaforov (trafficManager) & každá RSU riadila všetky semafory v meste a RSU si ich navzájom prepínali; pri prázdnej križovatke delenie 0/0 zacyklilo simuláciu & každá RSU riadi len semafor svojej križovatky; prázdna križovatka sa neprepočítava \\ \hline
+802.11p v ms-van3t & broadcast išiel 3 Mbit/s bez ohľadu na nastavenú rýchlosť, prah detekcie $-$82 dBm & rýchlosť a prah nastaviteľné podľa EN 302 663 (kapitola~\ref{sec:p7.1}) \\ \hline
+\end{tabularx}
+\end{table}
+
+Každá oprava je vypínateľná alebo pri nevýskyte chyby nemení výsledok. To bolo overené referenčným behom, ktorého výstup musí po zmene zostať bit po bite rovnaký.
+

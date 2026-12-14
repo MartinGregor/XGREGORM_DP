@@ -1,0 +1,188 @@
+\chapter{VANET siete}\label{chap:a3}
+
+Vehicular Ad Hoc Networks (VANET) predstavujú špecifický typ bezdrôtových ad hoc sietí určených pre komunikáciu medzi vozidlami a dopravnou infraštruktúrou. Ich cieľom je umožniť výmenu informácií medzi účastníkmi cestnej premávky s cieľom zvýšiť bezpečnosť, efektivitu dopravy a komfort vodičov a cestujúcich \cite{VANET-DEF1}.
+
+\textbf{Ad hoc siete} sú typ bezdrôtovej počítačovej siete, ktorý funguje bez pevnej infraštruktúry, teda bez centrálnych smerovačov alebo prístupových bodov. Každé zariadenie (uzol) v sieti môže priamo komunikovať s ostatnými zariadeniami a zároveň môže prenášať dáta pre iné uzly, čím sa sieť dynamicky rozširuje a udržiava spojenie \cite{AdHocNet1} \cite{AdHocNet2}. Jej kľúčové vlastnosti sú:
+
+\begin{itemize}
+
+\item \textbf{Decentralizácia} \\
+Každý uzol je rovnocenný a môže plniť funkciu smerovača aj koncového bodu a neexistuje žiadny centrálny smerovač \cite{AdHocNet3}.
+
+\item \textbf{Dynamická topológia} \\
+Uzly môžu prichádzať a odchádzať zo siete kedykoľvek. Trasy pre prenos dát sa dynamicky vytvárajú podľa aktuálnej dostupnosti uzlov \cite{AdHocNet3}.
+
+\item \textbf{Multihop komunikácia} \\
+Ak cieľový uzol nie je v dosahu priamo, dáta prechádzajú cez multihop routing, využívajú viacero uzlov na prístup k cieľovému uzlu \cite{AdHocNet3}.
+
+\end{itemize}
+
+VANET siete sú považované za dôležitú súčasť inteligentných dopravných systémov a zohrávajú významnú úlohu pri implementácii konceptu kooperatívnej mobility. Prostredníctvom bezdrôtovej komunikácie môžu vozidlá zdieľať informácie o dopravnej situácii, stave vozovky alebo potenciálnych nebezpečenstvách na ceste. Tieto informácie umožňujú vodičom aj autonómnym systémom reagovať rýchlejšie a efektívnejšie na vznikajúce situácie \cite{VANET-DEF1}.
+
+\section{Základné princípy VANET}
+\subsection{Definícia a charakteristika}
+
+VANET je decentralizovaná komunikačná sieť, v ktorej jednotlivé vozidlá fungujú ako mobilné uzly schopné vzájomne komunikovať bez potreby pevnej infraštruktúry. Každé vozidlo je vybavené komunikačnou jednotkou, ktorá umožňuje vysielať a prijímať správy v reálnom čase \cite{VANET1} \cite{VANET2}.
+
+Jednou z hlavných charakteristík VANET je vysoká mobilita uzlov, ktorá spôsobuje časté zmeny topológie siete. Vozidlá sa pohybujú rôznymi rýchlosťami a v rôznych smeroch, čo vytvára dynamické komunikačné prostredie. Z tohto dôvodu musia byť komunikačné protokoly navrhnuté tak, aby dokázali efektívne fungovať aj pri častých zmenách spojenia medzi uzlami \cite{VANET2} \cite{VANET3}.
+
+Ďalšou charakteristikou je krátka doba životnosti spojenia medzi jednotlivými uzlami. Vozidlá sa môžu nachádzať v dosahu komunikácie len krátky čas, preto musí byť prenos informácií rýchly a spoľahlivý \cite{VANET2}.
+
+\subsection{Porovnanie MANET, VANET a FANET}
+
+VANET siete predstavujú špecifický podtyp mobilných ad hoc sietí (MANET), pričom vychádzajú z rovnakých princípov, avšak nie sú s nimi totožné \cite{MANET1}.
+
+V MANET sieťach sú uzlami typicky mobilné zariadenia ako smartfóny alebo notebooky, ktorých pohyb je relatívne nepredvídateľný. V prípade VANET sietí sú uzlami vozidlá, ktorých pohyb je vo väčšine prípadov obmedzený cestnou infraštruktúrou \cite{MANET1} \cite{VANET2}.
+
+Ďalším rozdielom je rýchlosť pohybu uzlov. Vozidlá sa pohybujú výrazne vyššou rýchlosťou než zariadenia v tradičných MANET sieťach, čo spôsobuje častejšie zmeny topológie siete. Na druhej strane je pohyb vozidiel do určitej miery predvídateľný, keďže sa riadi dopravnými pravidlami a cestnou infraštruktúrou \cite{VANET2}.
+
+VANET siete tiež často využívajú doplnkovú infraštruktúru vo forme cestných jednotiek, ktoré zlepšujú pokrytie siete a umožňujú komunikáciu s centrálnymi systémami riadenia dopravy \cite{VANET2}.
+
+Popri MANET a VANET sieťach existuje aj koncept lietajúcich ad hoc sietí označovaných ako FANET (Flying Ad-hoc Network). V tomto prípade sú uzlami bezpilotné lietajúce prostriedky (UAV – drony), ktoré komunikujú navzájom alebo s pozemnou infraštruktúrou. FANET siete sa vyznačujú ešte vyššou dynamikou topológie a pohybom v trojrozmernom priestore, čo prináša dodatočné výzvy z hľadiska spoľahlivosti a riadenia komunikácie \cite{FANET1}.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.9\textwidth]{assets/PICs/FANET.jpg}
+    \caption{MANET, VANET a FANET \cite{FANET-PIC}}
+    \label{fig:fanet}
+\end{figure}
+
+\section{Architektúra VANET}
+\subsection{On-Board Unit (OBU)}
+
+On-Board Unit predstavuje komunikačné zariadenie umiestnené priamo vo vozidle. Táto jednotka umožňuje vozidlu komunikovať s inými vozidlami aj s dopravnou infraštruktúrou \cite{VANET1} \cite{VANET2}.
+
+OBU obsahuje bezdrôtový komunikačný modul, procesor na spracovanie dát a rozhranie na pripojenie k interným systémom vozidla. Prostredníctvom tejto jednotky môže vozidlo odosielať informácie o svojej polohe, rýchlosti alebo smere jazdy \cite{VANET1} \cite{VANET2}.
+
+Tieto údaje sú následne využívané na rôzne bezpečnostné a dopravné aplikácie, ako je napríklad varovanie pred kolíziou alebo informovanie o dopravných zápchach \cite{VANET1} \cite{VANET2}.
+
+\subsection{Road-Side Unit (RSU)}
+
+Road-Side Unit je komunikačné zariadenie umiestnené pozdĺž cestnej infraštruktúry. Jeho úlohou je sprostredkovať komunikáciu medzi vozidlami a centrálnymi dopravnými systémami \cite{VANET2}.
+
+RSU môže poskytovať rôzne služby, napríklad informácie o dopravnej situácii, stave vozovky alebo dopravných obmedzeniach. Okrem toho môže slúžiť aj ako prístupový bod pre pripojenie vozidiel k internetu alebo iným sieťovým službám \cite{VANET2}.
+
+Nasadenie RSU jednotiek zvyšuje spoľahlivosť komunikácie a umožňuje efektívnejšie riadenie dopravných tokov \cite{VANET2}.
+
+\subsection{Hybridná architektúra}
+
+Hybridná architektúra kombinuje vlastnosti ad hoc komunikácie medzi vozidlami a komunikácie prostredníctvom infraštruktúry. Vozidlá môžu komunikovať priamo medzi sebou alebo prostredníctvom cestných jednotiek \cite{Hybrid} \cite{VANET2}.
+
+Tento prístup umožňuje zvýšiť dostupnosť komunikačných služieb a zlepšiť pokrytie siete. V prípade nedostupnosti infraštruktúry môžu vozidlá komunikovať priamo medzi sebou, zatiaľ čo v mestských oblastiach môžu využívať aj infraštruktúrne prvky \cite{Hybrid} \cite{VANET2}.
+
+Hybridná architektúra je považovaná za jedno z najperspektívnejších riešení pre budúce inteligentné dopravné systémy \cite{Hybrid} \cite{VANET2}.
+
+\subsection{Centralizované vs. decentralizované riadenie}
+
+Riadenie VANET sietí môže byť realizované centralizovaným alebo decentralizovaným spôsobom \cite{COOPERATIVEVEH}.
+
+Pri centralizovanom riadení sú rozhodnutia prijímané centrálnym systémom, ktorý zhromažďuje údaje z rôznych zdrojov a na ich základe riadi dopravné procesy. Tento prístup umožňuje globálnu optimalizáciu dopravy, avšak môže byť citlivý na výpadky infraštruktúry \cite{COOPERATIVEVEH}.
+
+Decentralizované riadenie je založené na spolupráci jednotlivých uzlov siete. Vozidlá si medzi sebou vymieňajú informácie a samostatne prijímajú rozhodnutia na základe lokálnych údajov \cite{COOPERATIVEVEH}.
+
+\section{Komunikačné modely}
+\subsection{V2V (Vehicle-to-Vehicle)}
+
+Komunikácia typu V2V umožňuje priamu výmenu informácií medzi vozidlami. Prostredníctvom tejto komunikácie si vozidlá môžu navzájom oznamovať svoju polohu, rýchlosť alebo smer jazdy \cite{SystemStandard} \cite{NetwrokLayer}.
+
+Tieto informácie sú využívané najmä pri bezpečnostných aplikáciách, ako je varovanie pred kolíziou alebo upozornenie na náhle brzdenie vozidla pred sebou \cite{SystemStandard} \cite{NetwrokLayer}.
+
+\subsection{V2I (Vehicle-to-Infrastructure)}
+
+Komunikácia medzi vozidlami a infraštruktúrou umožňuje výmenu informácií medzi vozidlami a dopravnými zariadeniami umiestnenými pozdĺž ciest \cite{SystemStandard} \cite{NetwrokLayer}.
+
+Prostredníctvom tejto komunikácie môžu vozidlá získavať informácie o dopravných obmedzeniach, stave vozovky alebo riadení dopravy \cite{SystemStandard} \cite{NetwrokLayer}.
+
+\subsection{V2P (Vehicle-to-Pedestrian)}
+
+Komunikácia typu V2P umožňuje interakciu medzi vozidlami a chodcami alebo cyklistami. Táto technológia využíva mobilné zariadenia chodcov, ktoré dokážu komunikovať s vozidlami \cite{SystemStandard} \cite{NetwrokLayer}.
+
+Hlavným cieľom je zvýšiť bezpečnosť zraniteľných účastníkov cestnej premávky, najmä v mestskom prostredí \cite{SystemStandard} \cite{NetwrokLayer}.
+
+\subsection{V2X komunikácia}
+
+V2X predstavuje všeobecný koncept komunikácie vozidla s rôznymi entitami v dopravnom prostredí. Zahŕňa komunikáciu medzi vozidlami, infraštruktúrou, chodcami a ďalšími zariadeniami \cite{SystemStandard} \cite{NetwrokLayer}.
+
+Táto komunikácia umožňuje vytvoriť prepojený dopravný ekosystém, v ktorom si jednotlivé prvky vymieňajú informácie v reálnom čase \cite{SystemStandard} \cite{NetwrokLayer}.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.95\textwidth]{assets/PICs/VANET.jpg}
+    \caption{VANET model \cite{VANET-PIC}}
+    \label{fig:vanet}
+\end{figure}
+
+\section{Používané komunikačné technológie}
+\subsection{IEEE 802.11p / DSRC}
+
+Štandard IEEE 802.11p je bezdrôtová komunikačná technológia navrhnutá špeciálne pre vehikulárne siete. Umožňuje rýchlu výmenu krátkych správ medzi vozidlami a infraštruktúrou \cite{IEEE802} \cite{DSRC}.
+
+Technológia DSRC (Dedicated Short Range Communications) je založená na tomto štandarde a poskytuje nízku latenciu potrebnú pre bezpečnostné aplikácie.
+
+\subsection{LTE a LTE-V}
+
+Technológia LTE-V (LTE-V2X) predstavuje rozšírenie mobilnej siete LTE určené pre vehikulárnu komunikáciu. Ponúka dva spôsoby komunikácie. Pri priamej komunikácii cez rozhranie PC5 (sidelink) si vozidlá posielajú správy priamo, bez základňovej stanice a bez účasti operátora, podobne ako pri 802.11p \cite{LTE-V} \cite{molina2017ltev}. Pri komunikácii cez rozhranie Uu ide správa cez základňovú stanicu a mobilnú sieť operátora.
+
+Výhodou priamej komunikácie je nízke oneskorenie a nezávislosť od pokrytia mobilnou sieťou. Výhodou komunikácie cez mobilnú sieť je veľké pokrytie a možnosť integrácie s existujúcou telekomunikačnou infraštruktúrou \cite{LTE-V}.
+
+\subsection{5G NR V2X}
+
+Technológia 5G NR V2X predstavuje najnovšiu generáciu vehikulárnej komunikácie založenú na sieťach piatej generácie. Poskytuje veľmi nízku latenciu, vysokú prenosovú rýchlosť a podporu veľkého počtu zariadení \cite{5GNRV2X} \cite{5GEnabled}.
+
+Tieto vlastnosti sú kľúčové pre aplikácie autonómnej jazdy a kooperatívne riadenie dopravy \cite{5GNRV2X} \cite{5GEnabled}.
+
+\subsection{Hybridné vehikulárne siete}
+
+Hybridné vehikulárne siete kombinujú rôzne komunikačné technológie s cieľom zvýšiť spoľahlivosť a dostupnosť komunikácie \cite{Hybrid}.
+
+Vozidlá môžu dynamicky prepínať medzi rôznymi komunikačnými technológiami podľa aktuálnych podmienok siete \cite{Hybrid}.
+
+\section{Charakteristiky VANET}
+\subsection{Vysoká mobilita uzlov}
+
+Jednou z najvýznamnejších vlastností VANET je vysoká mobilita uzlov. Vozidlá sa pohybujú vysokou rýchlosťou, čo spôsobuje časté zmeny topológie siete \cite{CharacteristikVanet} \cite{VANET2}.
+
+\subsection{Dynamická topológia}
+
+Topológia siete sa neustále mení v dôsledku pohybu vozidiel. Spojenia medzi uzlami vznikajú a zanikajú v krátkych časových intervaloch \cite{CharacteristikVanet} \cite{VANET2}.
+
+\subsection{Požiadavky na nízku latenciu}
+
+Mnohé aplikácie VANET, najmä bezpečnostné aplikácie, vyžadujú veľmi nízku latenciu komunikácie. Informácie musia byť prenášané v reálnom čase, aby bolo možné včas reagovať na nebezpečné situácie \cite{CharacteristikVanet} \cite{VANET2}.
+
+\subsection{Obmedzenia dosahu a rušenie}
+
+Bezdrôtová komunikácia vo VANET je ovplyvňovaná rôznymi faktormi, ako sú budovy, terén alebo elektromagnetické rušenie. Tieto faktory môžu znižovať dosah komunikácie a ovplyvňovať kvalitu spojenia \cite{CharacteristikVanet} \cite{VANET2}.
+
+\section{Bezpečnosť a ochrana súkromia}
+
+\begin{itemize}
+
+\item \textbf{Typy útokov vo VANET} \\
+VANET siete môžu byť cieľom rôznych kybernetických útokov, ako je falšovanie správ, útoky typu denial-of-service alebo útoky zamerané na sledovanie používateľov \cite{Secure1} \cite{Secure2}.
+
+\item \textbf{Autentifikácia a dôveryhodnosť správ} \\
+Na zabezpečenie spoľahlivosti komunikácie je potrebné implementovať mechanizmy autentifikácie a overovania správ \cite{Secure1} \cite{Secure2}.
+
+\item \textbf{Ochrana identity a polohy} \\
+Ochrana súkromia používateľov je dôležitou súčasťou VANET systémov. Je potrebné zabezpečiť, aby nebolo možné jednoducho sledovať pohyb konkrétneho vozidla \cite{Secure1} \cite{Secure2}.
+
+\end{itemize}
+
+\section{Výzvy a otvorené problémy}
+
+\begin{itemize}
+
+\item \textbf{Škálovateľnosť} \\
+Jednou z hlavných výziev je zabezpečiť správne fungovanie siete pri veľkom počte vozidiel \cite{VANET2}.
+
+\item \textbf{Stabilita spojenia} \\
+Vysoká mobilita vozidiel spôsobuje časté prerušovanie spojenia medzi uzlami \cite{VANET2}.
+
+\item \textbf{Riadenie zahltenia siete} \\
+Pri veľkom množstve prenášaných správ môže dôjsť k zahlteniu komunikačného kanála \cite{VANET2}.
+
+\item \textbf{Spoľahlivosť komunikácie} \\
+Pre bezpečnostné aplikácie je nevyhnutné zabezpečiť vysokú spoľahlivosť prenosu správ \cite{VANET2}.
+
+\end{itemize}
