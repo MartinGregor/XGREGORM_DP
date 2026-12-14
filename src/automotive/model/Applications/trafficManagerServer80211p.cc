@@ -414,8 +414,10 @@ namespace ns3
                   << ",BEL_ON:" << r.believedOn << ",PHANTOM:" << r.phantom << std::endl;
         static bool v2v_printed = false;
         if (!v2v_printed)
-          std::cout << "XGREGORM-V2V,EXP:" << xgstats::v2vExp () << ",RX:" << xgstats::v2vRx () << std::endl;
-          std::cout << "XGREGORM-V2VNP,EXP:" << xgstats::v2vExp () << ",RX:" << xgstats::v2vRxNP () << std::endl; // xgregorm 2026-12-14
+          {
+            std::cout << "XGREGORM-V2V,EXP:" << xgstats::v2vExp () << ",RX:" << xgstats::v2vRx () << std::endl;
+            std::cout << "XGREGORM-V2VNP,EXP:" << xgstats::v2vExp () << ",RX:" << xgstats::v2vRxNP () << std::endl; // xgregorm 2026-12-14
+          }
         v2v_printed = true;
       }
     if (m_coord)
