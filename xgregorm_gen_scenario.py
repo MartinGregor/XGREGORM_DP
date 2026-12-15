@@ -166,6 +166,8 @@ ap.add_argument("--cpm-q", type=int, default=0, help="clean + qos-rat: CPM by th
 ap.add_argument("--xg-park", type=int, default=-1, help="vehicles leaving the map: drop from statistics, park LTE modem under its cell (-1 = on with --import-dir)")
 ap.add_argument("--dicart", type=int, default=0, help="clean: comparison method from the literature, DICART (Karoui et al. 2022): "
                 "TOPSIS over (1 - CBR) * rate and access layer delay; use with --probe-hz 2 (control messages of the paper)")
+ap.add_argument("--q-red", type=float, default=0, help="clean + quality rule: CAM copy on the other technology while the load of both is below this CBR")  # xgregorm 2026-12-15
+ap.add_argument("--q-cov", type=int, default=0, choices=[0, 1], help="clean + quality rule: CAM copy when a recent neighbour has only the other technology")
 ap.add_argument("--dup-near", type=float, default=0, help="clean: CAM copy within this distance of the next traffic light [m]")
 ap.add_argument("--oracle", type=int, default=0, help="reference: vehicles know the --zones exactly (with --qos-rat; look-ahead --pred-horizon)")
 ap.add_argument("--geo-rat", type=float, default=0, help="clean: CAM over NR within this distance of the next traffic light [m]")
@@ -906,7 +908,7 @@ HYB = (f"{TM} --tls-radius={a.tls_radius}"
        + (f" --rsu-equip={a.rsu_equip}" if a.rsu_equip else "") + (" --rsu-route=true" if a.rsu_route else "")
        + (f" --kh=true --kh-d1={a.kh_d1} --kh-d2={a.kh_d2} --kh-lthr={a.kh_lthr}" if a.kh else "")
        + (" --dicart=true" if a.dicart else "") + (" --xg-park=true" if (a.xg_park == 1 or (a.xg_park < 0 and a.import_dir)) else "") + (" --cpm-q=true" if a.cpm_q else "") + (f" --dic-ctl-hz={a.dic_ctl_hz}" if a.dic_ctl_hz else "") + (" --pred-x=true" if a.pred_x else "") + (" --q-fast=true" if a.q_fast else "") + (f" --q-fast-drop={a.q_fast_drop}" if a.q_fast and a.q_fast_drop != 0.15 else "") + (" --lat-rel=true" if a.lat_rel else "")
-       + (f" --dup-near={a.dup_near}" if a.dup_near else "") + (f" --geo-rat={a.geo_rat}" if a.geo_rat else "")
+       + (f" --dup-near={a.dup_near}" if a.dup_near else "") + (f" --q-red={a.q_red}" if a.q_red else "") + (" --q-cov=true" if a.q_cov else "") + (f" --geo-rat={a.geo_rat}" if a.geo_rat else "")
        + (f" --cpm-rat={a.cpm_rat}" if a.cpm_rat else "")
        + (f" --feat-log={a.feat_log}" if a.feat_log else "") + (f" --pred-model={a.pred_model}" if a.pred_model else "")
        + (f" --nr-freq={a.nr_freq}" if a.nr_freq != 5.89e9 else "") + (f" --nr-bw={a.nr_bw}" if a.nr_bw else "")

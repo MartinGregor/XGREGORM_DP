@@ -169,6 +169,9 @@ private:
   bool m_dcc_off_v = false;
   bool m_nb_equip = false, m_rsu_route = false;
   double m_dup_near = 0, m_geo_rat = 0;
+  double m_q_red = 0;   // xgregorm: adaptivna redundancia (XgQRed)
+  bool m_q_cov = false; // xgregorm: pokrytie susedov (XgQCov)
+  uint64_t m_q_red_n = 0, m_q_cov_n = 0, m_q_dec_n = 0; // xgregorm: rozhodnutia s kopiou
   // xgregorm 2026-11-17: porovnavacia metoda z literatury (Khalid a kol., Future Internet 16(4):107, 2024):
   // rozhodovaci strom nad statistikami prijatych CAM za posledne XgKhWin s (oneskorenie, 95. percentil vzdialenosti
   // odosielatelov, rychlost), vid xgKhDecide

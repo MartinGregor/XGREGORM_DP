@@ -188,6 +188,10 @@ namespace ns3
             BooleanValue (false), MakeBooleanAccessor (&trafficManagerClient80211p::m_nb_equip), MakeBooleanChecker ())
         .AddAttribute ("XgRsuRoute", "Clean policy: on an approach use the technology of the next RSU (known from the map)",
             BooleanValue (false), MakeBooleanAccessor (&trafficManagerClient80211p::m_rsu_route), MakeBooleanChecker ())
+        .AddAttribute ("XgQRed", "Clean policy with the quality rule: copy of the CAM on the other direct technology while its measured load is below this CBR; 0 = off",
+            DoubleValue (0), MakeDoubleAccessor (&trafficManagerClient80211p::m_q_red), MakeDoubleChecker<double> (0, 1))
+        .AddAttribute ("XgQCov", "Clean policy with the quality rule: copy of the CAM on the other direct technology when a recent neighbour has only that technology and its load is below XgCbrHigh",
+            BooleanValue (false), MakeBooleanAccessor (&trafficManagerClient80211p::m_q_cov), MakeBooleanChecker ())
         .AddAttribute ("XgDupNear", "Clean policy: copy of the CAM on the other technology closer than this to the next traffic light [m]; 0 = off",
             DoubleValue (0), MakeDoubleAccessor (&trafficManagerClient80211p::m_dup_near), MakeDoubleChecker<double> (0))
         .AddAttribute ("XgKhalid", "Clean policy: comparison method from the literature (Khalid et al., Future Internet 2024): "
@@ -759,6 +763,29 @@ namespace ns3
                 }
             if (only[0] > 0 && only[1] > 0)
               clean |= other;
+          }
+        // xgregorm 2026-12-15: adaptivna redundancia (XgQRed) - kopia druhou priamou technologiou, kym su podla vlastneho
+        // merania kanal, na ktory ide kopia, volny (pod XgQRed; v1 vyzadovala oba volne - v meste sa NR nikdy nedostalo pod prah, 0 kopii); pokrytie (XgQCov) - kopia,
+        // ked niektory sused z poslednych 1.5 s ma len druhu technologiu (schopnost v CAM) a jej kanal nie je zahlteny
+        if ((m_q_red > 0 || m_q_cov) && other)
+          {
+            double lw = m_load_avg[0], ln = m_load_avg[2], lo = other == xghyb::WIFI ? lw : ln;
+            bool red = m_q_red > 0 && lo < m_q_red, cov = false; // xgregorm 2026-12-15 v2: rozhoduje len zataz kanala kopie
+            if (m_q_cov && !red && lo < m_cbr_high)
+              for (const auto &e : m_qst)
+                if (now - e.second.t <= 1.5 && xgstats::eqOf (e.first) == other)
+                  {
+                    cov = true;
+                    break;
+                  }
+            if (red || cov)
+              clean |= other;
+            if (xgstats::measuring ())
+              {
+                m_q_dec_n++;
+                m_q_red_n += red;
+                m_q_cov_n += cov;
+              }
           }
         // napad 4: selektivna kopia pri krizovatke
         if (m_dup_near > 0 && other && need && m_next_dist < m_dup_near)
@@ -1800,6 +1827,8 @@ namespace ns3
             std::cout << ",PX:" << m_px_n[0] << "/" << m_px_n[1];
           if (m_qf)
             std::cout << ",QF:" << m_qf_sw;
+          if (m_q_red > 0 || m_q_cov)
+            std::cout << ",QRED:" << m_q_red_n << "/" << m_q_cov_n << "/" << m_q_dec_n; // xgregorm
           if (m_dic)
             std::cout << ",DIC:" << m_dic_dec[0] << "/" << m_dic_dec[1] << "/" << m_dic_dec[2];
           std::cout << std::endl;

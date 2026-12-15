@@ -890,6 +890,8 @@ main (int argc, char *argv[])
   double probe_hz = 0, cell_dist = 150;
   std::string feat_log, pred_model;
   double dcc_offload_ms = 0, dup_near = 0, geo_rat = 0;
+  double q_red = 0;    // xgregorm 2026-12-15
+  bool q_cov = false; // xgregorm 2026-12-15
   bool kh = false; // xgregorm: metoda z literatury (Khalid a kol. 2024)
   double kh_win = 5, kh_d1 = 125, kh_d2 = 250, kh_lthr = 0.1, kh_sthr = 100;
   bool lat_rel = false; // xgregorm: --lat-rel
@@ -1064,6 +1066,8 @@ main (int argc, char *argv[])
   cmd.AddValue ("xg-park","Vehicles leaving the map: no longer neighbours in the statistics, LTE modem parked under its own cell (published scenarios)",xgPark ());
   cmd.AddValue ("dicart","Clean policy: comparison method from the literature (DICART, Karoui et al. 2022), TOPSIS over (1 - CBR) * rate and access layer delay",dicart);
   cmd.AddValue ("dic-gamma","DICART: statistic sample size gamma",dic_gamma);
+  cmd.AddValue ("q-red","Clean policy with --qos-rat: CAM copy on the other direct technology while the load of both is below this CBR (0 = off)",q_red);
+  cmd.AddValue ("q-cov","Clean policy with --qos-rat: CAM copy on the other direct technology when a recent neighbour has only that technology",q_cov);
   cmd.AddValue ("dup-near","Clean policy: CAM copy on the other technology within this distance of the next traffic light [m]",dup_near);
   cmd.AddValue ("oracle","Reference: vehicles know the --zones exactly (with --qos-rat; look-ahead = --pred-horizon s)",oracle);
   cmd.AddValue ("geo-rat","Clean policy: CAM over NR within this distance of the next traffic light [m]",geo_rat);
@@ -2178,6 +2182,8 @@ main (int argc, char *argv[])
   clientHelper.SetAttribute ("XgNbEquip", BooleanValue (nb_equip));
   clientHelper.SetAttribute ("XgRsuRoute", BooleanValue (rsu_route));
   clientHelper.SetAttribute ("XgDupNear", DoubleValue (dup_near));
+  clientHelper.SetAttribute ("XgQRed", DoubleValue (q_red));
+  clientHelper.SetAttribute ("XgQCov", BooleanValue (q_cov));
   clientHelper.SetAttribute ("XgKhalid", BooleanValue (kh));
   clientHelper.SetAttribute ("XgKhWin", DoubleValue (kh_win));
   clientHelper.SetAttribute ("XgKhD1", DoubleValue (kh_d1));
