@@ -3,6 +3,43 @@
 Zapísané 2026-11-02 po zastavení behov. Tento súbor hovorí, **kde sa práca zastavila, ako v nej pokračovať
 a čo všetko sa spravilo**. Podrobné tabuľky a závery sú v Denníku v `CLAUDE.md`, pravidlá projektu tiež tam.
 
+## 000. Aktuálny stav a plán (2026-12-15 22:40, má prednosť pred zvyškom súboru)
+
+**Cieľ (zadanie používateľa 2026-12-15):** realistický, preukázateľný scenár bez umelých zón, kde výber technológie (Q)
+jasne pomáha, alebo vylepšiť Q tak, aby bolo výrazne lepšie než 50/50 a ideálne aj než iné spôsoby výberu.
+Behy, ktoré len pridávajú autá (500/750/1000), idú na koniec fronty. Výsledky a tabuľky: Denník v `CLAUDE.md` (2026-12-15).
+
+### Čo je už preukázané (seedy 201-205, mesto 140 áut, bez zón)
+- **QT (Q + CPM podľa kvality) / QTI1 (+ DCC offload 20 ms)** sú lepšie než 50/50 aj **bez skúšok** a aj voči 50/50
+  s rovnakými skúškami: QTI1 − MIXPI1 PRR +0.026 (+0.023, +0.030), bez skúšok +0.030; CPM n. s. Samotné Q bez `--cpm-q`
+  tento zisk nemá (+0.004 n. s.) → základnou podobou algoritmu je QT.
+- **Zmes výbavy áut** (30 % len 802.11p, 30 % len NR, 40 % oboje; `eq140`): výber podľa výbavy susedov +0.127 PRR voči
+  50/50, Q/QFT len +0.022/+0.025 → nekompatibilita je v realistickej flotile hlavný problém.
+
+### Čo práve beží (využitie: RAM je limit, nie CPU – 6 behov ~16 GB + swap, 12 jadier)
+- `qred` – adaptívna redundancia `--q-red` (kópia CAM druhou technológiou, keď je jej kanál voľný): QR15, QR25, QTR15, QD,
+  seedy 201-205. Seed 201: QR15 PRR 0.952 pri CPM −0.011 voči Q, lepšie než ALL v PRR aj CPM.
+- `d280` – 280 áut (hustá, ale realistická premávka): QTI1, QT, QTR15, MIXP, seedy 201-203 (~3-4 h na beh).
+- `rush` – špička na Pasubiu (publikovaný scenár, vyššia intenzita), jobs 1.
+- Čakajú (spúšťajú sa automaticky cez `xgregorm_logs/xgregorm_after.sh`): `eq140b` (Q + `--q-cov`, Q + CPM + q-cov v zmesi
+  výbavy) po `qred`; Bologna MIXP/QFT (`bolo_a.json`, `bolo_p.json`) po `rush`.
+
+### Ďalší krok (poradie)
+1. Po `qred`: párovo QR15/QTR15 vs. Q, QT, MIXP, ALL (PRR, PRR bez skúšok – pri q-red je kópia súčasťou mechanizmu, CPM,
+   uplink, záťaž LTE). Ak QTR15 drží CPM ako QT a PRR ako QR15 → nová odporúčaná konfigurácia.
+2. Po `eq140b`: či Q + `--q-cov` dosiahne zisk výberu podľa výbavy susedov (+0.13) bez straty CPM. Ak áno, Q je úplný
+   algoritmus (kvalita + záťaž + výbava susedov).
+3. Po `d280` a `rush`: zisk QT/QTI1 voči MIXP pri hustote a v špičke (v `dens` pri 280 autách Q − MIX +0.115).
+4. Nehoda (`acosta_acc`, `pasubio_acc`): uzavretý pruh → zhluk áut → lokálne preťaženie; ak zostane čas a RAM.
+5. Text práce (md + LaTeX): QT ako hlavná podoba, kapitola o skúškach (MIXP), redundancia, zmes výbavy; Denník; push.
+6. Koniec fronty: `mixpz` (MIXP v zónach), 500/750/1000 áut.
+
+### Plán do budúcna (nápady na vylepšenie Q)
+- spojiť kvalitu, záťaž a výbavu susedov do jedného pravidla (q-cov + q-red s prahom podľa CBR),
+- DCC offload len s kontrolou kvality cieľovej technológie (v zónach offload škodil),
+- prah `--q-red` podľa vlastnej záťaže / počtu susedov namiesto pevného 0.15,
+- overiť na Bologni (Acosta, Pasubio) najlepšiu konfiguráciu proti MIXP.
+
 ## 00. Fronta dokončená 2026-12-12 (má prednosť pred zvyškom súboru)
 
 Všetky série sú hotové a vyhodnotené (Denník v `CLAUDE.md`): sens, envx, qt, qtz, px2, dens, ext, extz, qf,
