@@ -708,6 +708,18 @@ namespace ns3
         if (direct & m_main)
           prim = m_main;
       }
+    else if (m_q_red > 0)
+      {
+        // xgregorm 2026-12-16: XgQRed bez pravidla kvality/zataze (napr. 50/50) - len meranie zataze pre rozhodnutie o kopii
+        uint32_t node = GetNode ()->GetId ();
+        for (int k = 0; k < 3; k++)
+          if (xgstats::loadFn ()[k])
+            {
+              double v = xgstats::loadFn ()[k] (node);
+              m_load_avg[k] = m_load_init ? 0.9 * m_load_avg[k] + 0.1 * v : v;
+            }
+        m_load_init = true;
+      }
     if (m_xg_clean && (direct & m_main))
       prim = m_main;
     int other = direct & xgOtherDirect (prim);

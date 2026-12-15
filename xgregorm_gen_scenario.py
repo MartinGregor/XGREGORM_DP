@@ -166,7 +166,7 @@ ap.add_argument("--cpm-q", type=int, default=0, help="clean + qos-rat: CPM by th
 ap.add_argument("--xg-park", type=int, default=-1, help="vehicles leaving the map: drop from statistics, park LTE modem under its cell (-1 = on with --import-dir)")
 ap.add_argument("--dicart", type=int, default=0, help="clean: comparison method from the literature, DICART (Karoui et al. 2022): "
                 "TOPSIS over (1 - CBR) * rate and access layer delay; use with --probe-hz 2 (control messages of the paper)")
-ap.add_argument("--q-red", type=float, default=0, help="clean + quality rule: CAM copy on the other technology while the load of both is below this CBR")  # xgregorm 2026-12-15
+ap.add_argument("--q-red", type=float, default=0, help="clean policy: CAM copy on the other direct technology while its measured load is below this CBR (also without the quality rule)")  # xgregorm 2026-12-15, 12-16
 ap.add_argument("--q-cov", type=int, default=0, choices=[0, 1], help="clean + quality rule: CAM copy when a recent neighbour has only the other technology")
 ap.add_argument("--dup-near", type=float, default=0, help="clean: CAM copy within this distance of the next traffic light [m]")
 ap.add_argument("--oracle", type=int, default=0, help="reference: vehicles know the --zones exactly (with --qos-rat; look-ahead --pred-horizon)")

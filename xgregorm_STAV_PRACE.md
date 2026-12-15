@@ -3,7 +3,7 @@
 Zapísané 2026-11-02 po zastavení behov. Tento súbor hovorí, **kde sa práca zastavila, ako v nej pokračovať
 a čo všetko sa spravilo**. Podrobné tabuľky a závery sú v Denníku v `CLAUDE.md`, pravidlá projektu tiež tam.
 
-## 000. Aktuálny stav a plán (2026-12-15 22:40, má prednosť pred zvyškom súboru)
+## 000. Aktuálny stav a plán (2026-12-16 00:50, má prednosť pred zvyškom súboru)
 
 **Cieľ (zadanie používateľa 2026-12-15):** realistický, preukázateľný scenár bez umelých zón, kde výber technológie (Q)
 jasne pomáha, alebo vylepšiť Q tak, aby bolo výrazne lepšie než 50/50 a ideálne aj než iné spôsoby výberu.
@@ -16,17 +16,23 @@ Behy, ktoré len pridávajú autá (500/750/1000), idú na koniec fronty. Výsle
 - **Zmes výbavy áut** (30 % len 802.11p, 30 % len NR, 40 % oboje; `eq140`): výber podľa výbavy susedov +0.127 PRR voči
   50/50, Q/QFT len +0.022/+0.025 → nekompatibilita je v realistickej flotile hlavný problém.
 
-### Čo práve beží (využitie: RAM je limit, nie CPU – 6 behov ~16 GB + swap, 12 jadier)
-- `qred` – adaptívna redundancia `--q-red` (kópia CAM druhou technológiou, keď je jej kanál voľný): QR15, QR25, QTR15, QD,
-  seedy 201-205. Seed 201: QR15 PRR 0.952 pri CPM −0.011 voči Q, lepšie než ALL v PRR aj CPM.
-- `d280` – 280 áut (hustá, ale realistická premávka): QTI1, QT, QTR15, MIXP, seedy 201-203 (~3-4 h na beh).
-- `rush` – špička na Pasubiu (publikovaný scenár, vyššia intenzita), jobs 1.
-- Čakajú (spúšťajú sa automaticky cez `xgregorm_logs/xgregorm_after.sh`): `eq140b` (Q + `--q-cov`, Q + CPM + q-cov v zmesi
-  výbavy) po `qred`; Bologna MIXP/QFT (`bolo_a.json`, `bolo_p.json`) po `rush`.
+- **Adaptívna redundancia (`qred`, priebežne seedy 201-203):** QTR15 (QT + kópia CAM druhou technológiou, keď je jej
+  kanál pod 0.15) − MIXP: PRR **+0.039** (+0.027, +0.051), uplink +0.014, CPM +0.003 (n. s.); QTR15 − QT PRR +0.016,
+  CPM +0.002 (n. s.). QR25 − MIXP PRR +0.075, ale CPM −0.055. QD (kópia vždy, bez LTE) − ALL PRR +0.038, CPM +0.028,
+  SPATEM +0.099.
+
+### Čo práve beží (RAM je limit, nie CPU; 4 behy ~16 GB)
+- `qred` – seedy 204-205 (QR15, QR25, QTR15, QD).
+- `qredmix` (nové 2026-12-16) – MIXPR15 = MIXP + `--q-red 0.15`, MIXPD = MIXP + `--q-red 1`, seedy 201-205. Účel:
+  oddeliť zisk výberu od zisku redundancie (QTR15 − MIXPR15, QD − MIXPD). C++: `--q-red` meria záťaž aj bez pravidla
+  kvality (predtým by pri 50/50 kopírovalo vždy), `OVER` bit po bite.
+- `rush` – špička na Pasubiu (RMIX ~9.6 GB), jobs 1.
+- Čakajú (`xgregorm_logs/xgregorm_after.sh`): `eq140b` po `qred`; `d280` (jobs 2) po `eq140b` – prvý pokus s 3 behmi
+  zastavený 2026-12-15 23:25 pre pamäť (swap 5.9 GB), čiastočné logy `d280/prerusene/`; Bologna MIXP/QFT po `rush`.
 
 ### Ďalší krok (poradie)
-1. Po `qred`: párovo QR15/QTR15 vs. Q, QT, MIXP, ALL (PRR, PRR bez skúšok – pri q-red je kópia súčasťou mechanizmu, CPM,
-   uplink, záťaž LTE). Ak QTR15 drží CPM ako QT a PRR ako QR15 → nová odporúčaná konfigurácia.
+1. Po `qred` + `qredmix` (5 seedov): QTR15 vs. QT, MIXP, MIXPR15; QD vs. MIXPD, ALL; záťaž kanálov. Ak QTR15 − MIXPR15
+   ostane kladné → výber pomáha aj pri rovnakej redundancii; QTR15 = nová odporúčaná konfigurácia.
 2. Po `eq140b`: či Q + `--q-cov` dosiahne zisk výberu podľa výbavy susedov (+0.13) bez straty CPM. Ak áno, Q je úplný
    algoritmus (kvalita + záťaž + výbava susedov).
 3. Po `d280` a `rush`: zisk QT/QTI1 voči MIXP pri hustote a v špičke (v `dens` pri 280 autách Q − MIX +0.115).
