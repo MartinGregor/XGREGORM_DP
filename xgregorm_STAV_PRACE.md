@@ -21,8 +21,8 @@ Behy, ktoré len pridávajú autá (500/750/1000), idú na koniec fronty. Výsle
   CPM +0.002 (n. s.). QR25 − MIXP PRR +0.075, ale CPM −0.055. QD (kópia vždy, bez LTE) − ALL PRR +0.038, CPM +0.028,
   SPATEM +0.099.
 
-- **Výber vs. kópia (`qredmix`, 201-203, 2026-12-16 05:50): QTR15 − MIXPR15 (rovnaká kópia, 50/50 bez výberu) PRR +0.012
-  (+0.004, +0.021), CPM +0.026 (+0.008, +0.043)** → výber pridáva zisk aj nad redundanciou. MIXPD ≈ QD (kontrola).
+- **Výber vs. kópia (`qredmix`, 5 seedov, 2026-12-16 08:30): QTR15 − MIXPR15 (rovnaká kópia, 50/50 bez výberu) PRR +0.014
+  (+0.008, +0.020), CPM +0.031 (+0.020, +0.043), uplink +0.008; samotná kópia (MIXPR15 − MIXP) PRR +0.024, CPM −0.026** → výber pridáva zisk aj nad redundanciou. MIXPD ≈ QD (kontrola).
 - Zmes výbavy, seed 201: EQQC (Q + `--q-cov`) PRR 0.774 ≈ EQNB 0.783 (EQMIX 0.642); EQQTC (+ `--cpm-q`) len 0.729.
 
 ### Čo práve beží (RAM je limit, nie CPU; 4 behy ~16 GB)
