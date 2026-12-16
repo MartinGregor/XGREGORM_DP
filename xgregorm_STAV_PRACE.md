@@ -3,7 +3,7 @@
 Zapísané 2026-11-02 po zastavení behov. Tento súbor hovorí, **kde sa práca zastavila, ako v nej pokračovať
 a čo všetko sa spravilo**. Podrobné tabuľky a závery sú v Denníku v `CLAUDE.md`, pravidlá projektu tiež tam.
 
-## 000. Aktuálny stav a plán (2026-12-16 00:50, má prednosť pred zvyškom súboru)
+## 000. Aktuálny stav a plán (2026-12-16 05:50, má prednosť pred zvyškom súboru)
 
 **Cieľ (zadanie používateľa 2026-12-15):** realistický, preukázateľný scenár bez umelých zón, kde výber technológie (Q)
 jasne pomáha, alebo vylepšiť Q tak, aby bolo výrazne lepšie než 50/50 a ideálne aj než iné spôsoby výberu.
@@ -21,13 +21,17 @@ Behy, ktoré len pridávajú autá (500/750/1000), idú na koniec fronty. Výsle
   CPM +0.002 (n. s.). QR25 − MIXP PRR +0.075, ale CPM −0.055. QD (kópia vždy, bez LTE) − ALL PRR +0.038, CPM +0.028,
   SPATEM +0.099.
 
+- **Výber vs. kópia (`qredmix`, 201-203, 2026-12-16 05:50): QTR15 − MIXPR15 (rovnaká kópia, 50/50 bez výberu) PRR +0.012
+  (+0.004, +0.021), CPM +0.026 (+0.008, +0.043)** → výber pridáva zisk aj nad redundanciou. MIXPD ≈ QD (kontrola).
+- Zmes výbavy, seed 201: EQQC (Q + `--q-cov`) PRR 0.774 ≈ EQNB 0.783 (EQMIX 0.642); EQQTC (+ `--cpm-q`) len 0.729.
+
 ### Čo práve beží (RAM je limit, nie CPU; 4 behy ~16 GB)
 - `eq140b` (1 beh naraz), potom `d280`; po `qredmix` séria `qred2` (QTI1R15, QTR20; 201-205).
 - `qredmix` (nové 2026-12-16) – MIXPR15 = MIXP + `--q-red 0.15`, MIXPD = MIXP + `--q-red 1`, seedy 201-205. Účel:
   oddeliť zisk výberu od zisku redundancie (QTR15 − MIXPR15, QD − MIXPD). C++: `--q-red` meria záťaž aj bez pravidla
   kvality (predtým by pri 50/50 kopírovalo vždy), `OVER` bit po bite.
 - `rush` – špička na Pasubiu (RMIX ~9.6 GB), jobs 1.
-- Čakajú (`xgregorm_logs/xgregorm_after.sh`): `eq140b` po `qred`; `d280` (jobs 2) po `eq140b` – prvý pokus s 3 behmi
+- Čakajú: `d280` (jobs 2) po skončení procesu `eq140b` (`xgregorm_after_pid.sh`, lebo `eq140b` zapisuje do `eq140/`) – prvý pokus s 3 behmi
   zastavený 2026-12-15 23:25 pre pamäť (swap 5.9 GB), čiastočné logy `d280/prerusene/`; Bologna MIXP/QFT po `rush`.
 
 ### Ďalší krok (poradie)
