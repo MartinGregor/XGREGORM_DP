@@ -3,7 +3,7 @@
 Zapísané 2026-11-02 po zastavení behov. Tento súbor hovorí, **kde sa práca zastavila, ako v nej pokračovať
 a čo všetko sa spravilo**. Podrobné tabuľky a závery sú v Denníku v `CLAUDE.md`, pravidlá projektu tiež tam.
 
-## 000. Aktuálny stav a plán (2026-12-16 05:50, má prednosť pred zvyškom súboru)
+## 000. Aktuálny stav a plán (2026-12-16 11:55, má prednosť pred zvyškom súboru)
 
 **Cieľ (zadanie používateľa 2026-12-15):** realistický, preukázateľný scenár bez umelých zón, kde výber technológie (Q)
 jasne pomáha, alebo vylepšiť Q tak, aby bolo výrazne lepšie než 50/50 a ideálne aj než iné spôsoby výberu.
@@ -23,7 +23,8 @@ Behy, ktoré len pridávajú autá (500/750/1000), idú na koniec fronty. Výsle
 
 - **Výber vs. kópia (`qredmix`, 5 seedov, 2026-12-16 08:30): QTR15 − MIXPR15 (rovnaká kópia, 50/50 bez výberu) PRR +0.014
   (+0.008, +0.020), CPM +0.031 (+0.020, +0.043), uplink +0.008; samotná kópia (MIXPR15 − MIXP) PRR +0.024, CPM −0.026** → výber pridáva zisk aj nad redundanciou. MIXPD ≈ QD (kontrola).
-- Zmes výbavy, seed 201: EQQC (Q + `--q-cov`) PRR 0.774 ≈ EQNB 0.783 (EQMIX 0.642); EQQTC (+ `--cpm-q`) len 0.729.
+- **Zmes výbavy, 5 seedov: EQQC (Q + `--q-cov`) − EQMIX PRR +0.117, − EQNB −0.010** (92 % zisku výberu podľa výbavy); EQQTC (+ `--cpm-q`) PRR o 0.04 horšie.
+- **Fronta 11:55:** `d280` (2 naraz), `qred2`, Bologna BMIXP/BQTR15 → PMIXP/PQTR15 (1 naraz, `chain_bolo3`), potom `rush` seed 1 (RMIX hotové, RMIXP, RQTR15) cez `xgregorm_after_pid.sh`; na koniec mixpz, 500/750/1000.
 
 ### Čo práve beží (RAM je limit, nie CPU; 4 behy ~16 GB)
 - `eq140b` (1 beh naraz), potom `d280`; po `qredmix` séria `qred2` (QTI1R15, QTR20; 201-205).

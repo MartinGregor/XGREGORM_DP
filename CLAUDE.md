@@ -1423,6 +1423,12 @@ python3 xgregorm_car_eval.py xgregorm_logs/ext 201-203 XFW XMIX XQ XKH          
   - **QTR15 − MIXPR15 (rovnaká kópia, rozdiel = len výber): PRR +0.014 (+0.008, +0.020), CPM +0.031 (+0.020, +0.043), uplink +0.008 (+0.003, +0.014)**, SPATEM −0.005 (n. s.).
   - MIXPR15 − MIXP (samotná kópia bez výberu): PRR +0.024 (+0.017, +0.031), ale **CPM −0.026** (−0.033, −0.019).
   - **Záver:** zisk QTR15 voči 50/50 (+0.038 PRR) má dve časti – kópia CAM do málo vyťaženého kanála (~+0.024) a výber podľa kvality (~+0.014). Samotná kópia zhorší CPM (zahltí kanál); výber podľa kvality túto stratu vráti a CPM ešte zlepší. Výber teda preukázateľne pomáha aj pri rovnakej redundancii v referencii.
+- **2026-12-16** – **Zmes výbavy s `--q-cov` (`eq140b`, `--equip W:0.3,N:0.3,WN:0.4`, mesto 140 áut bez zón, seedy 201-205, párovo s `eq140`)** (10 behov, 0 zlyhaných). PRR / CPM spolu / uplink: EQQC (Q + `--q-cov`) 0.734 / 0.830 / 0.969, EQQTC (+ `--cpm-q`) 0.692 / 0.844 / 0.962, EQNB 0.743 / 0.830 / 0.969, EQQ 0.638 / 0.844 / 0.955, EQMIX 0.617 / 0.846 / 0.953.
+  - **EQQC − EQMIX: PRR +0.117 (+0.101, +0.134)**, uplink +0.016, CPM −0.016 (−0.024, −0.007); EQQC − EQQ PRR +0.096.
+  - **EQQC − EQNB (výber podľa výbavy susedov): PRR −0.010 (−0.017, −0.003)**, CPM +0.001 (n. s.), uplink −0.001 (n. s.) – kópia podľa susedov s inou technológiou dosiahne ~92 % zisku výberu podľa výbavy (+0.117 z +0.127) a pritom ponechá výber podľa kvality.
+  - EQQTC − EQNB PRR −0.051, CPM +0.014; EQQTC − EQMIX PRR +0.076, CPM −0.002 (n. s.). CPM podľa kvality pri zmesi výbavy znižuje PRR CAM o ~0.04 (príčina neoverená; pravdepodobne CPM presunuté na 802.11p zaťažia kanál, ktorým idú kópie CAM pre susedov len s 802.11p).
+  - **Záver:** pri nekompatibilnej výbave je potrebné vedieť, akú technológiu majú susedia; Q + `--q-cov` to rieši (pomer zisku 92 %) bez správy navyše (výbava sa zisťuje z prijatých CAM).
+- **2026-12-16** – **Fronta prestavená:** špička na Pasubiu (`rush`, 981 áut) trvala 13.9 h na beh (RMIX s1 hotové, swapovalo); Bologna má prednosť – `bolo_a`/`bolo_p` teraz BMIXP/BQTR15 a PMIXP/PQTR15 (najlepšia konfigurácia namiesto QFT), seedy 1-3, 1 beh naraz; po nej `rush` len seed 1 (RMIX, RMIXP, RQTR15). Neúplné logy v `bolo/prerusene/`, `rush/prerusene/`. Bežia aj `d280` (2 naraz) a `qred2`.
 - Pozn.: v sekcii „Tok komunikácie“ je prehľad, čo ide cez ns-3 (CAM, kábel RSU-RSU) a čo cez
   TraCI (RSU -> semafor, mapa).
 
