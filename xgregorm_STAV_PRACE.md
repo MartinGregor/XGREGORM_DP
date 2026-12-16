@@ -25,6 +25,7 @@ Behy, ktoré len pridávajú autá (500/750/1000), idú na koniec fronty. Výsle
   (+0.008, +0.020), CPM +0.031 (+0.020, +0.043), uplink +0.008; samotná kópia (MIXPR15 − MIXP) PRR +0.024, CPM −0.026** → výber pridáva zisk aj nad redundanciou. MIXPD ≈ QD (kontrola).
 - **Zmes výbavy, 5 seedov: EQQC (Q + `--q-cov`) − EQMIX PRR +0.117, − EQNB −0.010** (92 % zisku výberu podľa výbavy); EQQTC (+ `--cpm-q`) PRR o 0.04 horšie.
 - **13:25:** `qred2` priebežne (201-202, n = 2, nič preukázané): QTI1R15 − QTR15 PRR −0.002, CPM +0.020; QTR20 − QTR15 PRR +0.007, CPM −0.009 → zatiaľ ostáva QTR15. `d280` 47. s zo 120 (swapuje, ~17 s simulácie za hodinu), Bologna BMIXP_s1 28. s zo 60. Ďalej: po 5 seedoch `qred2` vyhodnotiť, po `d280` QTR15/QT/QTI1 − MIXP pri 280 autách, potom Bologna QTR15 − MIXP.
+- **15:20:** pamäť došla (swap 6.7/8 GB, behy 280 áut ~3 s simulácie za hodinu) → `d280` zastavená (čiastočné logy `d280/prerusene2/`), znova s 1 behom naraz po skončení `qred2` (`xgregorm_after_pid.sh 45568 8G chain_d280b`).
 - **Fronta 11:55:** `d280` (2 naraz), `qred2`, Bologna BMIXP/BQTR15 → PMIXP/PQTR15 (1 naraz, `chain_bolo3`), potom `rush` seed 1 (RMIX hotové, RMIXP, RQTR15) cez `xgregorm_after_pid.sh`; na koniec mixpz, 500/750/1000.
 
 ### Čo práve beží (RAM je limit, nie CPU; 4 behy ~16 GB)
