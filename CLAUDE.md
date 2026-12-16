@@ -1412,6 +1412,12 @@ python3 xgregorm_car_eval.py xgregorm_logs/ext 201-203 XFW XMIX XQ XKH          
   - QR15 − MIXP PRR +0.042, CPM −0.024; QR25 − MIXP PRR +0.075, CPM **−0.055**, SPATEM −0.021 – vyšší prah kopíruje viac a zahltí CPM.
   - QD − ALL PRR +0.038, CPM +0.028, SPATEM +0.099, uplink −0.001 (ALL posiela aj cez LTE a CPM oboma sieťami).
   - **Priebežný záver:** QTR15 je zatiaľ najlepší kompromis (PRR +3.9 bodu voči 50/50 so skúškami bez straty CPM). Kópia je však redundancia, nie výber; preto `--q-red` doplnené aj pre 50/50 (viď Moje zmeny) a spustená `qredmix` (MIXPR15, MIXPD; 201-205), ktorá oddelí zisk výberu od zisku kópie. Séria `d280` zastavená 2026-12-15 23:25 pre pamäť (swap 5.9 GB), zaradená znova s 2 behmi naraz po `eq140b`.
+- **2026-12-16** – **Adaptívna redundancia, všetkých 5 seedov (`qred`, mesto 140 áut bez zón, 201-205)** (`xgregorm_logs/qred/qred_eval.txt`; 20 behov, 0 zlyhaných). PRR / CPM spolu / uplink / SPATEM: QTR15 0.940 / 0.856 / 0.976 / 0.871, QR15 0.945 / 0.829 / 0.980, QR25 0.979 / 0.795 / 0.995, QD 0.984 / 0.767 / 0.997; MIXP 0.902 / 0.851 / 0.962 / 0.876, MIX 0.890 / 0.853 / 0.955, QT 0.926 / 0.855 / 0.965, ALL 0.945 / 0.739 / 0.998 / 0.759. Párovo (95 % interval, n = 5):
+  - **QTR15 − MIXP: PRR +0.038 (+0.030, +0.046), CPM +0.006 (+0.001, +0.010), uplink +0.014 (+0.009, +0.019)**, SPATEM −0.005 (n. s.); QTR15 − MIX PRR +0.050, uplink +0.021, CPM +0.003 (n. s.).
+  - QTR15 − QT PRR +0.014 (+0.008, +0.020), uplink +0.011, CPM +0.001 (n. s.); QTR15 − QTI1 PRR +0.011, CPM −0.017.
+  - **QTR15 − ALL: PRR −0.005 (n. s.), CPM +0.117, SPATEM +0.112**, uplink −0.022 – spoľahlivosť CAM ako „všetko všetkými sieťami“ bez kópií cez LTE a bez zahltenia CPM/SPATEM.
+  - QR15 (bez CPM podľa kvality) − MIXP PRR +0.043, CPM −0.022; QR25 − MIXP PRR +0.076, CPM −0.055, SPATEM −0.021; QD − ALL PRR +0.039, CPM +0.028, SPATEM +0.096, uplink −0.001.
+  - **Záver:** QTR15 (kvalita + CPM podľa kvality + kópia CAM, keď je kanál druhej technológie pod 0.15) je najlepšia doterajšia konfigurácia v realistickom meste bez zón – lepšia než 50/50 so skúškami vo všetkých metrikách okrem SPATEM (n. s.). Či zisk pochádza z výberu alebo z kópie, ukáže `qredmix` (seed 201: QTR15 − MIXPR15 PRR +0.011, CPM +0.020). Ďalej `qred2` (QTI1R15 = + DCC offload, QTR20) po `qredmix`. `eq140b` spustené s 1 behom naraz (pamäť, špička na Pasubiu ~11 GB + swap 5 GB).
 - Pozn.: v sekcii „Tok komunikácie“ je prehľad, čo ide cez ns-3 (CAM, kábel RSU-RSU) a čo cez
   TraCI (RSU -> semafor, mapa).
 

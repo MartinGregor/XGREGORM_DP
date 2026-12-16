@@ -16,13 +16,13 @@ Behy, ktoré len pridávajú autá (500/750/1000), idú na koniec fronty. Výsle
 - **Zmes výbavy áut** (30 % len 802.11p, 30 % len NR, 40 % oboje; `eq140`): výber podľa výbavy susedov +0.127 PRR voči
   50/50, Q/QFT len +0.022/+0.025 → nekompatibilita je v realistickej flotile hlavný problém.
 
-- **Adaptívna redundancia (`qred`, priebežne seedy 201-203):** QTR15 (QT + kópia CAM druhou technológiou, keď je jej
+- **Adaptívna redundancia (`qred`, 5 seedov hotové 2026-12-16 04:00: QTR15 − MIXP PRR +0.038, CPM +0.006, uplink +0.014 – všetko preukázané; QTR15 − ALL PRR n. s., CPM +0.117).** Priebežne (201-203): QTR15 (QT + kópia CAM druhou technológiou, keď je jej
   kanál pod 0.15) − MIXP: PRR **+0.039** (+0.027, +0.051), uplink +0.014, CPM +0.003 (n. s.); QTR15 − QT PRR +0.016,
   CPM +0.002 (n. s.). QR25 − MIXP PRR +0.075, ale CPM −0.055. QD (kópia vždy, bez LTE) − ALL PRR +0.038, CPM +0.028,
   SPATEM +0.099.
 
 ### Čo práve beží (RAM je limit, nie CPU; 4 behy ~16 GB)
-- `qred` – seedy 204-205 (QR15, QR25, QTR15, QD).
+- `eq140b` (1 beh naraz), potom `d280`; po `qredmix` séria `qred2` (QTI1R15, QTR20; 201-205).
 - `qredmix` (nové 2026-12-16) – MIXPR15 = MIXP + `--q-red 0.15`, MIXPD = MIXP + `--q-red 1`, seedy 201-205. Účel:
   oddeliť zisk výberu od zisku redundancie (QTR15 − MIXPR15, QD − MIXPD). C++: `--q-red` meria záťaž aj bez pravidla
   kvality (predtým by pri 50/50 kopírovalo vždy), `OVER` bit po bite.
