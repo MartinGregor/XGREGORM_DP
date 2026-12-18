@@ -3,7 +3,7 @@
 Zapísané 2026-11-02 po zastavení behov. Tento súbor hovorí, **kde sa práca zastavila, ako v nej pokračovať
 a čo všetko sa spravilo**. Podrobné tabuľky a závery sú v Denníku v `CLAUDE.md`, pravidlá projektu tiež tam.
 
-## 000. Aktuálny stav a plán (2026-12-16 13:25, má prednosť pred zvyškom súboru)
+## 000. Aktuálny stav a plán (2026-12-18 04:35, má prednosť pred zvyškom súboru)
 
 **Cieľ (zadanie používateľa 2026-12-15):** realistický, preukázateľný scenár bez umelých zón, kde výber technológie (Q)
 jasne pomáha, alebo vylepšiť Q tak, aby bolo výrazne lepšie než 50/50 a ideálne aj než iné spôsoby výberu.
@@ -26,6 +26,7 @@ Behy, ktoré len pridávajú autá (500/750/1000), idú na koniec fronty. Výsle
 - **Zmes výbavy, 5 seedov: EQQC (Q + `--q-cov`) − EQMIX PRR +0.117, − EQNB −0.010** (92 % zisku výberu podľa výbavy); EQQTC (+ `--cpm-q`) PRR o 0.04 horšie.
 - **13:25:** `qred2` priebežne (201-202, n = 2, nič preukázané): QTI1R15 − QTR15 PRR −0.002, CPM +0.020; QTR20 − QTR15 PRR +0.007, CPM −0.009 → zatiaľ ostáva QTR15. `d280` 47. s zo 120 (swapuje, ~17 s simulácie za hodinu), Bologna BMIXP_s1 28. s zo 60. Ďalej: po 5 seedoch `qred2` vyhodnotiť, po `d280` QTR15/QT/QTI1 − MIXP pri 280 autách, potom Bologna QTR15 − MIXP.
 - **15:20:** pamäť došla (swap 6.7/8 GB, behy 280 áut ~3 s simulácie za hodinu) → `d280` zastavená (čiastočné logy `d280/prerusene2/`), znova s 1 behom naraz po skončení `qred2` (`xgregorm_after_pid.sh 45568 8G chain_d280b`).
+- **2026-12-18 04:35:** `d280` priebežne (201-202, n = 2): **pri 280 autách QT/QTR15/QTI1 − MIXP PRR +0.088 / +0.089 / +0.097, CPM +0.086 / +0.086 / +0.155, SPATEM +0.072 až +0.075** (QTI1 PRR preukázané už pri n = 2, ostatné p ≈ 0.06) → hustá premávka bez zón je najsilnejší realistický scenár. Pasubio seed 1: PQTR15 0.860 / PMIXP 0.851 PRR (bez skúšok 0.800 / 0.813 – overiť na 3 seedoch). Zóny seed 1: AMIXP 0.710 / CMIXP 0.680 oproti AQ 0.788 / CQ 0.790 (skúšky v 50/50 zisk Q nevysvetľujú). Strážca pamäte `guard2` o 02:12 zastavil všetky 3 behy (uviaznutie, SIGSTOP pamäť neuvoľní) → vypnutý, rezervu robí swap 8 GB. Beží: `d280` N280QTI1_s203, Pasubio PMIXP_s2, `mixpz` DMIXP_s1; potom rush → 500/750/1000.
 - **Fronta 11:55:** `d280` (2 naraz), `qred2`, Bologna BMIXP/BQTR15 → PMIXP/PQTR15 (1 naraz, `chain_bolo3`), potom `rush` seed 1 (RMIX hotové, RMIXP, RQTR15) cez `xgregorm_after_pid.sh`; na koniec mixpz, 500/750/1000.
 
 ### Čo práve beží (RAM je limit, nie CPU; 4 behy ~16 GB)
