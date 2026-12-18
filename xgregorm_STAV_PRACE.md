@@ -3,7 +3,7 @@
 Zapísané 2026-11-02 po zastavení behov. Tento súbor hovorí, **kde sa práca zastavila, ako v nej pokračovať
 a čo všetko sa spravilo**. Podrobné tabuľky a závery sú v Denníku v `CLAUDE.md`, pravidlá projektu tiež tam.
 
-## 000. Aktuálny stav a plán (2026-12-18 04:35, má prednosť pred zvyškom súboru)
+## 000 (stav 2026-12-18 13:20)
 
 **Cieľ (zadanie používateľa 2026-12-15):** realistický, preukázateľný scenár bez umelých zón, kde výber technológie (Q)
 jasne pomáha, alebo vylepšiť Q tak, aby bolo výrazne lepšie než 50/50 a ideálne aj než iné spôsoby výberu.
