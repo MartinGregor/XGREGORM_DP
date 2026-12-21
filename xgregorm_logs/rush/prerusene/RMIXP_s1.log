@@ -1,0 +1,62 @@
+Imported scenario xgregorm_scenare/pasubio_rush: 981 vehicles, 15 RSU, 889 buildings, TLS programs as published
+Scenario: src/automotive/examples/xgregorm_RMIXP_s1/
+  map          : city center, 9 intersections, blocks 171-286 m, 3 lanes per direction, ring road 200 m out (3 lanes, 50 km/h)
+  traffic light: 9 (4-arm intersections only), green 30 s, yellow 3 s
+  gates        : priority (city to bypass connection)
+  traffic      : 981 vehicles (60 ambulances), 120 loops, all start at t=0
+  RSU          : 15
+  buildings    : 357 boxes in the city blocks (--channel urban)
+  preview      : sumo-gui -c src/automotive/examples/xgregorm_RMIXP_s1/xgregorm_map.sumo.cfg
+
+>>> xgregorm-hybrid
+
+XGREGORM-BUILDINGS,889
+XGREGORM-COEX,W_MHZ:5900/10,NR_MHZ:5885/20,OVERLAP_MHZ:0,ACLR_DB:30,CCA_ED_DBM:-65
+Sumo: wait for socket: 1s
+Loading configuration ... done.
+***Starting server on port 3400 ***
+Loading net-file from 'src/automotive/examples/xgregorm_RMIXP_s1/xgregorm_map.net.xml' ... done (10ms).
+Loading additional-files from 'src/automotive/examples/xgregorm_RMIXP_s1/pasubio_vtypes.add.xml' ... done (0ms).
+Loading additional-files from 'src/automotive/examples/xgregorm_RMIXP_s1/pasubio_bus_stops.add.xml' ... done (1ms).
+Loading additional-files from 'src/automotive/examples/xgregorm_RMIXP_s1/stations.xml' ... done (0ms).
+Loading additional-files from 'src/automotive/examples/xgregorm_RMIXP_s1/xgregorm_buildings.poly.xml' ... done (1ms).
+Loading done.
+Simulation version 1.18.0 started with time: 0.00.
+INFO-veh452,CAM-SENT:2,DENM-RECEIVED:0
+XGREGORM-VEH,veh452,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh452,P0:0,P1:0,P2:0,P3:0,P4:0,P5:0,P6:0,P7:0,SWITCH:0,PROBE:0,LOADSW:0
+XGREGORM-GAP,veh452,MIN:200,MAX:200,LT100:0,GT1000:0
+  LIVE  time | veh | CONNECTED to infrastructure:   | main technology (sum 100 %):     | as backup:      | load mean (max): 802.11p CBR    NR SL-CBR (est.)  LTE UL PRB
+             |     | 802.11p    NR      LTE         | 802.11p   NR     LTE    none    |  NR     LTE     |
+  LIVE     1 s | 723 |  12.3 %   0.0 %  99.9 %       |  49.7 %  50.3 %   0.0 %   0.0 % |   0.0 %  21.3 % |     19.35 % (50.42)   0.00 % ( 0.00)   3.65 % (30.92)
+  LIVE     2 s | 729 |   0.0 %   0.0 %  99.7 %       |  49.5 %  50.5 %   0.0 %   0.0 % |   0.0 %  22.2 % |     23.19 % (77.17)   0.00 % ( 0.00)  15.13 % (53.82)
+INFO-veh453,CAM-SENT:6,DENM-RECEIVED:0
+XGREGORM-VEH,veh453,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh453,P0:0,P1:0,P2:0,P3:0,P4:0,P5:0,P6:0,P7:0,SWITCH:0,PROBE:0,LOADSW:0
+XGREGORM-GAP,veh453,MIN:400,MAX:400,LT100:0,GT1000:0
+  LIVE     3 s | 734 |   0.0 %   0.0 %  99.3 %       |  49.5 %  50.5 %   0.0 %   0.0 % |   0.0 %  22.2 % |     25.95 % (65.61)  45.00 % (100.00)  17.40 % (47.94)
+INFO-veh756,CAM-SENT:9,DENM-RECEIVED:0
+XGREGORM-VEH,veh756,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh756,P0:0,P1:0,P2:0,P3:0,P4:0,P5:0,P6:0,P7:0,SWITCH:0,PROBE:0,LOADSW:0
+XGREGORM-GAP,veh756,MIN:300,MAX:300,LT100:0,GT1000:0
+  LIVE     4 s | 737 |   0.0 %   0.0 %  99.6 %       |  49.4 %  50.6 %   0.0 %   0.0 % |   0.0 %  22.9 % |     26.67 % (66.81)  43.80 % (100.00)  17.67 % (51.42)
+INFO-veh493,CAM-SENT:15,DENM-RECEIVED:0
+XGREGORM-VEH,veh493,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh493,P0:0,P1:0,P2:0,P3:0,P4:0,P5:0,P6:0,P7:0,SWITCH:0,PROBE:0,LOADSW:0
+XGREGORM-GAP,veh493,MIN:300,MAX:300,LT100:0,GT1000:0
+  LIVE     5 s | 737 |   0.0 %   0.0 %  99.9 %       |  49.4 %  50.6 %   0.0 %   0.0 % |   0.0 %  23.6 % |     26.44 % (59.38)  43.79 % (100.00)  17.58 % (49.26)
+INFO-veh455,CAM-SENT:17,DENM-RECEIVED:0
+XGREGORM-VEH,veh455,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh455,P0:0,P1:0,P2:0,P3:0,P4:0,P5:0,P6:0,P7:0,SWITCH:0,PROBE:0,LOADSW:0
+XGREGORM-GAP,veh455,MIN:300,MAX:300,LT100:0,GT1000:0
+INFO-veh454,CAM-SENT:21,DENM-RECEIVED:0
+XGREGORM-VEH,veh454,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh454,P0:0,P1:0,P2:0,P3:0,P4:0,P5:0,P6:0,P7:0,SWITCH:0,PROBE:0,LOADSW:0
+XGREGORM-GAP,veh454,MIN:200,MAX:300,LT100:0,GT1000:0
+  LIVE     6 s | 752 |   0.0 %   0.0 %  99.9 %       |  48.5 %  51.5 %   0.0 %   0.0 % |   0.0 %  24.7 % |     26.34 % (62.16)  43.46 % (100.00)  16.49 % (49.20)
+INFO-veh711,CAM-SENT:32,DENM-RECEIVED:0
+XGREGORM-VEH,veh711,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh711,P0:0,P1:0,P2:0,P3:0,P4:0,P5:0,P6:0,P7:0,SWITCH:0,PROBE:0,LOADSW:0
+XGREGORM-GAP,veh711,MIN:100,MAX:400,LT100:0,GT1000:0
+  LIVE     7 s | 754 |   0.0 %   0.0 %  99.7 %       |  48.5 %  51.5 %   0.0 %   0.0 % |   0.0 %  25.6 % |     26.15 % (57.76)  43.95 % (100.00)  19.34 % (49.62)
+Terminated

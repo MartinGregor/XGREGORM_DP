@@ -1,0 +1,40 @@
+Imported scenario xgregorm_scenare/pasubio: 704 vehicles, 15 RSU, 889 buildings, TLS programs as published
+Scenario: src/automotive/examples/xgregorm_PQTI1_s2/
+  map          : city center, 9 intersections, blocks 171-286 m, 3 lanes per direction, ring road 200 m out (3 lanes, 50 km/h)
+  traffic light: 9 (4-arm intersections only), green 30 s, yellow 3 s
+  gates        : priority (city to bypass connection)
+  traffic      : 704 vehicles (60 ambulances), 120 loops, all start at t=0
+  RSU          : 15
+  buildings    : 357 boxes in the city blocks (--channel urban)
+  preview      : sumo-gui -c src/automotive/examples/xgregorm_PQTI1_s2/xgregorm_map.sumo.cfg
+
+>>> xgregorm-hybrid
+
+XGREGORM-BUILDINGS,889
+XGREGORM-COEX,W_MHZ:5900/10,NR_MHZ:5885/20,OVERLAP_MHZ:0,ACLR_DB:30,CCA_ED_DBM:-65
+Sumo: wait for socket: 1s
+Loading configuration ... done.
+***Starting server on port 3400 ***
+Loading net-file from 'src/automotive/examples/xgregorm_PQTI1_s2/xgregorm_map.net.xml' ... done (15ms).
+Loading additional-files from 'src/automotive/examples/xgregorm_PQTI1_s2/pasubio_vtypes.add.xml' ... done (1ms).
+Loading additional-files from 'src/automotive/examples/xgregorm_PQTI1_s2/pasubio_bus_stops.add.xml' ... done (0ms).
+Loading additional-files from 'src/automotive/examples/xgregorm_PQTI1_s2/stations.xml' ... done (0ms).
+Loading additional-files from 'src/automotive/examples/xgregorm_PQTI1_s2/xgregorm_buildings.poly.xml' ... done (1ms).
+Loading done.
+Simulation version 1.18.0 started with time: 0.00.
+INFO-veh277,CAM-SENT:0,DENM-RECEIVED:0
+XGREGORM-VEH,veh277,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh277,P0:0,P1:0,P2:0,P3:0,P4:0,P5:0,P6:0,P7:0,SWITCH:0,PROBE:0,LOADSW:0,QOSSW:0,PREDSW:0,QW:0/0/0,QN:0/0/0
+XGREGORM-GAP,veh277,MIN:-1,MAX:0,LT100:0,GT1000:0
+  LIVE  time | veh | CONNECTED to infrastructure:   | main technology (sum 100 %):     | as backup:      | load mean (max): 802.11p CBR    NR SL-CBR (est.)  LTE UL PRB
+             |     | 802.11p    NR      LTE         | 802.11p   NR     LTE    none    |  NR     LTE     |
+  LIVE     1 s | 491 |   0.0 %   0.0 %  99.2 %       |  51.9 %  48.1 %   0.0 %   0.0 % |   0.0 %  20.0 % |     26.61 % (90.92)   0.00 % ( 0.00)   1.86 % (13.00)
+INFO-veh278,CAM-SENT:3,DENM-RECEIVED:0
+XGREGORM-VEH,veh278,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh278,P0:0,P1:0,P2:0,P3:0,P4:0,P5:0,P6:0,P7:0,SWITCH:0,PROBE:0,LOADSW:0,QOSSW:0,PREDSW:0,QW:0/0/0,QN:0/0/0
+XGREGORM-GAP,veh278,MIN:400,MAX:400,LT100:0,GT1000:0
+INFO-veh340,CAM-SENT:3,DENM-RECEIVED:0
+XGREGORM-VEH,veh340,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh340,P0:0,P1:0,P2:0,P3:0,P4:0,P5:0,P6:0,P7:0,SWITCH:0,PROBE:0,LOADSW:0,QOSSW:0,PREDSW:0,QW:0/0/0,QN:0/0/0
+XGREGORM-GAP,veh340,MIN:400,MAX:400,LT100:0,GT1000:0
+  LIVE     2 s | 495 |   0.0 %   0.0 %  99.4 %       |  51.9 %  48.1 %   0.0 %   0.0 % |   0.0 %  20.0 % |     24.46 % (89.49)   0.00 % ( 0.00)   9.20 % (38.46)
