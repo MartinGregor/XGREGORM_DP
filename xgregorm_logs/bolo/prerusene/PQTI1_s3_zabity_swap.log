@@ -1,0 +1,912 @@
+Imported scenario xgregorm_scenare/pasubio: 704 vehicles, 15 RSU, 889 buildings, TLS programs as published
+Scenario: src/automotive/examples/xgregorm_PQTI1_s3/
+  map          : city center, 9 intersections, blocks 171-286 m, 3 lanes per direction, ring road 200 m out (3 lanes, 50 km/h)
+  traffic light: 9 (4-arm intersections only), green 30 s, yellow 3 s
+  gates        : priority (city to bypass connection)
+  traffic      : 704 vehicles (60 ambulances), 120 loops, all start at t=0
+  RSU          : 15
+  buildings    : 357 boxes in the city blocks (--channel urban)
+  preview      : sumo-gui -c src/automotive/examples/xgregorm_PQTI1_s3/xgregorm_map.sumo.cfg
+
+>>> xgregorm-hybrid
+
+XGREGORM-BUILDINGS,889
+XGREGORM-COEX,W_MHZ:5900/10,NR_MHZ:5885/20,OVERLAP_MHZ:0,ACLR_DB:30,CCA_ED_DBM:-65
+Sumo: wait for socket: 1s
+Loading configuration ... done.
+***Starting server on port 3401 ***
+Loading net-file from 'src/automotive/examples/xgregorm_PQTI1_s3/xgregorm_map.net.xml' ... done (14ms).
+Loading additional-files from 'src/automotive/examples/xgregorm_PQTI1_s3/pasubio_vtypes.add.xml' ... done (1ms).
+Loading additional-files from 'src/automotive/examples/xgregorm_PQTI1_s3/pasubio_bus_stops.add.xml' ... done (0ms).
+Loading additional-files from 'src/automotive/examples/xgregorm_PQTI1_s3/stations.xml' ... done (0ms).
+Loading additional-files from 'src/automotive/examples/xgregorm_PQTI1_s3/xgregorm_buildings.poly.xml' ... done (1ms).
+Loading done.
+Simulation version 1.18.0 started with time: 0.00.
+INFO-veh277,CAM-SENT:0,DENM-RECEIVED:0
+XGREGORM-VEH,veh277,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh277,P0:0,P1:0,P2:0,P3:0,P4:0,P5:0,P6:0,P7:0,SWITCH:0,PROBE:0,LOADSW:0,QOSSW:0,PREDSW:0,QW:0/0/0,QN:0/0/0
+XGREGORM-GAP,veh277,MIN:-1,MAX:0,LT100:0,GT1000:0
+INFO-veh278,CAM-SENT:2,DENM-RECEIVED:0
+XGREGORM-VEH,veh278,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh278,P0:0,P1:0,P2:0,P3:0,P4:0,P5:0,P6:0,P7:0,SWITCH:0,PROBE:0,LOADSW:0,QOSSW:0,PREDSW:0,QW:0/0/0,QN:0/0/0
+XGREGORM-GAP,veh278,MIN:300,MAX:300,LT100:0,GT1000:0
+  LIVE  time | veh | CONNECTED to infrastructure:   | main technology (sum 100 %):     | as backup:      | load mean (max): 802.11p CBR    NR SL-CBR (est.)  LTE UL PRB
+             |     | 802.11p    NR      LTE         | 802.11p   NR     LTE    none    |  NR     LTE     |
+  LIVE     1 s | 491 |   0.0 %   0.0 %  99.2 %       |  47.7 %  52.3 %   0.0 %   0.0 % |   0.0 %  20.0 % |     25.94 % (96.46)   0.00 % ( 0.00)   2.46 % (19.00)
+INFO-veh340,CAM-SENT:10,DENM-RECEIVED:0
+XGREGORM-VEH,veh340,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh340,P0:0,P1:0,P2:0,P3:0,P4:0,P5:0,P6:0,P7:0,SWITCH:0,PROBE:0,LOADSW:0,QOSSW:0,PREDSW:0,QW:0/0/0,QN:0/0/0
+XGREGORM-GAP,veh340,MIN:100,MAX:300,LT100:0,GT1000:0
+  LIVE     2 s | 495 |   0.0 %   0.0 %  99.2 %       |  47.9 %  52.1 %   0.0 %   0.0 % |   0.0 %  19.8 % |     26.20 % (88.28)   0.00 % ( 0.00)  11.77 % (34.92)
+INFO-veh220,CAM-SENT:7,DENM-RECEIVED:0
+XGREGORM-VEH,veh220,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh220,P0:0,P1:0,P2:0,P3:0,P4:0,P5:0,P6:0,P7:0,SWITCH:0,PROBE:0,LOADSW:0,QOSSW:0,PREDSW:0,QW:0/0/0,QN:0/0/0
+XGREGORM-GAP,veh220,MIN:300,MAX:300,LT100:0,GT1000:0
+  LIVE     3 s | 498 |   0.0 %   0.0 %  99.4 %       |  47.6 %  52.4 %   0.0 %   0.0 % |   0.0 %  19.3 % |     26.53 % (81.77)  38.53 % (100.00)  14.27 % (55.52)
+INFO-veh279,CAM-SENT:11,DENM-RECEIVED:0
+XGREGORM-VEH,veh279,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh279,P0:0,P1:0,P2:0,P3:0,P4:0,P5:0,P6:0,P7:0,SWITCH:0,PROBE:0,LOADSW:0,QOSSW:0,PREDSW:0,QW:0/0/0,QN:0/0/0
+XGREGORM-GAP,veh279,MIN:300,MAX:300,LT100:0,GT1000:0
+INFO-veh280,CAM-SENT:9,DENM-RECEIVED:0
+XGREGORM-VEH,veh280,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh280,P0:0,P1:0,P2:0,P3:0,P4:0,P5:0,P6:0,P7:0,SWITCH:0,PROBE:0,LOADSW:0,QOSSW:0,PREDSW:0,QW:0/0/0,QN:0/0/0
+XGREGORM-GAP,veh280,MIN:300,MAX:300,LT100:0,GT1000:0
+INFO-veh314,CAM-SENT:15,DENM-RECEIVED:0
+XGREGORM-VEH,veh314,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh314,P0:0,P1:0,P2:0,P3:0,P4:0,P5:0,P6:0,P7:0,SWITCH:0,PROBE:0,LOADSW:0,QOSSW:0,PREDSW:0,QW:0/0/0,QN:0/0/0
+XGREGORM-GAP,veh314,MIN:100,MAX:300,LT100:0,GT1000:0
+INFO-veh341,CAM-SENT:9,DENM-RECEIVED:0
+XGREGORM-VEH,veh341,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh341,P0:0,P1:0,P2:0,P3:0,P4:0,P5:0,P6:0,P7:0,SWITCH:0,PROBE:0,LOADSW:0,QOSSW:0,PREDSW:0,QW:0/0/0,QN:0/0/0
+XGREGORM-GAP,veh341,MIN:400,MAX:400,LT100:0,GT1000:0
+INFO-veh342,CAM-SENT:8,DENM-RECEIVED:0
+XGREGORM-VEH,veh342,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh342,P0:0,P1:0,P2:0,P3:0,P4:0,P5:0,P6:0,P7:0,SWITCH:0,PROBE:0,LOADSW:0,QOSSW:0,PREDSW:0,QW:0/0/0,QN:0/0/0
+XGREGORM-GAP,veh342,MIN:400,MAX:400,LT100:0,GT1000:0
+  LIVE     4 s | 495 |   0.0 %   0.0 %  99.8 %       |  48.1 %  51.9 %   0.0 %   0.0 % |   0.0 %  20.0 % |     25.53 % (60.61)  39.35 % (99.75)  14.06 % (45.22)
+INFO-veh0,CAM-SENT:14,DENM-RECEIVED:0
+XGREGORM-VEH,veh0,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh0,P0:0,P1:0,P2:0,P3:0,P4:0,P5:0,P6:0,P7:0,SWITCH:0,PROBE:0,LOADSW:0,QOSSW:0,PREDSW:0,QW:0/0/0,QN:0/0/0
+XGREGORM-GAP,veh0,MIN:300,MAX:300,LT100:0,GT1000:0
+INFO-veh281,CAM-SENT:16,DENM-RECEIVED:0
+XGREGORM-VEH,veh281,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh281,P0:0,P1:0,P2:0,P3:0,P4:0,P5:0,P6:0,P7:0,SWITCH:0,PROBE:0,LOADSW:0,QOSSW:0,PREDSW:0,QW:0/0/0,QN:0/0/0
+XGREGORM-GAP,veh281,MIN:300,MAX:300,LT100:0,GT1000:0
+  LIVE     5 s | 494 |   0.0 %   0.0 %  99.8 %       |  49.0 %  51.0 %   0.0 %   0.0 % |   0.0 %  20.2 % |     27.19 % (63.61)  35.62 % (95.75)  16.05 % (59.34)
+INFO-veh343,CAM-SENT:20,DENM-RECEIVED:0
+XGREGORM-VEH,veh343,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh343,P0:0,P1:0,P2:0,P3:0,P4:0,P5:0,P6:0,P7:0,SWITCH:0,PROBE:0,LOADSW:0,QOSSW:0,PREDSW:0,QW:0/0/0,QN:0/0/0
+XGREGORM-GAP,veh343,MIN:100,MAX:400,LT100:0,GT1000:0
+INFO-veh344,CAM-SENT:14,DENM-RECEIVED:0
+XGREGORM-VEH,veh344,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh344,P0:0,P1:0,P2:0,P3:0,P4:0,P5:0,P6:0,P7:0,SWITCH:0,PROBE:0,LOADSW:0,QOSSW:0,PREDSW:0,QW:0/0/0,QN:0/0/0
+XGREGORM-GAP,veh344,MIN:300,MAX:400,LT100:0,GT1000:0
+INFO-veh230,CAM-SENT:16,DENM-RECEIVED:0
+XGREGORM-VEH,veh230,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh230,P0:0,P1:0,P2:0,P3:0,P4:0,P5:0,P6:0,P7:0,SWITCH:0,PROBE:0,LOADSW:0,QOSSW:0,PREDSW:0,QW:0/0/0,QN:0/0/0
+XGREGORM-GAP,veh230,MIN:300,MAX:300,LT100:0,GT1000:0
+  LIVE     6 s | 498 |   0.0 %   0.0 %  98.8 %       |  50.4 %  49.6 %   0.0 %   0.0 % |   0.0 %  20.1 % |     26.19 % (79.66)  39.02 % (88.38)  13.51 % (53.52)
+INFO-veh345,CAM-SENT:18,DENM-RECEIVED:0
+XGREGORM-VEH,veh345,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh345,P0:0,P1:0,P2:0,P3:0,P4:0,P5:0,P6:0,P7:0,SWITCH:0,PROBE:0,LOADSW:0,QOSSW:0,PREDSW:0,QW:0/0/0,QN:0/0/0
+XGREGORM-GAP,veh345,MIN:200,MAX:400,LT100:0,GT1000:0
+  LIVE     7 s | 499 |   0.0 %   0.0 %  99.6 %       |  51.3 %  48.7 %   0.0 %   0.0 % |   0.0 %  20.8 % |     27.00 % (64.92)  37.58 % (100.00)  14.10 % (51.22)
+INFO-veh221,CAM-SENT:34,DENM-RECEIVED:0
+XGREGORM-VEH,veh221,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh221,P0:0,P1:0,P2:0,P3:0,P4:0,P5:0,P6:0,P7:0,SWITCH:0,PROBE:0,LOADSW:0,QOSSW:0,PREDSW:0,QW:0/0/0,QN:0/0/0
+XGREGORM-GAP,veh221,MIN:100,MAX:300,LT100:0,GT1000:0
+INFO-veh222,CAM-SENT:26,DENM-RECEIVED:0
+XGREGORM-VEH,veh222,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh222,P0:0,P1:0,P2:0,P3:0,P4:0,P5:0,P6:0,P7:0,SWITCH:0,PROBE:0,LOADSW:0,QOSSW:0,PREDSW:0,QW:0/0/0,QN:0/0/0
+XGREGORM-GAP,veh222,MIN:100,MAX:300,LT100:0,GT1000:0
+INFO-veh1,CAM-SENT:25,DENM-RECEIVED:0
+XGREGORM-VEH,veh1,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh1,P0:0,P1:0,P2:0,P3:0,P4:0,P5:0,P6:0,P7:0,SWITCH:0,PROBE:0,LOADSW:0,QOSSW:0,PREDSW:0,QW:0/0/0,QN:0/0/0
+XGREGORM-GAP,veh1,MIN:300,MAX:300,LT100:0,GT1000:0
+INFO-veh282,CAM-SENT:22,DENM-RECEIVED:0
+XGREGORM-VEH,veh282,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh282,P0:0,P1:0,P2:0,P3:0,P4:0,P5:0,P6:0,P7:0,SWITCH:0,PROBE:0,LOADSW:0,QOSSW:0,PREDSW:0,QW:0/0/0,QN:0/0/0
+XGREGORM-GAP,veh282,MIN:200,MAX:400,LT100:0,GT1000:0
+INFO-veh346,CAM-SENT:21,DENM-RECEIVED:0
+XGREGORM-VEH,veh346,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh346,P0:0,P1:0,P2:0,P3:0,P4:0,P5:0,P6:0,P7:0,SWITCH:0,PROBE:0,LOADSW:0,QOSSW:0,PREDSW:0,QW:0/0/0,QN:0/0/0
+XGREGORM-GAP,veh346,MIN:300,MAX:400,LT100:0,GT1000:0
+  LIVE     8 s | 494 |   0.0 %   0.0 % 100.0 %       |  51.2 %  48.8 %   0.0 %   0.0 % |   0.0 %  20.6 % |     26.45 % (66.06)  38.17 % (93.12)  16.33 % (62.94)
+INFO-veh223,CAM-SENT:36,DENM-RECEIVED:0
+XGREGORM-VEH,veh223,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh223,P0:0,P1:0,P2:0,P3:0,P4:0,P5:0,P6:0,P7:0,SWITCH:0,PROBE:0,LOADSW:0,QOSSW:0,PREDSW:0,QW:0/0/0,QN:0/0/0
+XGREGORM-GAP,veh223,MIN:100,MAX:300,LT100:0,GT1000:0
+  LIVE     9 s | 496 |   0.0 %   0.0 %  99.4 %       |  51.2 %  48.8 %   0.0 %   0.0 % |   0.0 %  20.2 % |     26.68 % (60.35)  37.64 % (100.00)  15.36 % (54.20)
+  LIVE    10 s | 498 |   0.0 %   0.0 %  99.6 %       |  51.2 %  48.8 %   0.0 %   0.0 % |   0.0 %  20.9 % |     26.55 % (65.55)  38.46 % (98.88)  16.23 % (55.98)
+INFO-veh226,CAM-SENT:48,DENM-RECEIVED:0
+XGREGORM-VEH,veh226,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh226,P0:0,P1:0,P2:0,P3:0,P4:0,P5:0,P6:0,P7:0,SWITCH:0,PROBE:0,LOADSW:0,QOSSW:0,PREDSW:0,QW:0/0/0,QN:0/0/0
+XGREGORM-GAP,veh226,MIN:100,MAX:300,LT100:0,GT1000:0
+INFO-veh347,CAM-SENT:36,DENM-RECEIVED:0
+XGREGORM-VEH,veh347,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh347,P0:0,P1:0,P2:0,P3:0,P4:0,P5:0,P6:0,P7:0,SWITCH:0,PROBE:0,LOADSW:0,QOSSW:0,PREDSW:0,QW:0/0/0,QN:0/0/0
+XGREGORM-GAP,veh347,MIN:200,MAX:300,LT100:0,GT1000:0
+INFO-veh224,CAM-SENT:34,DENM-RECEIVED:0
+XGREGORM-VEH,veh224,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh224,P0:0,P1:0,P2:0,P3:0,P4:0,P5:0,P6:0,P7:0,SWITCH:0,PROBE:0,LOADSW:0,QOSSW:0,PREDSW:0,QW:0/0/0,QN:0/0/0
+XGREGORM-GAP,veh224,MIN:100,MAX:400,LT100:0,GT1000:0
+  LIVE    11 s | 500 |   0.0 %   0.0 %  99.0 %       |  51.4 %  48.6 %   0.0 %   0.0 % |   0.0 %  20.0 % |     26.30 % (62.04)  37.16 % (100.00)  16.30 % (59.30)
+INFO-veh225,CAM-SENT:47,DENM-RECEIVED:0
+XGREGORM-VEH,veh225,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh225,P0:0,P1:0,P2:0,P3:0,P4:0,P5:0,P6:0,P7:0,SWITCH:0,PROBE:0,LOADSW:0,QOSSW:0,PREDSW:0,QW:0/0/0,QN:0/0/0
+XGREGORM-GAP,veh225,MIN:100,MAX:400,LT100:0,GT1000:0
+  LIVE    12 s | 500 |   0.0 %   0.0 %  99.8 %       |  52.0 %  48.0 %   0.0 %   0.0 % |   0.0 %  19.8 % |     26.72 % (60.13)  35.49 % (95.50)  18.54 % (52.00)
+INFO-veh348,CAM-SENT:40,DENM-RECEIVED:0
+XGREGORM-VEH,veh348,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh348,P0:0,P1:0,P2:0,P3:0,P4:0,P5:0,P6:0,P7:0,SWITCH:0,PROBE:0,LOADSW:0,QOSSW:0,PREDSW:0,QW:0/0/0,QN:0/0/0
+XGREGORM-GAP,veh348,MIN:300,MAX:300,LT100:0,GT1000:0
+  LIVE    13 s | 500 |   0.0 %   0.0 %  99.8 %       |  52.2 %  47.8 %   0.0 %   0.0 % |   0.0 %  19.0 % |     26.50 % (56.31)  36.36 % (100.00)  16.52 % (68.22)
+INFO-veh349,CAM-SENT:37,DENM-RECEIVED:0
+XGREGORM-VEH,veh349,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh349,P0:0,P1:0,P2:0,P3:0,P4:0,P5:0,P6:0,P7:0,SWITCH:0,PROBE:0,LOADSW:0,QOSSW:0,PREDSW:0,QW:0/0/0,QN:0/0/0
+XGREGORM-GAP,veh349,MIN:200,MAX:400,LT100:0,GT1000:0
+INFO-veh453,CAM-SENT:54,DENM-RECEIVED:0
+XGREGORM-VEH,veh453,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh453,P0:0,P1:0,P2:0,P3:0,P4:0,P5:0,P6:0,P7:0,SWITCH:0,PROBE:0,LOADSW:0,QOSSW:0,PREDSW:0,QW:0/0/0,QN:0/0/0
+XGREGORM-GAP,veh453,MIN:100,MAX:400,LT100:0,GT1000:0
+  LIVE    14 s | 501 |   0.0 %   0.0 %  99.4 %       |  52.3 %  47.7 %   0.0 %   0.0 % |   0.0 %  20.0 % |     26.39 % (60.45)  35.78 % (93.88)  17.77 % (69.54)
+  LIVE    15 s | 504 |   0.0 %   0.0 %  99.4 %       |  52.8 %  47.2 %   0.0 %   0.0 % |   0.0 %  18.8 % |     25.97 % (57.79)  36.93 % (100.00)  17.61 % (65.34)
+INFO-veh454,CAM-SENT:54,DENM-RECEIVED:0
+XGREGORM-VEH,veh454,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh454,P0:0,P1:0,P2:0,P3:0,P4:0,P5:0,P6:0,P7:0,SWITCH:0,PROBE:0,LOADSW:0,QOSSW:0,PREDSW:0,QW:0/0/0,QN:0/0/0
+XGREGORM-GAP,veh454,MIN:100,MAX:700,LT100:0,GT1000:0
+  LIVE    16 s | 508 |   0.0 %   0.0 %  99.2 %       |  52.6 %  47.4 %   0.0 %   0.0 % |   0.0 %  19.7 % |     25.94 % (59.07)  37.97 % (92.38)  20.67 % (67.20)
+INFO-veh350,CAM-SENT:43,DENM-RECEIVED:0
+XGREGORM-VEH,veh350,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh350,P0:0,P1:0,P2:0,P3:0,P4:0,P5:0,P6:0,P7:0,SWITCH:0,PROBE:0,LOADSW:0,QOSSW:0,PREDSW:0,QW:0/0/0,QN:0/0/0
+XGREGORM-GAP,veh350,MIN:100,MAX:400,LT100:0,GT1000:0
+INFO-veh302,CAM-SENT:56,DENM-RECEIVED:0
+XGREGORM-VEH,veh302,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh302,P0:0,P1:0,P2:0,P3:0,P4:0,P5:0,P6:0,P7:0,SWITCH:0,PROBE:0,LOADSW:0,QOSSW:0,PREDSW:0,QW:0/0/0,QN:0/0/0
+XGREGORM-GAP,veh302,MIN:200,MAX:300,LT100:0,GT1000:0
+INFO-veh455,CAM-SENT:56,DENM-RECEIVED:0
+XGREGORM-VEH,veh455,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh455,P0:0,P1:0,P2:0,P3:0,P4:0,P5:0,P6:0,P7:0,SWITCH:0,PROBE:0,LOADSW:0,QOSSW:0,PREDSW:0,QW:0/0/0,QN:0/0/0
+XGREGORM-GAP,veh455,MIN:100,MAX:800,LT100:0,GT1000:0
+INFO-veh2,CAM-SENT:47,DENM-RECEIVED:0
+XGREGORM-VEH,veh2,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh2,P0:0,P1:0,P2:0,P3:0,P4:0,P5:0,P6:0,P7:0,SWITCH:0,PROBE:0,LOADSW:0,QOSSW:0,PREDSW:0,QW:0/0/0,QN:0/0/0
+XGREGORM-GAP,veh2,MIN:300,MAX:400,LT100:0,GT1000:0
+  LIVE    17 s | 505 |   0.0 %   0.0 %  99.8 %       |  52.7 %  47.3 %   0.0 %   0.0 % |   0.0 %  20.4 % |     25.25 % (69.03)  37.89 % (97.25)  19.89 % (60.46)
+INFO-veh327,CAM-SENT:51,DENM-RECEIVED:0
+XGREGORM-VEH,veh327,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh327,P0:0,P1:0,P2:0,P3:0,P4:0,P5:0,P6:0,P7:0,SWITCH:0,PROBE:0,LOADSW:0,QOSSW:0,PREDSW:0,QW:0/0/0,QN:0/0/0
+XGREGORM-GAP,veh327,MIN:200,MAX:400,LT100:0,GT1000:0
+INFO-veh328,CAM-SENT:62,DENM-RECEIVED:0
+XGREGORM-VEH,veh328,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh328,P0:0,P1:0,P2:0,P3:0,P4:0,P5:0,P6:0,P7:0,SWITCH:0,PROBE:0,LOADSW:0,QOSSW:0,PREDSW:0,QW:0/0/0,QN:0/0/0
+XGREGORM-GAP,veh328,MIN:200,MAX:400,LT100:0,GT1000:0
+  LIVE    18 s | 507 |   0.0 %   0.0 %  99.2 %       |  52.1 %  47.9 %   0.0 %   0.0 % |   0.0 %  21.3 % |     26.65 % (61.79)  36.03 % (93.25)  18.44 % (58.56)
+INFO-veh3,CAM-SENT:45,DENM-RECEIVED:0
+XGREGORM-VEH,veh3,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh3,P0:0,P1:0,P2:0,P3:0,P4:0,P5:0,P6:0,P7:0,SWITCH:0,PROBE:0,LOADSW:0,QOSSW:0,PREDSW:0,QW:0/0/0,QN:0/0/0
+XGREGORM-GAP,veh3,MIN:300,MAX:400,LT100:0,GT1000:0
+INFO-veh331,CAM-SENT:70,DENM-RECEIVED:0
+XGREGORM-VEH,veh331,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh331,P0:0,P1:0,P2:0,P3:0,P4:0,P5:0,P6:0,P7:0,SWITCH:0,PROBE:0,LOADSW:0,QOSSW:0,PREDSW:0,QW:0/0/0,QN:0/0/0
+XGREGORM-GAP,veh331,MIN:100,MAX:400,LT100:0,GT1000:0
+  LIVE    19 s | 505 |   0.0 %   0.0 % 100.0 %       |  51.9 %  48.1 %   0.0 %   0.0 % |   0.0 %  22.0 % |     25.60 % (61.39)  38.80 % (94.75)  16.52 % (64.08)
+INFO-veh330,CAM-SENT:58,DENM-RECEIVED:0
+XGREGORM-VEH,veh330,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh330,P0:0,P1:0,P2:0,P3:0,P4:0,P5:0,P6:0,P7:0,SWITCH:0,PROBE:0,LOADSW:0,QOSSW:0,PREDSW:0,QW:0/0/0,QN:0/0/0
+XGREGORM-GAP,veh330,MIN:200,MAX:400,LT100:0,GT1000:0
+INFO-veh303,CAM-SENT:68,DENM-RECEIVED:0
+XGREGORM-VEH,veh303,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh303,P0:0,P1:0,P2:0,P3:0,P4:0,P5:0,P6:0,P7:0,SWITCH:0,PROBE:0,LOADSW:0,QOSSW:0,PREDSW:0,QW:0/0/0,QN:0/0/0
+XGREGORM-GAP,veh303,MIN:200,MAX:300,LT100:0,GT1000:0
+  LIVE    20 s | 505 |   0.0 %   0.0 %  99.6 %       |  51.9 %  48.1 %   0.0 %   0.0 % |   0.0 %  22.2 % |     25.64 % (54.14)  37.22 % (99.62)  18.23 % (72.52)
+INFO-veh334,CAM-SENT:76,DENM-RECEIVED:0
+XGREGORM-VEH,veh334,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh334,P0:0,P1:0,P2:0,P3:0,P4:0,P5:1,P6:0,P7:0,SWITCH:0,PROBE:0,LOADSW:0,QOSSW:0,PREDSW:0,QW:0/0/0,QN:0/0/0
+XGREGORM-GAP,veh334,MIN:100,MAX:400,LT100:0,GT1000:0
+INFO-veh333,CAM-SENT:73,DENM-RECEIVED:0
+XGREGORM-VEH,veh333,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh333,P0:0,P1:0,P2:0,P3:0,P4:1,P5:1,P6:0,P7:0,SWITCH:0,PROBE:1,LOADSW:0,QOSSW:0,PREDSW:0,QW:0/0/0,QN:0/0/0
+XGREGORM-GAP,veh333,MIN:100,MAX:400,LT100:0,GT1000:0
+  LIVE    21 s | 508 |   0.0 %   0.0 %  99.2 %       |  52.0 %  48.0 %   0.0 %   0.0 % |   0.0 %  22.4 % |     26.58 % (58.45)  36.99 % (98.25)  16.63 % (55.36)
+INFO-veh168,CAM-SENT:71,DENM-RECEIVED:0
+XGREGORM-VEH,veh168,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh168,P0:0,P1:2,P2:0,P3:0,P4:1,P5:1,P6:0,P7:0,SWITCH:1,PROBE:1,LOADSW:0,QOSSW:1,PREDSW:0,QW:6/6/6,QN:21/19/17
+XGREGORM-GAP,veh168,MIN:100,MAX:500,LT100:0,GT1000:0
+INFO-veh88,CAM-SENT:68,DENM-RECEIVED:0
+XGREGORM-VEH,veh88,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh88,P0:0,P1:0,P2:0,P3:0,P4:4,P5:1,P6:0,P7:0,SWITCH:0,PROBE:1,LOADSW:0,QOSSW:0,PREDSW:0,QW:18/10/8,QN:42/27/16
+XGREGORM-GAP,veh88,MIN:100,MAX:900,LT100:0,GT1000:0
+  LIVE    22 s | 509 |   0.0 %   0.0 %  99.4 %       |  52.1 %  47.9 %   0.0 %   0.0 % |   0.0 %  23.0 % |     26.01 % (57.93)  36.24 % (90.75)  16.26 % (48.82)
+INFO-veh329,CAM-SENT:78,DENM-RECEIVED:0
+XGREGORM-VEH,veh329,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh329,P0:0,P1:6,P2:0,P3:0,P4:0,P5:1,P6:0,P7:0,SWITCH:0,PROBE:1,LOADSW:0,QOSSW:0,PREDSW:0,QW:4/4/4,QN:15/15/15
+XGREGORM-GAP,veh329,MIN:100,MAX:400,LT100:0,GT1000:0
+INFO-veh13,CAM-SENT:63,DENM-RECEIVED:0
+XGREGORM-VEH,veh13,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh13,P0:0,P1:0,P2:0,P3:0,P4:8,P5:1,P6:0,P7:0,SWITCH:0,PROBE:1,LOADSW:0,QOSSW:0,PREDSW:0,QW:33/28/27,QN:72/65/60
+XGREGORM-GAP,veh13,MIN:200,MAX:1000,LT100:0,GT1000:0
+  LIVE    23 s | 509 |   0.0 %   0.0 %  99.6 %       |  51.3 %  48.7 %   0.0 %   0.0 % |   0.0 %  23.8 % |     25.80 % (59.64)  35.54 % (92.50)  16.73 % (53.76)
+INFO-veh336,CAM-SENT:71,DENM-RECEIVED:0
+XGREGORM-VEH,veh336,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh336,P0:0,P1:1,P2:0,P3:0,P4:6,P5:2,P6:0,P7:0,SWITCH:0,PROBE:2,LOADSW:0,QOSSW:0,PREDSW:0,QW:24/24/24,QN:54/52/50
+XGREGORM-GAP,veh336,MIN:200,MAX:1000,LT100:0,GT1000:0
+INFO-veh173,CAM-SENT:79,DENM-RECEIVED:0
+XGREGORM-VEH,veh173,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh173,P0:0,P1:8,P2:0,P3:0,P4:4,P5:2,P6:0,P7:0,SWITCH:1,PROBE:2,LOADSW:0,QOSSW:1,PREDSW:0,QW:54/39/28,QN:205/99/84
+XGREGORM-GAP,veh173,MIN:100,MAX:500,LT100:0,GT1000:0
+  LIVE    24 s | 510 |   0.0 %   0.0 %  99.6 %       |  50.8 %  49.2 %   0.0 %   0.0 % |   0.0 %  24.3 % |     25.56 % (59.52)  35.08 % (92.38)  16.18 % (49.80)
+INFO-veh337,CAM-SENT:86,DENM-RECEIVED:0
+XGREGORM-VEH,veh337,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh337,P0:0,P1:0,P2:0,P3:0,P4:11,P5:2,P6:0,P7:0,SWITCH:0,PROBE:2,LOADSW:0,QOSSW:0,PREDSW:0,QW:37/33/33,QN:84/81/78
+XGREGORM-GAP,veh337,MIN:100,MAX:500,LT100:0,GT1000:0
+  LIVE    25 s | 512 |   0.0 %   0.0 %  99.4 %       |  51.4 %  48.6 %   0.0 %   0.0 % |   0.0 %  24.6 % |     25.39 % (60.97)  34.60 % (85.50)  15.16 % (54.00)
+INFO-veh335,CAM-SENT:76,DENM-RECEIVED:0
+XGREGORM-VEH,veh335,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh335,P0:0,P1:0,P2:0,P3:0,P4:10,P5:3,P6:0,P7:0,SWITCH:0,PROBE:3,LOADSW:0,QOSSW:0,PREDSW:0,QW:35/32/32,QN:81/79/78
+XGREGORM-GAP,veh335,MIN:100,MAX:900,LT100:0,GT1000:0
+  LIVE    26 s | 514 |   0.0 %   0.0 %  99.4 %       |  51.2 %  48.8 %   0.0 %   0.0 % |   0.0 %  24.3 % |     25.63 % (67.21)  33.86 % (87.00)  12.96 % (37.72)
+INFO-veh274,CAM-SENT:100,DENM-RECEIVED:0
+XGREGORM-VEH,veh274,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh274,P0:0,P1:7,P2:0,P3:0,P4:15,P5:3,P6:0,P7:0,SWITCH:0,PROBE:3,LOADSW:0,QOSSW:0,PREDSW:0,QW:46/44/44,QN:242/238/237
+XGREGORM-GAP,veh274,MIN:100,MAX:300,LT100:0,GT1000:0
+INFO-veh215,CAM-SENT:106,DENM-RECEIVED:0
+XGREGORM-VEH,veh215,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh215,P0:0,P1:0,P2:0,P3:0,P4:22,P5:3,P6:0,P7:0,SWITCH:0,PROBE:3,LOADSW:0,QOSSW:0,PREDSW:0,QW:100/77/67,QN:298/233/206
+XGREGORM-GAP,veh215,MIN:100,MAX:300,LT100:0,GT1000:0
+INFO-veh273,CAM-SENT:99,DENM-RECEIVED:0
+XGREGORM-VEH,veh273,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh273,P0:0,P1:0,P2:0,P3:0,P4:25,P5:3,P6:0,P7:0,SWITCH:0,PROBE:4,LOADSW:0,QOSSW:0,PREDSW:0,QW:61/58/58,QN:253/249/246
+XGREGORM-GAP,veh273,MIN:100,MAX:300,LT100:0,GT1000:0
+  LIVE    27 s | 514 |   0.0 %   0.0 %  99.4 %       |  51.6 %  48.4 %   0.0 %   0.0 % |   0.0 %  25.7 % |     25.27 % (54.60)  34.19 % (80.88)  13.36 % (54.58)
+  LIVE    28 s | 515 |   0.0 %   0.0 %  99.8 %       |  51.7 %  48.3 %   0.0 %   0.0 % |   0.0 %  24.5 % |     24.94 % (55.62)  34.33 % (86.25)  16.44 % (58.68)
+INFO-veh322,CAM-SENT:114,DENM-RECEIVED:0
+XGREGORM-VEH,veh322,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh322,P0:0,P1:9,P2:0,P3:0,P4:16,P5:4,P6:0,P7:0,SWITCH:0,PROBE:4,LOADSW:0,QOSSW:0,PREDSW:0,QW:106/93/91,QN:320/294/280
+XGREGORM-GAP,veh322,MIN:100,MAX:300,LT100:0,GT1000:0
+INFO-veh275,CAM-SENT:101,DENM-RECEIVED:0
+XGREGORM-VEH,veh275,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh275,P0:0,P1:0,P2:0,P3:0,P4:28,P5:5,P6:0,P7:0,SWITCH:0,PROBE:4,LOADSW:0,QOSSW:0,PREDSW:0,QW:70/67/67,QN:315/305/298
+XGREGORM-GAP,veh275,MIN:100,MAX:400,LT100:0,GT1000:0
+  LIVE    29 s | 517 |   0.0 %   0.0 %  99.2 %       |  50.1 %  49.9 %   0.0 %   0.0 % |   0.0 %  24.2 % |     24.83 % (55.45)  33.99 % (83.38)  16.50 % (51.96)
+INFO-veh213,CAM-SENT:85,DENM-RECEIVED:0
+XGREGORM-VEH,veh213,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh213,P0:0,P1:23,P2:0,P3:0,P4:10,P5:4,P6:0,P7:0,SWITCH:0,PROBE:5,LOADSW:0,QOSSW:0,PREDSW:0,QW:234/185/162,QN:575/429/387
+XGREGORM-GAP,veh213,MIN:100,MAX:400,LT100:0,GT1000:0
+  LIVE    30 s | 519 |   0.0 %   0.0 %  99.4 %       |  50.5 %  49.5 %   0.0 %   0.0 % |   0.0 %  23.9 % |     25.08 % (55.08)  33.35 % (83.12)  15.81 % (58.50)
+INFO-veh276,CAM-SENT:106,DENM-RECEIVED:0
+XGREGORM-VEH,veh276,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh276,P0:0,P1:0,P2:0,P3:0,P4:33,P5:5,P6:0,P7:0,SWITCH:0,PROBE:5,LOADSW:0,QOSSW:0,PREDSW:0,QW:78/76/76,QN:352/344/341
+XGREGORM-GAP,veh276,MIN:100,MAX:400,LT100:0,GT1000:0
+  LIVE    31 s | 521 |   0.0 %   0.0 %  99.6 %       |  49.9 %  50.1 %   0.0 %   0.0 % |   0.0 %  23.8 % |     24.63 % (51.46)  33.28 % (81.50)  14.79 % (45.16)
+INFO-veh323,CAM-SENT:107,DENM-RECEIVED:0
+XGREGORM-VEH,veh323,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh323,P0:0,P1:0,P2:0,P3:0,P4:23,P5:5,P6:0,P7:0,SWITCH:0,PROBE:6,LOADSW:0,QOSSW:0,PREDSW:0,QW:182/153/145,QN:452/407/387
+XGREGORM-GAP,veh323,MIN:100,MAX:400,LT100:0,GT1000:0
+INFO-veh204,CAM-SENT:108,DENM-RECEIVED:0
+XGREGORM-VEH,veh204,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh204,P0:0,P1:12,P2:0,P3:0,P4:33,P5:6,P6:0,P7:0,SWITCH:1,PROBE:6,LOADSW:0,QOSSW:1,PREDSW:0,QW:358/315/267,QN:730/558/492
+XGREGORM-GAP,veh204,MIN:100,MAX:400,LT100:0,GT1000:0
+INFO-veh378,CAM-SENT:119,DENM-RECEIVED:0
+XGREGORM-VEH,veh378,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh378,P0:0,P1:17,P2:0,P3:0,P4:24,P5:6,P6:0,P7:0,SWITCH:1,PROBE:6,LOADSW:0,QOSSW:1,PREDSW:0,QW:283/235/224,QN:441/402/367
+XGREGORM-GAP,veh378,MIN:100,MAX:400,LT100:0,GT1000:0
+  LIVE    32 s | 521 |   0.0 %   0.0 %  99.6 %       |  50.9 %  49.1 %   0.0 %   0.0 % |   0.0 %  21.9 % |     24.78 % (55.23)  33.97 % (82.62)  17.05 % (45.02)
+INFO-veh4,CAM-SENT:122,DENM-RECEIVED:0
+XGREGORM-VEH,veh4,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh4,P0:0,P1:4,P2:0,P3:0,P4:34,P5:6,P6:0,P7:0,SWITCH:0,PROBE:6,LOADSW:0,QOSSW:0,PREDSW:0,QW:80/78/78,QN:397/381/373
+XGREGORM-GAP,veh4,MIN:100,MAX:300,LT100:0,GT1000:0
+INFO-veh203,CAM-SENT:91,DENM-RECEIVED:0
+XGREGORM-VEH,veh203,RELAXED:0,FORCED:0,BEACONS_RX:0
+XGREGORM-HYB,veh203,P0:0,P1:0,P2:0,P3:0,P4:37,P5:6,P6:0,P7:0,SWITCH:0,PROBE:6,LOADSW:0,QOSSW:0,PREDSW:0,QW:368/331/288,QN:654/553/500
+XGREGORM-GAP,veh203,MIN:100,MAX:400,LT100:0,GT1000:0
+Interrupt signal received, trying to exit gracefully.
+Error: tcpip::Socket::recvAndCheck @ recv: peer shutdown
+Quitting (on error).
+Command 'build/src/automotive/examples/ns3-dev-xgregorm-hybrid-optimized --sumo-folder=src/automotive/examples/xgregorm_PQTI1_s3/ --mob-trace=xgregorm_cars.rou.xml --sumo-config=src/automotive/examples/xgregorm_PQTI1_s3/xgregorm_map.sumo.cfg --sim-time=60 --met-sup=true --baseline=100 --sumo-updates=0.1 --sumo-gui=false --RngRun=3 --phase-time=30 --threshold=70 --tls-radius=-1 --xg-relax=false --xg-relevance=250 --beacon-ms=200 --range-stats=false --channel=urban --buildings-file=src/automotive/examples/xgregorm_PQTI1_s3/xgregorm_buildings.txt --load-stats=true --color-tech=false --live-period=1 --enb=9 --enb-isd=500.0 --lte-ue-power=23 --use-80211p=true --use-lte=true --use-nr=true --policy=adaptive --hyb-range=250 --hyb-qmin=0.9 --hyb-dwell=1.0 --load-rat=false --cbr-high=0.3 --cbr-low=0.2 --lte-high=0.6 --qos-rat=true --qos-margin=0.05 --lat-budget=0.1 --nr-max-loss=120.0 --nr-fading=false --nr-cache-ttl=1.0 --lte-bg-ue=0 --lte-bg-kbps=500 --coex=true --coex-aclr=30 --coex-wifi-ch=180 --wifi-bcast-rate=6 --clean=true --init-main=2 --probe-hz=0.5 --cell-dist=150 --wifi-rx-min=-88.0 --dcc-offload=20.0 --xg-park=true --cpm-q=true --nr-freq=5885000000.0 --nr-bw=20.0 --phone-share=0.5 --phone-kbps=20.0 --lte-bw=50 --dcc=true --nr-cr=true --fading=true --nr-noise-figure=-1 --lte-iot=-1 --warmup=20.0 --core-delay=5 --sumo-seed=3 --security=1 --spat=true --mapem-bytes=954 --cpm-share=1.0 --cpm-range=150 --tx-power=23 --summary=true --netstate-dump-file=xgregorm_tmp_PQTI1_s3/netstate.xml' died with <Signals.SIGTERM: 15>.
+
+================= SUMMARY: xgregorm-hybrid =================
+  WARNING: the run finished with return code 241
+           The numbers below come only from the part that ran before the crash.
+  vehicle   CAM tx  CAM rx  DENM rx  CPM rx  RSU sw.  v [m/s]  stop % stop tot[s] stop max[s]
+  veh0          14       -        0       -        -        -       -           -           -
+  veh1          25       -        0       -        -        -       -           -           -
+  veh2          47       -        0       -        -        -       -           -           -
+  veh3          45       -        0       -        -        -       -           -           -
+  veh4         122       -        0       -        -    15.14     0.0         0.0         0.0
+  veh5           -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh6           -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh7           -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh8           -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh9           -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh10          -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh11          -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh12          -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh13         63       -        0       -        -    13.81     0.0         0.0         0.0
+  veh14          -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh15          -       -        -       -        -     5.35    16.8         2.1         2.1
+  veh16          -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh17          -       -        -       -        -     5.89     0.0         0.0         0.0
+  veh18          -       -        -       -        -     6.31     0.0         0.0         0.0
+  veh19          -       -        -       -        -     6.57     0.0         0.0         0.0
+  veh20          -       -        -       -        -     6.67     0.0         0.0         0.0
+  veh21          -       -        -       -        -     0.99     0.0         0.0         0.0
+  veh22          -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh23          -       -        -       -        -     3.07     0.8         0.1         0.1
+  veh24          -       -        -       -        -    12.89     0.0         0.0         0.0
+  veh25          -       -        -       -        -     3.60     0.0         0.0         0.0
+  veh26          -       -        -       -        -    10.39     0.0         0.0         0.0
+  veh27          -       -        -       -        -     7.93     8.0         1.0         1.0
+  veh28          -       -        -       -        -     1.10     0.0         0.0         0.0
+  veh29          -       -        -       -        -     6.08    15.2         1.9         1.9
+  veh30          -       -        -       -        -     5.47     0.0         0.0         0.0
+  veh31          -       -        -       -        -     1.48     0.0         0.0         0.0
+  veh32          -       -        -       -        -     3.84     4.8         0.6         0.6
+  veh33          -       -        -       -        -     5.37     0.0         0.0         0.0
+  veh34          -       -        -       -        -     8.99     0.0         0.0         0.0
+  veh35          -       -        -       -        -     5.21     0.0         0.0         0.0
+  veh36          -       -        -       -        -    11.47     0.0         0.0         0.0
+  veh37          -       -        -       -        -     9.12     0.0         0.0         0.0
+  veh38          -       -        -       -        -    10.84     0.0         0.0         0.0
+  veh39          -       -        -       -        -    11.19     0.0         0.0         0.0
+  veh40          -       -        -       -        -    12.67     0.0         0.0         0.0
+  veh41          -       -        -       -        -    14.69     0.0         0.0         0.0
+  veh42          -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh43          -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh44          -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh45          -       -        -       -        -     0.04    86.4        10.8        10.8
+  veh46          -       -        -       -        -     3.66    29.6         3.7         3.7
+  veh47          -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh48          -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh49          -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh50          -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh51          -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh52          -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh53          -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh54          -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh55          -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh56          -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh57          -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh58          -       -        -       -        -     4.13    43.2         5.4         5.4
+  veh59          -       -        -       -        -    13.42     0.0         0.0         0.0
+  veh60          -       -        -       -        -    13.05     0.0         0.0         0.0
+  veh61          -       -        -       -        -    12.63     0.0         0.0         0.0
+  veh62          -       -        -       -        -     3.46    45.6         5.7         5.7
+  veh63          -       -        -       -        -    12.56     0.0         0.0         0.0
+  veh64          -       -        -       -        -     2.78    48.8         6.1         6.1
+  veh65          -       -        -       -        -    14.66     0.0         0.0         0.0
+  veh66          -       -        -       -        -    12.52     0.0         0.0         0.0
+  veh67          -       -        -       -        -     2.09    52.0         6.5         6.5
+  veh68          -       -        -       -        -    12.64     0.0         0.0         0.0
+  veh69          -       -        -       -        -    10.99     0.0         0.0         0.0
+  veh70          -       -        -       -        -    14.20     0.0         0.0         0.0
+  veh71          -       -        -       -        -     1.27    56.0         7.0         7.0
+  veh72          -       -        -       -        -    10.99     0.0         0.0         0.0
+  veh73          -       -        -       -        -    13.33     0.0         0.0         0.0
+  veh74          -       -        -       -        -     0.99    60.8         7.6         7.6
+  veh75          -       -        -       -        -    10.98     0.0         0.0         0.0
+  veh76          -       -        -       -        -    13.32     0.0         0.0         0.0
+  veh77          -       -        -       -        -    10.97     0.0         0.0         0.0
+  veh78          -       -        -       -        -     0.71    64.8         8.1         8.1
+  veh79          -       -        -       -        -    13.29     0.0         0.0         0.0
+  veh80          -       -        -       -        -    10.96     0.0         0.0         0.0
+  veh81          -       -        -       -        -     0.48    69.6         8.7         8.7
+  veh82          -       -        -       -        -    13.15     0.0         0.0         0.0
+  veh83          -       -        -       -        -    10.93     0.0         0.0         0.0
+  veh84          -       -        -       -        -    13.05     0.0         0.0         0.0
+  veh85          -       -        -       -        -     0.30    74.4         9.3         9.3
+  veh86          -       -        -       -        -    10.89     0.0         0.0         0.0
+  veh87          -       -        -       -        -    12.99     0.0         0.0         0.0
+  veh88         68       -        0       -        -    15.52     0.0         0.0         0.0
+  veh89          -       -        -       -        -     0.17    79.2         9.9         9.9
+  veh90          -       -        -       -        -    16.39     0.0         0.0         0.0
+  veh91          -       -        -       -        -    11.41     0.0         0.0         0.0
+  veh92          -       -        -       -        -    13.40     0.0         0.0         0.0
+  veh93          -       -        -       -        -     0.09    84.0        10.5        10.5
+  veh94          -       -        -       -        -    11.39     0.0         0.0         0.0
+  veh95          -       -        -       -        -    13.37     0.0         0.0         0.0
+  veh96          -       -        -       -        -     0.05    89.6        11.2        11.2
+  veh97          -       -        -       -        -    13.30     0.0         0.0         0.0
+  veh98          -       -        -       -        -     0.04    87.2        10.9        10.9
+  veh99          -       -        -       -        -    11.33     0.0         0.0         0.0
+  veh100         -       -        -       -        -     0.05    82.4        10.3        10.3
+  veh101         -       -        -       -        -    13.17     0.0         0.0         0.0
+  veh102         -       -        -       -        -     0.07    72.8         9.1         9.1
+  veh103         -       -        -       -        -    11.24     0.0         0.0         0.0
+  veh104         -       -        -       -        -     0.11    63.2         7.9         7.9
+  veh105         -       -        -       -        -    12.82     0.0         0.0         0.0
+  veh106         -       -        -       -        -    11.12     0.0         0.0         0.0
+  veh107         -       -        -       -        -     0.16    52.8         6.6         6.6
+  veh108         -       -        -       -        -     0.22    43.2         5.4         5.4
+  veh109         -       -        -       -        -    12.51     0.0         0.0         0.0
+  veh110         -       -        -       -        -     0.29    33.6         4.2         4.2
+  veh111         -       -        -       -        -    10.96     0.0         0.0         0.0
+  veh112         -       -        -       -        -    12.28     0.0         0.0         0.0
+  veh113         -       -        -       -        -     0.36    24.0         3.0         3.0
+  veh114         -       -        -       -        -     0.45    14.4         1.8         1.8
+  veh115         -       -        -       -        -    12.01     0.0         0.0         0.0
+  veh116         -       -        -       -        -     9.52     0.0         0.0         0.0
+  veh117         -       -        -       -        -     0.54     4.8         0.6         0.6
+  veh118         -       -        -       -        -    11.72     0.0         0.0         0.0
+  veh119         -       -        -       -        -     0.64     0.0         0.0         0.0
+  veh120         -       -        -       -        -     0.74     0.0         0.0         0.0
+  veh121         -       -        -       -        -     9.42     0.0         0.0         0.0
+  veh122         -       -        -       -        -    11.67     0.0         0.0         0.0
+  veh123         -       -        -       -        -     0.84     0.0         0.0         0.0
+  veh124         -       -        -       -        -    11.23     0.0         0.0         0.0
+  veh125         -       -        -       -        -     0.93     0.0         0.0         0.0
+  veh126         -       -        -       -        -     1.03     0.0         0.0         0.0
+  veh127         -       -        -       -        -     9.27     0.0         0.0         0.0
+  veh128         -       -        -       -        -    10.76     0.0         0.0         0.0
+  veh129         -       -        -       -        -     1.11     0.0         0.0         0.0
+  veh130         -       -        -       -        -     1.18     0.0         0.0         0.0
+  veh131         -       -        -       -        -     9.83     0.0         0.0         0.0
+  veh132         -       -        -       -        -     9.09     0.0         0.0         0.0
+  veh133         -       -        -       -        -     1.26     0.0         0.0         0.0
+  veh134         -       -        -       -        -     9.48     0.0         0.0         0.0
+  veh135         -       -        -       -        -     2.60     0.0         0.0         0.0
+  veh136         -       -        -       -        -     8.87     0.0         0.0         0.0
+  veh137         -       -        -       -        -     4.94     0.0         0.0         0.0
+  veh138         -       -        -       -        -     9.05     0.0         0.0         0.0
+  veh139         -       -        -       -        -     8.54     0.0         0.0         0.0
+  veh140         -       -        -       -        -     8.59     0.0         0.0         0.0
+  veh141         -       -        -       -        -     8.32     0.0         0.0         0.0
+  veh142         -       -        -       -        -     8.07     0.0         0.0         0.0
+  veh143         -       -        -       -        -     8.11     0.0         0.0         0.0
+  veh144         -       -        -       -        -     7.80     0.0         0.0         0.0
+  veh145         -       -        -       -        -     7.53     0.0         0.0         0.0
+  veh146         -       -        -       -        -     7.63     0.0         0.0         0.0
+  veh147         -       -        -       -        -     7.27     0.0         0.0         0.0
+  veh148         -       -        -       -        -     7.18     0.0         0.0         0.0
+  veh149         -       -        -       -        -     7.13     0.0         0.0         0.0
+  veh150         -       -        -       -        -     0.10    73.6         9.2         9.2
+  veh151         -       -        -       -        -     0.05    81.6        10.2        10.2
+  veh152         -       -        -       -        -     0.24    60.8         7.6         7.6
+  veh153         -       -        -       -        -     0.16    68.8         8.6         8.6
+  veh154         -       -        -       -        -     0.47    48.8         6.1         6.1
+  veh155         -       -        -       -        -     0.38    55.2         6.9         6.9
+  veh156         -       -        -       -        -     0.81    36.8         4.6         4.6
+  veh157         -       -        -       -        -     0.74    42.4         5.3         5.3
+  veh158         -       -        -       -        -     1.24    24.8         3.1         3.1
+  veh159         -       -        -       -        -     1.23    29.6         3.7         3.7
+  veh160         -       -        -       -        -     1.77    12.8         1.6         1.6
+  veh161         -       -        -       -        -     1.82    17.6         2.2         2.2
+  veh162         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh163         -       -        -       -        -     2.40     0.8         0.1         0.1
+  veh164         -       -        -       -        -     2.48     4.8         0.6         0.6
+  veh165         -       -        -       -        -     3.12     0.0         0.0         0.0
+  veh166         -       -        -       -        -     3.20     0.0         0.0         0.0
+  veh167         -       -        -       -        -     3.84     0.0         0.0         0.0
+  veh168        71       -        0       -        -    14.53     0.0         0.0         0.0
+  veh169         -       -        -       -        -     0.01    96.0        12.0        12.0
+  veh170         -       -        -       -        -     4.56     0.0         0.0         0.0
+  veh171         -       -        -       -        -     4.20     0.0         0.0         0.0
+  veh172         -       -        -       -        -     5.25     0.0         0.0         0.0
+  veh173        79       -        0       -        -    14.44     0.0         0.0         0.0
+  veh174         -       -        -       -        -     5.91     0.0         0.0         0.0
+  veh175         -       -        -       -        -     5.89     0.0         0.0         0.0
+  veh176         -       -        -       -        -     0.05    82.4        10.3        10.3
+  veh177         -       -        -       -        -     6.85     0.0         0.0         0.0
+  veh178         -       -        -       -        -     6.48     0.0         0.0         0.0
+  veh179         -       -        -       -        -     7.77     0.0         0.0         0.0
+  veh180         -       -        -       -        -     7.00     0.0         0.0         0.0
+  veh181         -       -        -       -        -     8.61     0.0         0.0         0.0
+  veh182         -       -        -       -        -     0.40    62.4         7.8         7.8
+  veh183         -       -        -       -        -     7.46     0.0         0.0         0.0
+  veh184         -       -        -       -        -     9.15     0.0         0.0         0.0
+  veh185         -       -        -       -        -     7.85     0.0         0.0         0.0
+  veh186         -       -        -       -        -     2.74    35.2         4.4         4.4
+  veh187         -       -        -       -        -     9.59     0.0         0.0         0.0
+  veh188         -       -        -       -        -     8.20     0.0         0.0         0.0
+  veh189         -       -        -       -        -     3.81    17.6         2.2         2.2
+  veh190         -       -        -       -        -    10.44     0.0         0.0         0.0
+  veh191         -       -        -       -        -     8.52     0.0         0.0         0.0
+  veh192         -       -        -       -        -     7.22    36.0         4.5         4.5
+  veh193         -       -        -       -        -    14.99     0.0         0.0         0.0
+  veh194         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh195         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh196         -       -        -       -        -    13.82     0.0         0.0         0.0
+  veh197         -       -        -       -        -    13.38     0.0         0.0         0.0
+  veh198         -       -        -       -        -    13.82     0.0         0.0         0.0
+  veh199         -       -        -       -        -    13.23     0.0         0.0         0.0
+  veh200         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh201         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh202         -       -        -       -        -    15.31     0.0         0.0         0.0
+  veh203        91       -        0       -        -    12.77     0.0         0.0         0.0
+  veh204       108       -        0       -        -    13.80     0.0         0.0         0.0
+  veh205         -       -        -       -        -    12.43     0.0         0.0         0.0
+  veh206         -       -        -       -        -    12.36     0.0         0.0         0.0
+  veh207         -       -        -       -        -    15.20     0.0         0.0         0.0
+  veh208         -       -        -       -        -    15.10     0.0         0.0         0.0
+  veh209         -       -        -       -        -    11.77     0.0         0.0         0.0
+  veh210         -       -        -       -        -    13.26     0.0         0.0         0.0
+  veh211         -       -        -       -        -    11.92     0.0         0.0         0.0
+  veh212         -       -        -       -        -    14.49     0.0         0.0         0.0
+  veh213        85       -        0       -        -    13.28     0.0         0.0         0.0
+  veh214         -       -        -       -        -    12.05     0.0         0.0         0.0
+  veh215       106       -        0       -        -    14.78     0.0         0.0         0.0
+  veh216         -       -        -       -        -    11.95     0.0         0.0         0.0
+  veh217         -       -        -       -        -    12.42     0.0         0.0         0.0
+  veh218         -       -        -       -        -    11.38     0.0         0.0         0.0
+  veh219         -       -        -       -        -    12.41     0.0         0.0         0.0
+  veh220         7       -        0       -        -        -       -           -           -
+  veh221        34       -        0       -        -        -       -           -           -
+  veh222        26       -        0       -        -        -       -           -           -
+  veh223        36       -        0       -        -        -       -           -           -
+  veh224        34       -        0       -        -        -       -           -           -
+  veh225        47       -        0       -        -        -       -           -           -
+  veh226        48       -        0       -        -        -       -           -           -
+  veh227         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh228         -       -        -       -        -    11.69     0.0         0.0         0.0
+  veh229         -       -        -       -        -    12.74     0.0         0.0         0.0
+  veh230        16       -        0       -        -        -       -           -           -
+  veh231         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh232         -       -        -       -        -    13.72     0.0         0.0         0.0
+  veh233         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh234         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh235         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh236         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh237         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh238         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh239         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh240         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh241         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh242         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh243         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh244         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh245         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh246         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh247         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh253         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh254         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh255         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh256         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh257         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh258         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh259         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh260         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh261         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh262         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh263         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh264         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh265         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh266         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh267         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh268         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh269         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh270         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh271         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh272         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh273        99       -        0       -        -    15.94     0.0         0.0         0.0
+  veh274       100       -        0       -        -    16.37     0.0         0.0         0.0
+  veh275       101       -        0       -        -    15.14     0.0         0.0         0.0
+  veh276       106       -        0       -        -    14.47     0.0         0.0         0.0
+  veh277         0       -        0       -        -        -       -           -           -
+  veh278         2       -        0       -        -        -       -           -           -
+  veh279        11       -        0       -        -        -       -           -           -
+  veh280         9       -        0       -        -        -       -           -           -
+  veh281        16       -        0       -        -        -       -           -           -
+  veh282        22       -        0       -        -        -       -           -           -
+  veh283         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh284         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh285         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh286         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh287         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh288         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh289         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh290         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh291         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh292         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh293         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh294         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh295         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh296         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh297         -       -        -       -        -     0.01    99.2        12.4        12.4
+  veh298         -       -        -       -        -     0.04    85.6        10.7        10.7
+  veh299         -       -        -       -        -     0.02    95.2        11.9        11.9
+  veh300         -       -        -       -        -     6.75     0.0         0.0         0.0
+  veh301         -       -        -       -        -     5.92     0.0         0.0         0.0
+  veh302        56       -        0       -        -        -       -           -           -
+  veh303        68       -        0       -        -        -       -           -           -
+  veh304         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh305         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh306         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh307         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh308         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh309         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh310         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh311         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh312         -       -        -       -        -     0.01    96.0        12.0        12.0
+  veh313         -       -        -       -        -     0.64    60.8         7.6         7.6
+  veh314        15       -        0       -        -        -       -           -           -
+  veh315         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh316         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh317         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh318         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh319         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh320         -       -        -       -        -     3.06    52.0         6.5         6.5
+  veh321         -       -        -       -        -     2.41    54.4         6.8         6.8
+  veh322       114       -        0       -        -    14.02     0.0         0.0         0.0
+  veh323       107       -        0       -        -    12.93     0.0         0.0         0.0
+  veh324         -       -        -       -        -    13.51     0.0         0.0         0.0
+  veh325         -       -        -       -        -    11.20     0.0         0.0         0.0
+  veh326         -       -        -       -        -    11.72     0.0         0.0         0.0
+  veh327        51       -        0       -        -        -       -           -           -
+  veh328        62       -        0       -        -        -       -           -           -
+  veh329        78       -        0       -        -    13.31     0.0         0.0         0.0
+  veh330        58       -        0       -        -        -       -           -           -
+  veh331        70       -        0       -        -        -       -           -           -
+  veh332         -       -        -       -        -     5.84    15.2         1.9         1.9
+  veh333        73       -        0       -        -    15.87     0.0         0.0         0.0
+  veh334        76       -        0       -        -    16.29     0.0         0.0         0.0
+  veh335        76       -        0       -        -    11.25     0.0         0.0         0.0
+  veh336        71       -        0       -        -    12.59     0.0         0.0         0.0
+  veh337        86       -        0       -        -    12.96     0.0         0.0         0.0
+  veh338         -       -        -       -        -    10.90     0.0         0.0         0.0
+  veh339         -       -        -       -        -    11.87     0.0         0.0         0.0
+  veh340        10       -        0       -        -        -       -           -           -
+  veh341         9       -        0       -        -        -       -           -           -
+  veh342         8       -        0       -        -        -       -           -           -
+  veh343        20       -        0       -        -        -       -           -           -
+  veh344        14       -        0       -        -        -       -           -           -
+  veh345        18       -        0       -        -        -       -           -           -
+  veh346        21       -        0       -        -        -       -           -           -
+  veh347        36       -        0       -        -        -       -           -           -
+  veh348        40       -        0       -        -        -       -           -           -
+  veh349        37       -        0       -        -        -       -           -           -
+  veh350        43       -        0       -        -        -       -           -           -
+  veh351         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh352         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh353         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh354         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh355         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh356         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh357         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh358         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh363         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh364         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh365         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh366         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh367         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh368         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh369         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh370         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh371         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh372         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh373         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh374         -       -        -       -        -     0.04    86.4        10.8        10.8
+  veh375         -       -        -       -        -     9.89     0.0         0.0         0.0
+  veh376         -       -        -       -        -    12.98     0.0         0.0         0.0
+  veh377         -       -        -       -        -    14.35     0.0         0.0         0.0
+  veh378       119       -        0       -        -    13.93     0.0         0.0         0.0
+  veh379         -       -        -       -        -    11.85     0.0         0.0         0.0
+  veh380         -       -        -       -        -    13.63     0.0         0.0         0.0
+  veh381         -       -        -       -        -    12.13     0.0         0.0         0.0
+  veh382         -       -        -       -        -    12.70     0.0         0.0         0.0
+  veh383         -       -        -       -        -    14.78     0.0         0.0         0.0
+  veh384         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh385         -       -        -       -        -    13.67     0.0         0.0         0.0
+  veh386         -       -        -       -        -    11.02     0.0         0.0         0.0
+  veh387         -       -        -       -        -    14.44     0.0         0.0         0.0
+  veh388         -       -        -       -        -    13.41     0.0         0.0         0.0
+  veh389         -       -        -       -        -    13.98     0.0         0.0         0.0
+  veh390         -       -        -       -        -    10.74     0.0         0.0         0.0
+  veh391         -       -        -       -        -    13.25     0.0         0.0         0.0
+  veh392         -       -        -       -        -    14.01     0.0         0.0         0.0
+  veh393         -       -        -       -        -    11.35     0.0         0.0         0.0
+  veh394         -       -        -       -        -    10.07     0.0         0.0         0.0
+  veh395         -       -        -       -        -    11.04     0.0         0.0         0.0
+  veh396         -       -        -       -        -    10.22     0.0         0.0         0.0
+  veh397         -       -        -       -        -    10.96     0.0         0.0         0.0
+  veh398         -       -        -       -        -    10.33     0.0         0.0         0.0
+  veh399         -       -        -       -        -     6.83     0.0         0.0         0.0
+  veh400         -       -        -       -        -    10.41     0.0         0.0         0.0
+  veh401         -       -        -       -        -    10.45     0.0         0.0         0.0
+  veh402         -       -        -       -        -     8.11     0.0         0.0         0.0
+  veh404         -       -        -       -        -    10.46     0.0         0.0         0.0
+  veh406         -       -        -       -        -    10.16     0.0         0.0         0.0
+  veh408         -       -        -       -        -    11.08     0.0         0.0         0.0
+  veh410         -       -        -       -        -    11.01     0.0         0.0         0.0
+  veh412         -       -        -       -        -    13.49     0.0         0.0         0.0
+  veh414         -       -        -       -        -    12.50     0.0         0.0         0.0
+  veh416         -       -        -       -        -     9.37     0.0         0.0         0.0
+  veh418         -       -        -       -        -     9.28     0.0         0.0         0.0
+  veh420         -       -        -       -        -     7.24     0.0         0.0         0.0
+  veh422         -       -        -       -        -     9.74     0.0         0.0         0.0
+  veh424         -       -        -       -        -     3.90     8.8         1.1         1.0
+  veh426         -       -        -       -        -     1.93     0.8         0.1         0.1
+  veh428         -       -        -       -        -     0.95     0.0         0.0         0.0
+  veh430         -       -        -       -        -     0.88     0.0         0.0         0.0
+  veh432         -       -        -       -        -     0.95     0.0         0.0         0.0
+  veh434         -       -        -       -        -     1.25     0.0         0.0         0.0
+  veh435         -       -        -       -        -     3.86     0.0         0.0         0.0
+  veh436         -       -        -       -        -     1.75     0.0         0.0         0.0
+  veh439         -       -        -       -        -    14.08     0.0         0.0         0.0
+  veh440         -       -        -       -        -    14.80     0.0         0.0         0.0
+  veh441         -       -        -       -        -    15.65     0.0         0.0         0.0
+  veh442         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh443         -       -        -       -        -    15.12     0.0         0.0         0.0
+  veh444         -       -        -       -        -    16.14     0.0         0.0         0.0
+  veh445         -       -        -       -        -    13.84     0.0         0.0         0.0
+  veh446         -       -        -       -        -    12.58     0.0         0.0         0.0
+  veh447         -       -        -       -        -    13.97     0.0         0.0         0.0
+  veh448         -       -        -       -        -    12.69     0.0         0.0         0.0
+  veh449         -       -        -       -        -    15.20     0.0         0.0         0.0
+  veh450         -       -        -       -        -    13.25     0.0         0.0         0.0
+  veh451         -       -        -       -        -    13.03     0.0         0.0         0.0
+  veh452         -       -        -       -        -    12.16     0.0         0.0         0.0
+  veh453        54       -        0       -        -        -       -           -           -
+  veh454        54       -        0       -        -        -       -           -           -
+  veh455        56       -        0       -        -        -       -           -           -
+  veh456         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh457         -       -        -       -        -    12.44     0.0         0.0         0.0
+  veh458         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh459         -       -        -       -        -     1.13    53.6         6.7         6.7
+  veh460         -       -        -       -        -     4.48    22.4         2.8         2.8
+  veh461         -       -        -       -        -    13.62     0.0         0.0         0.0
+  veh462         -       -        -       -        -    15.60     0.0         0.0         0.0
+  veh463         -       -        -       -        -    15.81     0.0         0.0         0.0
+  veh464         -       -        -       -        -    15.00     0.0         0.0         0.0
+  veh465         -       -        -       -        -    15.04     0.0         0.0         0.0
+  veh466         -       -        -       -        -    12.96     0.0         0.0         0.0
+  veh467         -       -        -       -        -    12.21     0.0         0.0         0.0
+  veh468         -       -        -       -        -    12.14     0.0         0.0         0.0
+  veh469         -       -        -       -        -    13.27     0.0         0.0         0.0
+  veh470         -       -        -       -        -    12.84     0.0         0.0         0.0
+  veh471         -       -        -       -        -    12.71     0.0         0.0         0.0
+  veh472         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh473         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh474         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh475         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh476         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh477         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh478         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh479         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh480         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh481         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh482         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh483         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh484         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh485         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh486         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh487         -       -        -       -        -     0.01   100.0        12.5        12.5
+  veh488         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh489         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh490         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh494         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh495         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh496         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh497         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh498         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh499         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh500         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh501         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh502         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh503         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh504         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh505         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh506         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh507         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh508         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh509         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh510         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh511         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh512         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh513         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh514         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh515         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh516         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh517         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh518         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh519         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh520         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh521         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh522         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh523         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh524         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh525         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh526         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh527         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh528         -       -        -       -        -     0.75    59.2         7.4         7.4
+  veh529         -       -        -       -        -    11.16     0.0         0.0         0.0
+  veh530         -       -        -       -        -     0.00   100.0        12.5        12.5
+  veh531         -       -        -       -        -     7.15     0.0         0.0         0.0
+  veh532         -       -        -       -        -     0.66    59.2         7.4         7.4
+  veh533         -       -        -       -        -    17.65     0.0         0.0         0.0
+  veh534         -       -        -       -        -     0.01   100.0        12.5        12.5
+  veh535         -       -        -       -        -     2.04    44.0         5.5         5.5
+  veh536         -       -        -       -        -     8.42     0.0         0.0         0.0
+  veh537         -       -        -       -        -    14.27     0.0         0.0         0.0
+  veh538         -       -        -       -        -    15.14     0.0         0.0         0.0
+  veh539         -       -        -       -        -     9.77     0.0         0.0         0.0
+  veh540         -       -        -       -        -    10.59     0.0         0.0         0.0
+  veh541         -       -        -       -        -    14.57     0.0         0.0         0.0
+  veh542         -       -        -       -        -     9.54     0.0         0.0         0.0
+  veh543         -       -        -       -        -     4.32    26.4         3.3         3.3
+  veh544         -       -        -       -        -     6.99     6.4         0.8         0.8
+  veh545         -       -        -       -        -     0.29    69.6         8.7         8.7
+  veh546         -       -        -       -        -     3.09    36.0         4.5         4.5
+  veh547         -       -        -       -        -    13.97     0.0         0.0         0.0
+  veh548         -       -        -       -        -     6.49     0.0         0.0         0.0
+  veh549         -       -        -       -        -    13.12     0.0         0.0         0.0
+  veh550         -       -        -       -        -    12.26     0.0         0.0         0.0
+  veh551         -       -        -       -        -    13.63     0.0         0.0         0.0
+  veh552         -       -        -       -        -    13.61     0.0         0.0         0.0
+  veh553         -       -        -       -        -    13.82     0.0         0.0         0.0
+  veh554         -       -        -       -        -    10.66     0.0         0.0         0.0
+  veh555         -       -        -       -        -    12.24     0.0         0.0         0.0
+  veh556         -       -        -       -        -     9.66     0.0         0.0         0.0
+  veh557         -       -        -       -        -    13.58     0.0         0.0         0.0
+  veh558         -       -        -       -        -     2.73    38.4         4.8         4.8
+  veh559         -       -        -       -        -    12.27     0.0         0.0         0.0
+  veh560         -       -        -       -        -    14.50     0.0         0.0         0.0
+  veh561         -       -        -       -        -    13.17     0.0         0.0         0.0
+  veh562         -       -        -       -        -    13.38     0.0         0.0         0.0
+  veh563         -       -        -       -        -     9.74     0.0         0.0         0.0
+  veh564         -       -        -       -        -    13.23     0.0         0.0         0.0
+  veh565         -       -        -       -        -    11.85     0.0         0.0         0.0
+  veh566         -       -        -       -        -    12.26     0.0         0.0         0.0
+  veh567         -       -        -       -        -    15.39     0.0         0.0         0.0
+  veh568         -       -        -       -        -    12.03     0.0         0.0         0.0
+  veh569         -       -        -       -        -    13.00     0.0         0.0         0.0
+  veh570         -       -        -       -        -     8.52     0.0         0.0         0.0
+  veh571         -       -        -       -        -    11.97     0.0         0.0         0.0
+  veh572         -       -        -       -        -    11.45     0.0         0.0         0.0
+  veh573         -       -        -       -        -    11.53     0.0         0.0         0.0
+  veh574         -       -        -       -        -    12.06     0.0         0.0         0.0
+  veh575         -       -        -       -        -    10.57     0.0         0.0         0.0
+  veh576         -       -        -       -        -    10.39     0.8         0.1         0.1
+  veh577         -       -        -       -        -    10.42     0.8         0.1         0.1
+  veh578         -       -        -       -        -     9.20     0.9         0.1         0.1
+  veh579         -       -        -       -        -    10.07     0.9         0.1         0.1
+  veh580         -       -        -       -        -     9.38     0.9         0.1         0.1
+  veh581         -       -        -       -        -    10.64     0.9         0.1         0.1
+  veh582         -       -        -       -        -     9.17     1.0         0.1         0.1
+  veh583         -       -        -       -        -     9.59     1.0         0.1         0.1
+  veh584         -       -        -       -        -     9.17     1.0         0.1         0.1
+  veh585         -       -        -       -        -     8.37     1.1         0.1         0.1
+  veh586         -       -        -       -        -    10.14     1.1         0.1         0.1
+  veh587         -       -        -       -        -     9.11     1.1         0.1         0.1
+  veh588         -       -        -       -        -     7.41     1.2         0.1         0.1
+  veh589         -       -        -       -        -     9.43     1.2         0.1         0.1
+  veh590         -       -        -       -        -     6.85     1.3         0.1         0.1
+  veh591         -       -        -       -        -     8.04     1.3         0.1         0.1
+  veh592         -       -        -       -        -     6.75     1.3         0.1         0.1
+  veh593         -       -        -       -        -     6.65     1.5         0.1         0.1
+  veh594         -       -        -       -        -     7.12     1.5         0.1         0.1
+  veh595         -       -        -       -        -     6.38     1.5         0.1         0.1
+  veh596         -       -        -       -        -     5.71     1.8         0.1         0.1
+  veh597         -       -        -       -        -     4.99     1.8         0.1         0.1
+  veh598         -       -        -       -        -     5.45     1.8         0.1         0.1
+  veh599         -       -        -       -        -     4.93     2.2         0.1         0.1
+  veh600         -       -        -       -        -     3.58     2.9         0.1         0.1
+  veh601         -       -        -       -        -     3.58     2.9         0.1         0.1
+  veh602         -       -        -       -        -     4.16     2.9         0.1         0.1
+  veh603         -       -        -       -        -     2.53     4.0         0.1         0.1
+  veh604         -       -        -       -        -     2.64     4.0         0.1         0.1
+  veh605         -       -        -       -        -     1.45     6.7         0.1         0.1
+  veh606         -       -        -       -        -     1.71     6.7         0.1         0.1
+  veh607         -       -        -       -        -     0.49    20.0         0.1         0.1
+  veh608         -       -        -       -        -     0.50    20.0         0.1         0.1
+  veh702         -       -        -       -        -     9.59     0.8         0.1         0.1
+  --------------------------------------------------------------------------------------
+  NETWORK:
+    PRR                        : nan   (baseline 100 m)
+    packet loss                : nan %
+    average latency            : nan ms
+    CAM sent / received        : 3238 / n/a
+    DENM received              : 0
+    CPM sent / received        : n/a / n/a
+      (n/a = the application does not report this counter; actual delivery is in PRR above)
+  TRAFFIC (from SUMO during the same run, so it already includes the V2X effect):
+    average speed              : 5.92 m/s (21.3 km/h)
+    time spent standing        : 38.2 % of the run
+    total standing time        : 4.8 s per vehicle (sum of all its stops)
+    single longest stop        : 12.5 s (worst vehicle), 4.8 s on average
+    average distance travelled : 69 m per vehicle
+    teleports (deadlocks)      : 0
+  Wall clock: 37203 s | vehicles 704 | RSU 15 | sim-time 60 s | scenario src/automotive/examples/xgregorm_PQTI1_s3/
+  traffic light control per RSU: none (fixed SUMO programs)
+  CSV: program,vehicles,rsu,sim_time,PRR,loss_%,latency_ms,rsu_switches,speed_ms,stopped_%
+  CSV: xgregorm-hybrid,704,15,60,nan,nan,nan,n/a,5.92,38.2
+=====================================================
