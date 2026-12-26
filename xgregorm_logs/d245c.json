@@ -1,0 +1,11 @@
+{
+ "out": "d245c",
+ "jobs": 1,
+ "seeds": [
+  205
+ ],
+ "base": "--map city-center --vehicles 245 --sim-time 120 --warmup 30 --run hybrid --channel urban --security 1 --spat 1 --cpm-share 1.0 --coex 1 --dcc 1 --nr-cr 1 --phone-share 0.5 --phone-kbps 20 --lte-bw 50 --wifi-bcast-rate 6 --nr-freq 5.885e9 --nr-bw 20 --wifi-rx-min -88",
+ "configs": {
+  "N245MIXPx": "--clean 1 --init-main 2 --probe-hz 0.5"
+ }
+}
