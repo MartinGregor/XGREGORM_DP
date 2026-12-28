@@ -1,0 +1,32 @@
+\chapter{Autonómna doprava}\label{chap:a2}
+
+Autonómna doprava predstavuje jeden z najvýznamnejších technologických trendov v oblasti mobility a inteligentných dopravných systémov. Jej cieľom je zvýšiť bezpečnosť cestnej premávky, efektivitu dopravy a prehľad o celkovom stave dopravnej situácie. Pre túto prácu je dôležitá najmä tým, že autonómne a kooperatívne vozidlá potrebujú spoľahlivú komunikáciu s okolím.
+
+\section{Úrovne autonómie vozidiel}
+
+Úrovne autonómie motorového vozidla sú definované organizáciou SAE International v štandarde, ktorý rozlišuje šesť úrovní, od úplne manuálneho riadenia (úroveň 0) až po plne autonómnu jazdu (úroveň 5) \cite{SAE-J3016} \cite{SAE-J30160}. Úrovne sa dajú rozdeliť na dve kategórie: pri úrovniach 0 až 2 riadi a za jazdu zodpovedá primárne človek, pri úrovniach 3 až 5 primárne systém vozidla. Na úrovni 2, kde systém ovláda súčasne riadenie aj zrýchľovanie, no vodič musí neustále sledovať cestu, sa aktuálne nachádza najväčší počet vozidiel v USA \cite{SAE-2}. Vyššie úrovne zvládajú jazdu bez vodiča najprv len v definovaných podmienkach \cite{SAE-3} \cite{SAE-4} a až úroveň 5 v akýchkoľvek podmienkach \cite{SAE-5.1} \cite{SAE-5.2}.
+
+\section{Architektúra autonómneho vozidla}
+
+Architektúra autonómneho vozidla pozostáva z vrstiev, ktoré zabezpečujú vnímanie okolia, spracovanie dát a riadenie jazdy \cite{Architecture} \cite{AutonomusVehicle} \cite{AutonomusDrivingUrban}.
+
+\begin{itemize}
+
+\item \textbf{Percepčný systém} \\
+Zabezpečuje získavanie informácií o okolí vozidla prostredníctvom senzorov, ako sú kamery, radar, lidar a ultrazvukové senzory \cite{Perception} \cite{Perception-Control}.
+
+\item \textbf{Systém spracovania a rozhodovania} \\
+Analyzuje získané dáta a vytvára model dopravného prostredia \cite{Analyze-Perception} \cite{Deep-Learning-Analyze}.
+
+\item \textbf{Riadiaci systém} \\
+Vykonáva rozhodnutia prostredníctvom komponentov vozidla, ako sú riadenie, brzdy a akcelerátor \cite{Perception-Control}.
+
+\end{itemize}
+
+Senzory vozidla vidia len do vzdialenosti, kam nebránia prekážky. Informácie od ostatných vozidiel a od cestnej infraštruktúry, napríklad poloha vozidla za rohom alebo stav semafora, preto dopĺňajú vlastné vnímanie vozidla. Na to slúži komunikácia vozidiel, ktorej sa venujú ďalšie kapitoly.
+
+\section{Spoľahlivosť a riziká}
+
+Autonómne vozidlá majú znížiť počet nehôd spôsobených ľudskou chybou, prinášajú však aj nové riziká \cite{A1} \cite{A2} \cite{A3} \cite{A4}. Technické riziká súvisia s poruchami senzorov, softvéru alebo navigácie \cite{A1} \cite{A3}. Prevádzkové riziká vznikajú pri interakcii s ostatnými účastníkmi premávky, ktorých správanie sa nedá vždy predvídať \cite{A1} \cite{A2} \cite{A3}. Environmentálne riziká spôsobuje počasie, zlá viditeľnosť alebo poškodené značenie \cite{A3}. Kybernetické riziká súvisia s tým, že vozidlo je závislé od softvéru a komunikačných technológií \cite{A2} \cite{A4}.
+
+Z pohľadu tejto práce je podstatné, že ak sa vozidlo spolieha na informácie z okolia, výpadok alebo oneskorenie komunikácie je ďalším zdrojom rizika. Spoľahlivé doručovanie správ medzi vozidlami je preto jednou z podmienok bezpečnej kooperatívnej jazdy.

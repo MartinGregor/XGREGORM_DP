@@ -15,21 +15,14 @@ Vlastnosť & Mir 2015 (LD) & DICART 2022 & Khalid 2024 (KH) & Posilňované uče
 Podľa čoho rozhoduje & záťaž kanála & voľná kapacita, oneskorenie odoslania & oneskorenie, vzdialenosti odosielateľov & naučená odmena & podiel správ od susedov doručených načas, pre každú technológiu \\ \hline
 Meria straty? & nie & nie & nie & nepriamo & áno, z poradových čísel \\ \hline
 Prevádzka navyše & žiadna & kontrolné správy na oboch rozhraniach & žiadna & učenie & 1 bajt v existujúcom poli a skúšobné správy raz za 2 s \\ \hline
-Potrebuje presne zladené hodiny & nie & áno & áno & podľa návrhu & nie \\ \hline
+Potrebuje presne zladené hodiny & nie & nie & áno & podľa návrhu & nie \\ \hline
 Bráni hromadnému prepnutiu & nie & nie & nie & nie & áno \\ \hline
 Overenie & simulácia & OMNeT++ & skutočné zariadenia & simulácia & ns-3 a SUMO s budovami, rušením a riadením zahltenia; 2 publikované scenáre; OMNeT++ \\ \hline
 Porovnanie s inými metódami & jednoduché stratégie & – & pevné použitie jednej technológie & jednoduché pravidlá & LD, DICART, KH, pevné rozdelenia, horná hranica \\ \hline
 \end{tabularx}
 \end{table}
 
-Prínos práce oproti literatúre je v štyroch bodoch:
-
-\begin{enumerate}
-\item Vozidlo priamo meria spoľahlivosť podľa definície 3GPP (podiel správ doručených načas) zvlášť pre každú technológiu, bez zväčšenia správy a bez infraštruktúry.
-\item Pravidlo prepínania bráni tomu, aby všetky vozidlá v okolí prepli naraz, a rozšírenia ho zrýchľujú a používajú aj pre správy CPM.
-\item Práca určuje, koľko by mohla priniesť aj dokonalá predpoveď kvality, a teda koľko môže akákoľvek predpovedná metóda ešte získať.
-\item Porovnanie s metódami z literatúry prebehlo za rovnakých podmienok, na publikovaných scenároch mesta Bologna aj v druhom simulátore.
-\end{enumerate}
+Hlavný rozdiel je teda v tom, že navrhovaná metóda meria priamo spoľahlivosť doručenia, kým ostatné ju odvodzujú z nepriamych veličín.
 
 \section{Princíp a požiadavky}\label{sec:p5.1}
 
@@ -115,5 +108,5 @@ Adaptívna redundancia (QTR15) a kópia pre susedov s inou výbavou (QC). Pri ad
 
 Pre každého suseda si metóda pamätá niekoľko čísel: posledné poradové číslo a čas, stav kĺzavého minima oneskorenia a CAM čakajúce na uzavretie (najviac niekoľko). Na vozidlo pripadá dvojica kĺzavých súčtov pre každú technológiu a okno. Výpočet je pri každej prijatej CAM konštantný a rozhodnutie stojí niekoľko porovnaní raz za sekundu, pri QF raz za 100 ms. Metóda je teda nenáročná na palubný počítač vozidla.
 
-Jadro metódy je napísané ako samostatná knižnica v jazyku C++17 bez závislosti od simulátora (\texttt{xgregorm-qos-core.h}). Obsahuje záznam CAM, uzavretie, počítanie chýbajúcich poradových čísel, zabúdanie, relatívne oneskorenie, rozhodnutie Q, QF aj PX. Simulátor dodáva len čas, prijaté značky, oneskorenie, zoznam susedov a náhodné číslo. Ten istý kód je preto použitý v ns-3 aj v OMNeT++ (kapitola~\ref{sec:p7.10}) Prenos do skutočnej palubnej jednotky by nevyžadoval zmenu logiky metódy, v práci sa však neoveroval.
+Jadro metódy je napísané ako samostatná knižnica v jazyku C++17 bez závislosti od simulátora. Obsahuje záznam CAM, uzavretie, počítanie chýbajúcich poradových čísel, zabúdanie, relatívne oneskorenie, rozhodnutie Q, QF aj PX. Simulátor dodáva len čas, prijaté značky, oneskorenie, zoznam susedov a náhodné číslo. Ten istý kód je preto použitý v ns-3 aj v OMNeT++ (kapitola~\ref{sec:p7.10}). Prenos do skutočnej palubnej jednotky by nevyžadoval zmenu logiky metódy, v práci sa však neoveroval.
 

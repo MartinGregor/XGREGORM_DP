@@ -36,32 +36,34 @@
 
 Harmonogram práce bol navrhnutý s cieľom efektívne rozvrhnúť čas počas prvej časti diplomovej práce. Jednotlivé etapy boli realizované prevažne v súlade s pôvodným plánom. Odchýlka nastala najmä pri príprave a konfigurácii simulačného prostredia, ktorých implementácia a sprevádzkovanie si vyžadovali viac času, než sa pôvodne predpokladalo.
 
-\section{Praktická časť: plán a skutočný priebeh}
+\section{Diplomový projekt 2: praktická časť}
+\begin{center}
+\scalebox{0.68}{
+\begin{ganttchart}[
+    time slot format=simple,
+    x unit=0.8cm,
+    y unit chart=0.8cm,
+    vgrid,
+    hgrid
+]{1}{13}
 
-Na praktickú časť bol na konci prvej časti stanovený plán: sprevádzkovať simulačné prostredie, overiť výber technológie podľa hustoty siete, a ak sa neosvedčí, postaviť výber na nameranej kvalite doručenia, vyhodnotiť ho voči referenciám a metódam z literatúry a napísať text práce (kapitola~\ref{chap:a8}). Tabuľka~\ref{tab:plan2} uvádza skutočný priebeh podľa denníka práce, ktorý je súčasťou elektronického média (príloha~\ref{app:media}).
+\gantttitlelist{1,...,13}{1} \\
+\ganttbar{Sprevádzkovanie prostredia a vlastné scenáre}{1}{2} \\
+\ganttbar{Hybridný model 802.11p + LTE + NR-V2X}{2}{3} \\
+\ganttbar{Výber technológie podľa hustoty siete}{3}{4} \\
+\ganttbar{Realistické prostredie (kanál, budovy, záťaž)}{4}{5} \\
+\ganttbar{Návrh vlastnej metódy výberu}{5}{6} \\
+\ganttbar{Vyhodnotenie voči referenciám}{7}{8} \\
+\ganttbar{Porovnanie s metódami z literatúry}{9}{9} \\
+\ganttbar{Overenie na publikovaných scenároch}{10}{10} \\
+\ganttbar{Text praktickej časti}{11}{13}
 
-\begin{table}[H]
-\centering
-\footnotesize
-\renewcommand{\arraystretch}{1.2}
-\caption{Priebeh praktickej časti.}\label{tab:plan2}
-\begin{tabularx}{\textwidth}{|p{2.6cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
-\hline
-Obdobie & Plánovaná etapa & Skutočnosť \\ \hline
-október 2026, 1.–2. týždeň & sprevádzkovanie VaN3Twin, vlastné scenáre, overenie aplikácií autorov & splnené; nájdené a opravené chyby autorov (desynchronizácia CAM, riadenie semaforov, nekonečná slučka) \\ \hline
-október 2026, 2.–3. týždeň & hybridný model 802.11p + LTE + NR-V2X, výber podľa hustoty & splnené; pravidlá podľa hustoty sa neosvedčili (kapitola~\ref{sec:p6.1}), práca sa preorientovala na výber podľa nameranej kvality \\ \hline
-október 2026, 3.–4. týždeň & realistické prostredie (mestský kanál, budovy, podpisy, záťaž správ), prvá verzia Q & splnené; navyše oprava chýb 5G-LENA pre viac ako 255 zariadení a obrátených fáz semaforov \\ \hline
-november 2026, 1. týždeň & koexistencia, riadenie zahltenia, predikcia, ladiace série & splnené; predikcia nepriniesla preukázateľný zisk, doplnené orákulá ako horná hranica \\ \hline
-november 2026, 1.–2. týždeň & finálne série na nezávislých seedoch, jednoduché pravidlá & splnené (330 behov) \\ \hline
-november 2026, 3. týždeň & metódy z literatúry, OMNeT++, publikované scenáre Bologna, 1000 vozidiel & splnené s oneskorením; pády LTE na Acoste a únik pamäte v GeoNetworking si vyžiadali opravy \\ \hline
-december 2026, 1.–2. týždeň & rozšírenia Q (CPM-Q, rýchla reakcia), Bologna, hustota, text práce & splnené \\ \hline
-december 2026, 3.–4. týždeň & neplánované: kontrola skúšok (MIXP), adaptívna redundancia, prah záťaže 210–1000 vozidiel & splnené; behy s 1000 vozidlami trvali 9–17 hodín \\ \hline
-december 2026, 4. týždeň & zapracovanie výsledkov do textu, preklad, náležitosti na odovzdanie & splnené \\ \hline
-\end{tabularx}
-\end{table}
+\end{ganttchart}
+}
+\end{center}
 
-\section{Vyhodnotenie plánu}
+Harmonogram praktickej časti vychádzal z koncepcie na konci prvej časti (kapitola~\ref{chap:a8}). Predpokladal, že rozhodovacím vstupom bude hustota siete a že po sprevádzkovaní prostredia zostane väčšina času na vyhodnotenie a text.
 
-Ciele praktickej časti sa splnili. Najväčšou odchýlkou od plánu bola zmena rozhodovacieho vstupu: predpoklad z analýzy, že na výber technológie stačí hustota siete, prvé pokusy vyvrátili a práca sa preto zamerala na nameranú kvalitu doručenia, čo plán ako záložnú možnosť pripúšťal. Viac času, než sa plánovalo, zabrali opravy chýb v prevzatom softvéri a výpočtovo náročné behy (stovky behov po 1 až 17 hodín), preto sa práca prenášala na výkonnejší počítač a série bežali nepretržite. Nad rámec plánu pribudlo porovnanie s náhodným rozdelením s rovnakými skúškami a určenie prahu záťaže, ktoré ukázali, kedy výber v realistických podmienkach pomáha. Nesplnené ostali len voliteľné rozšírenia uvedené v kapitole~\ref{chap:p9} ako ďalšia práca (scenáre nehody, viac seedov pri 1000 vozidlách).
+Od plánu sa práca odklonila v troch bodoch. Výber podľa hustoty sa neosvedčil už v prvých pokusoch (kapitola~\ref{sec:p6.1}), preto sa návrh vlastnej metódy presunul skôr a postavil sa na nameranej kvalite doručenia. Sprevádzkovanie realistického prostredia trvalo dlhšie, než sa plánovalo, pretože bolo nutné opraviť viacero chýb v prevzatom softvéri a behy s veľkým počtom vozidiel trvali hodiny až desiatky hodín. Nad rámec plánu pribudlo overenie predikcie kvality, druhý simulátor a porovnanie s náhodným rozdelením s rovnakými skúškami, ktoré ukázalo, pri akej záťaži výber pomáha. Vyhodnotenie a overenie na publikovaných scenároch sa preto prekrývali a text praktickej časti vznikal priebežne až do konca semestra. Ciele praktickej časti sa splnili.
 
 \end{refsegment}

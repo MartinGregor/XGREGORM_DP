@@ -16,13 +16,13 @@ PM nahrádza aktuálne meranie priemerom aktuálneho merania a hodnôt mapy kval
 
 \section{Naučené modely (GS)}\label{sec:p6.3}
 
-Z behov s politikou Q sa zaznamenala dátová sada vstupov, ktoré vozidlo v skutočnosti má: vlastné merania, obsadenosti, údaje z prijatých SPATEM (podiel doručených po technológiách), MAPEM a CPM, počty susedov a ich pohyb, polohu voči semaforu. Cieľom bola skutočná spoľahlivosť technológie o 3 s. Mimo simulácie siete sa porovnali persistencia („zostane ako teraz“), mapa, Kalmanov filter \cite{kalman1960}, logistická regresia, gradientné boostovanie stromov (GBM) \cite{friedman2001gbm}, viacvrstvový perceptrón a rekurentná sieť GRU \cite{cho2014gru}. Test bol vždy na seede mimo učenia. Najlepšie vychádzal GBM so vstupmi z prijatých správ, bez mapy: 200 stromov, 28 vstupov, model s veľkosťou 0,4 MB a niekoľko stoviek porovnaní na predikciu.
+Z behov s politikou Q sa zaznamenala dátová sada vstupov, ktoré vozidlo v skutočnosti má: vlastné merania, obsadenosti, údaje z prijatých SPATEM (podiel doručených po technológiách), MAPEM a CPM, počty susedov a ich pohyb, polohu voči semaforu. Cieľom bola skutočná spoľahlivosť technológie o 3 s. Mimo simulácie siete sa porovnali persistencia („zostane ako teraz“), mapa, Kalmanov filter \cite{kalman1960}, logistická regresia, gradientné boostovanie stromov (GBM) \cite{friedman2001gbm}, viacvrstvový perceptrón a rekurentná sieť GRU \cite{cho2014gru}. Test bol vždy na behoch, ktoré sa na učenie nepoužili. Najlepšie vychádzal GBM so vstupmi z prijatých správ, bez mapy: 200 stromov, 28 vstupov, model s veľkosťou 0,4 MB a niekoľko stoviek porovnaní na predikciu.
 
 \begin{table}[H]
 \centering
 \footnotesize
 \renewcommand{\arraystretch}{1.2}
-\caption{Spoľahlivosť technológie zvolenej podľa predikcie na 3 s, vyhodnotená na záznamoch (mimo siete). Učenie na scenároch A, B, C a T, test vždy na seede mimo učenia. Posledný stĺpec je nedosiahnuteľné optimum. Zdroj: \texttt{xgregorm\_logs/dev6\_algo/}.}\label{tab:p6.1}
+\caption{Spoľahlivosť technológie zvolenej podľa predikcie na 3 s, vyhodnotená na záznamoch (mimo siete). Učenie na scenároch A, B, C a T, test na behoch mimo učenia. Posledný stĺpec je nedosiahnuteľné optimum.}\label{tab:p6.1}
 \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
 \hline
 Test & Persistencia (= Q) & Mapa & Kalman & GBM s mapou & GBM + správy, bez mapy & Optimum \\ \hline
@@ -35,7 +35,7 @@ T & 0,8814 & 0,8806 & 0,8818 & 0,8822 & 0,8822 & 0,9099 \\ \hline
 
 Z tabuľky vyplývajú tri poznatky. Mapa pri zmenách v čase (C) volí horšie než persistencia. Vstupy z prijatých správ, najmä podiel doručených SPATEM po technológiách, pomáhajú práve pri zmenách. A v ustálenom meste (T) nepredikuje žiadny model prakticky nič navyše (+0,0008), hoci optimum je o 0,028 vyššie. Rozdiel medzi persistenciou a optimom tam tvorí najmä náhodný šum, ktorý sa z dostupných vstupov predpovedať nedá. Keď sa model učil len na niektorých scenároch a testoval na inom (A + B $\rightarrow$ C), bol horší než persistencia ($-$0,016). Prenos na nevidené podmienky je teda hlavnou slabinou naučených modelov.
 
-Na záznamoch zo scenára D, ktorý model nikdy nevidel, model volil lepšie než persistencia (napríklad 0,8234 oproti 0,8194) a mal menšiu chybu (MAE 0,076–0,079 oproti 0,101–0,105). V samotnej simulácii siete (politika GS) však bolo PRR preukázateľne horšie než pri Q. Lepšia predikcia sa do siete nepreniesla. Možné vysvetlenie je, že predikcia zužuje rozdiel medzi technológiami: v scenári D bol rozdiel aspoň 0,05 v 50–55 \% prípadov, kým pri meraní v 72–74 \% prípadov. Vozidlo potom reaguje pomalšie. Významnú úlohu hrá aj spätná väzba, ktorú záznamy nemajú: rozhodnutie vozidla mení záťaž a kvalitu, z ktorej sa učilo.
+Na záznamoch zo scenára D, ktorý model nikdy nevidel, model volil lepšie než persistencia (o 0,004 až 0,007) a mal menšiu chybu (MAE 0,076–0,079 oproti 0,101–0,105). V samotnej simulácii siete (politika GS) však bolo PRR preukázateľne horšie než pri Q. Lepšia predikcia sa do siete nepreniesla. Možné vysvetlenie je, že predikcia zužuje rozdiel medzi technológiami: v scenári D bol rozdiel aspoň 0,05 v 50–55 \% prípadov, kým pri meraní v 72–74 \% prípadov. Vozidlo potom reaguje pomalšie. Významnú úlohu hrá aj spätná väzba, ktorú záznamy nemajú: rozhodnutie vozidla mení záťaž a kvalitu, z ktorej sa učilo.
 
 \section{Učenie za jazdy (bandit)}\label{sec:p6.4}
 

@@ -1,0 +1,49 @@
+\chapter{Návrh vylepšenia výberu technológie}\label{chap:a6}
+
+Z prehľadu v kapitole~\ref{chap:a5} vyplýva, že vozidlo s viacerými rádiovými rozhraniami potrebuje jednoduchý mechanizmus, ktorý v každej chvíli určí, ktorou technológiou má posielať svoje správy. Táto kapitola opisuje požiadavky na taký mechanizmus, možné vstupy pre rozhodovanie a vlastný prístup, ktorý sa bude overovať v praktickej časti.
+
+\section{Požiadavky na výber technológie}
+
+\begin{itemize}
+
+\item \textbf{Rozhodovanie vo vozidle} \\
+Priama komunikácia medzi vozidlami musí fungovať aj bez infraštruktúry. Vozidlo by preto malo rozhodovať samo, len z informácií, ktoré samo má, teda z prijatých správ a z vlastných meraní kanála.
+
+\item \textbf{Nízka réžia} \\
+Mechanizmus by nemal výrazne zvyšovať počet ani veľkosť správ. Každá správa navyše zvyšuje obsadenosť kanála (kapitola~\ref{chap:a4}).
+
+\item \textbf{Stabilita} \\
+Časté prepínanie zvyšuje latenciu a môže spôsobiť krátkodobé výpadky \cite{RATNUM1} \cite{RAT1}. Ak navyše všetky vozidlá v okolí zareagujú na rovnakú zmenu naraz, preťažia druhú technológiu. Mechanizmus by mal takému hromadnému prepnutiu brániť.
+
+\item \textbf{Rozdelenie úloh technológií} \\
+Správy pre okolité vozidlá majú ísť priamou komunikáciou (802.11p alebo NR-V2X sidelink), pretože cez mobilnú sieť by sa k susedom dostali len oklukou cez základňovú stanicu. Mobilná sieť je vhodná na spojenie s infraštruktúrou a ako záloha.
+
+\end{itemize}
+
+\section{Možné vstupy pre rozhodovanie}
+
+\subsection{Hustota siete}
+
+Hustota je počet susedných vozidiel, ktoré vozidlo počuje. Je ľahko merateľná z prijatých správ. V hustej sieti hrozí zahltenie kanála, v riedkej sieti sa vozidlo nemusí dostať k žiadnemu susedovi. Podľa hustoty sa dá rozhodovať podobne ako pri kontextovom smerovaní \cite{Sol1}: v hustej sieti odľahčiť zaťaženú technológiu, v riedkej sieti použiť technológiu s väčším dosahom.
+
+\subsection{Záťaž kanála}
+
+Obsadenosť kanála (CBR) priamo ukazuje, či je technológia preťažená, a vozidlo ju meria samo. Na nej stojí výber podľa záťaže \cite{mir2015qosrat}. Správa sa však môže stratiť aj v prázdnom kanáli, napríklad za budovou, takže záťaž o doručení vypovedá len čiastočne.
+
+\subsection{Nameraná kvalita doručenia}
+
+Vozidlo môže z poradových čísel správ, ktoré prijíma od susedov, zistiť, koľko ich chýba a koľko prišlo neskoro. Ak je spojenie medzi dvoma vozidlami približne symetrické, rovnaký podiel by daná technológia doručila aj od vozidla k susedom. Takéto meranie zachytí všetky príčiny strát naraz: zahltenie, rušenie aj budovy. Nevýhodou je, že vozidlo pozná kvalitu len tej technológie, ktorú práve používajú jeho susedia, a druhú musí občas vyskúšať.
+
+\subsection{Predpoveď kvality}
+
+Ak si vozidlá zapisujú nameranú kvalitu do mapy, vozidlo môže prepnúť ešte pred miestom, kde je technológia zlá \cite{brehon2025multirat}. Mapa však obsahuje len minulé merania a po zmene podmienok môže radiť zle.
+
+\section{Vlastný prístup}
+
+\subsection{Adaptívny výber technológie podľa hustoty siete}
+
+Navrhovaný mechanizmus bude vo vozidle priebežne vyhodnocovať lokálnu hustotu siete a obsadenosť kanála a podľa nich vyberať technológiu pre svoje správy. Základnou technológiou pre susedov bude priama komunikácia. Ak vozidlo nepočuje žiadneho suseda, pridá technológiu s väčším dosahom. Ak je kanál preťažený, presunie časť správ na druhú priamu technológiu. Mobilná sieť bude slúžiť ako záloha pre spojenie s infraštruktúrou.
+
+Prepínanie bude postupné: o prepnutí rozhodne každé vozidlo s určitou pravdepodobnosťou a až po splnení podmienky počas dlhšieho času, aby nezareagovali všetky vozidlá naraz.
+
+Keďže hustota s doručením správ súvisí len nepriamo, praktická časť najprv overí, či je hustota vhodným vstupom. Ako alternatíva sa overí výber podľa nameranej kvality doručenia, ktorý meria priamo to, o čo vozidlu ide. Oba prístupy sa porovnajú s pevným použitím jednej technológie a s metódami z literatúry.

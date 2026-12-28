@@ -1,0 +1,50 @@
+\chapter{Porovnávané metódy z literatúry}\label{chap:p2}
+
+Všeobecné prístupy k výberu technológie (reakčné, prahové a viackriteriálne) opisuje kapitola~\ref{chap:a4} a konkrétne riešenia vrátane výberu pomocou posilňovaného učenia \cite{Sol14} kapitola~\ref{chap:a5}. Pre praktickú časť sú dôležité tri publikované metódy, ktoré boli implementované v rovnakom simulačnom prostredí ako navrhovaná metóda a porovnané s ňou. Každá predstavuje inú skupinu prístupov: rozhodovanie podľa záťaže, viackriteriálne rozhodovanie a rozhodovací strom nad štatistikami prijatých správ.
+
+\section{Výber podľa záťaže: Mir a kol.}\label{sec:p2.2}
+
+Mir a kol. navrhli algoritmus, ktorý presúva vozidlá medzi 802.11p a LTE podľa záťaže siete a požiadaviek aplikácie \cite{mir2015qosrat}. Základnou technológiou je 802.11p a na druhú technológiu vozidlo prejde, keď ukazovateľ záťaže prekročí prah. V práci je metóda implementovaná pod označením LD: keď je kanál 802.11p obsadený viac než 30 \% času, čo je hranica stavov riadenia zahltenia podľa ETSI, vozidlo prejde na priame 5G.
+
+\section{Viackriteriálny výber: DICART}\label{sec:p2.3}
+
+Karoui a kol. navrhli metódu DICART, pri ktorej si každé vozidlo samo vyberá technológiu podľa aktuálnej situácie \cite{karoui2022dicart}. Podrobnosti sú v dizertácii M. Karoui \cite{karoui2021thesis}. Vozidlo hodnotí každé rozhranie podľa dvoch kritérií: voľnej kapacity (voľný podiel kanála vynásobený rýchlosťou rozhrania) a oneskorenia, s ktorým rozhranie správu odošle. Kritériá spája metódou TOPSIS, ktorá vyberie možnosť najbližšiu k ideálu a najvzdialenejšiu od najhoršieho prípadu \cite{hwang1981topsis}. Oneskorenie vozidlo meria kontrolnými správami, ktoré pravidelne posiela oboma rozhraniami. Autori metódu overili v simulátore OMNeT++.
+
+\section{Rozhodovací strom: Khalid a kol.}\label{sec:p2.4}
+
+Khalid a kol. navrhli výber medzi 802.11p, priamym C-V2X a mobilnou sieťou 5G pre každú správu zvlášť \cite{khalid2024hybrid}. Zo správ CAM prijatých za posledných 5 s vozidlo počíta priemerné oneskorenie každej technológie, vzdialenosti odosielateľov a počet správ. Rozhodovací strom potom vyberie technológiu. Ak je oneskorenie 802.11p dostatočne malé a 95 \% vozidiel počutých cez C-V2X je bližšie než dosah 802.11p (125 m), použije 802.11p. Inak, ak sú splnené podmienky pre C-V2X (dosah 250 m), použije C-V2X, inak mobilnú sieť. Pri rýchlosti nad 100 km/h pridá druhú technológiu. Autori metódu overili na skutočných zariadeniach a uvádzajú lepšie oneskorenie aj doručenie než pri pevnom použití jednej technológie. V práci je implementovaná pod označením KH.
+
+\section{Mapy kvality a predpovedanie}\label{sec:p2.6}
+
+Mapa kvality uchováva namerané hodnoty kvality pre jednotlivé miesta. Vozidlo podľa nej môže prepnúť technológiu ešte pred vjazdom na miesto, kde je jedna z technológií zlá. Bréhon-Grataloup a kol. takto skúmali spoľahlivé spojenie cez viac technológií v meste, ktoré rozdelili na mriežku \cite{brehon2025multirat}. Pre 5G existujú aj mechanizmy, pri ktorých sieť vozidlu oznamuje, akú kvalitu môže očakávať na svojej trase \cite{3gpp_ts23287}. Slabinou máp je, že obsahujú len minulosť. Keď sa podmienky zmenia, mapa vozidlo nejaký čas posiela na zlú technológiu.
+
+\section{V čom sa práca líši}\label{sec:p2.7}
+
+Publikované metódy rozhodujú podľa veličín, ktoré s kvalitou doručenia súvisia len nepriamo: obsadenosti kanála, oneskorenia, vzdialenosti odosielateľov alebo nominálnej rýchlosti. To, o čo vozidlu ide, teda či susedia jeho správu dostanú včas, priamo nemerajú. Tabuľka~\ref{tab:p2.1} zhŕňa rozdiely.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\caption{Porovnanie navrhovanej metódy s publikovanými prácami.}\label{tab:p2.1}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+\hline
+Vlastnosť & Mir 2015 (LD) & DICART 2022 & Khalid 2024 (KH) & Posilňované učenie 2024 & Táto práca (Q) \\ \hline
+Podľa čoho rozhoduje & záťaž kanála & voľná kapacita, oneskorenie odoslania & oneskorenie, vzdialenosti odosielateľov & naučená odmena & podiel správ od susedov doručených načas, pre každú technológiu \\ \hline
+Meria straty? & nie & nie & nie & nepriamo & áno, z poradových čísel \\ \hline
+Prevádzka navyše & žiadna & kontrolné správy na oboch rozhraniach & žiadna & učenie & 1 bajt v existujúcom poli a skúšobné správy raz za 2 s \\ \hline
+Potrebuje presne zladené hodiny & nie & áno & áno & podľa návrhu & nie \\ \hline
+Bráni hromadnému prepnutiu & nie & nie & nie & nie & áno \\ \hline
+Overenie & simulácia & OMNeT++ & skutočné zariadenia & simulácia & ns-3 a SUMO s budovami, rušením a riadením zahltenia; 2 publikované scenáre; OMNeT++ \\ \hline
+Porovnanie s inými metódami & jednoduché stratégie & – & pevné použitie jednej technológie & jednoduché pravidlá & LD, DICART, KH, pevné rozdelenia, horná hranica \\ \hline
+\end{tabularx}
+\end{table}
+
+Prínos práce oproti literatúre je v štyroch bodoch:
+
+\begin{enumerate}
+\item Vozidlo priamo meria spoľahlivosť podľa definície 3GPP (podiel správ doručených načas) zvlášť pre každú technológiu, bez zväčšenia správy a bez infraštruktúry.
+\item Pravidlo prepínania bráni tomu, aby všetky vozidlá v okolí prepli naraz, a rozšírenia ho zrýchľujú a používajú aj pre správy CPM.
+\item Práca určuje, koľko by mohla priniesť aj dokonalá predpoveď kvality, a teda koľko môže akákoľvek predpovedná metóda ešte získať.
+\item Porovnanie s metódami z literatúry prebehlo za rovnakých podmienok, na publikovaných scenároch mesta Bologna aj v druhom simulátore.
+\end{enumerate}

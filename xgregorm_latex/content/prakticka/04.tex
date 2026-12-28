@@ -6,7 +6,7 @@ Simulátory ns-3, SUMO a OMNeT++ s rámcom Veins opisuje kapitola~\ref{chap:a7}.
 
 Základom je otvorený rámec ms-van3t, ktorý ns-3 dopĺňa o zásobník ETSI C-ITS (GeoNetworking, BTP, CA služba, CPM, DENM, kódovanie ASN.1) a o aplikácie V2X \cite{raviglione2024msvan3t}. Použitá verzia VaN3Twin rozširuje ms-van3t o viac technológií naraz a o koexistenčné scenáre \cite{pegurri2026van3twin}. Z VaN3Twin práca preberá zásobník ETSI, prepojenie so SUMO, aplikáciu riadenia semaforov (trafficManager) a konfigurácie 802.11p, LTE a NR-V2X. Všetko ostatné, čo opisuje táto kapitola a kapitola~\ref{chap:p5}, je vlastná implementácia.
 
-Použité verzie: VaN3Twin (snapshot \texttt{0e70bb36}) s vývojovou vetvou ns-3 a modulom 5G-LENA NR-v2.2, SUMO 1.18.0 (skompilované v režime Release), OMNeT++ 6.0.3 a Veins 5.2. Celý zdrojový kód práce, konfigurácie sérií v tvare JSON, záznamy všetkých behov a vyhodnocovacie skripty sú v repozitári práce, takže každé číslo v kapitole~\ref{chap:p7} sa dá zopakovať a prepočítať.
+Použité verzie: VaN3Twin s vývojovou vetvou ns-3 a modulom 5G-LENA NR-v2.2, SUMO 1.18.0, OMNeT++ 6.0.3 a Veins 5.2.
 
 Na overenie nezávislosti výsledkov od simulátora bol ten istý scenár implementovaný aj v OMNeT++ \cite{varga2008omnet} s rámcom Veins \cite{Standards2} (kapitola~\ref{sec:p7.10}).
 
@@ -90,13 +90,13 @@ D & iné rozloženie a iné časy zmien (50. a 85. s), počas návrhu metód nik
 \end{tabularx}
 \end{table}
 
-Hustota. Mesto so 70, 140 a 280 vozidlami a rozšírená mapa s 5 $\times$ 5 križovatkami, 25 RSU, 9 bunkami LTE a 1000 vozidlami.
+Hustota. Mesto so 70 až 280 vozidlami a rozšírená mapa s 5 $\times$ 5 križovatkami, 25 RSU a 9 bunkami LTE s 500 až 1000 vozidlami (behy 45 s, štatistiky od 25. s).
 
-Publikované scenáre Bologna. Na overenie mimo vlastnej mapy práca používa oficiálne scenáre SUMO z mesta Bologna, ktoré vznikli v projekte iTETRIS \cite{bieker2015bologna}. Acosta je štvrť asi 1,8 $\times$ 1,4 km s hodinou premávky, autobusmi a skutočnými programami semaforov. Pasubio je ďalšia časť mesta. Scenár sa prehrá v SUMO do zvoleného času (Acosta 30. min, Pasubio 5. min), aby premávka bola ustálená. ns-3 potom začne s vozidlami na ich miestach a so zvyškom ich trás. Mapa, trasy ani semafory sa nemenia. Budovy, ktoré scenáre nemajú, sú doplnené mimo vozovky a 4 m chodníka. RSU stoja pri semaforizovaných križovatkách (Acosta 16, Pasubio 15) a mobilnú sieť tvorí 9 buniek. V simulácii je 883 (Acosta) a 704 (Pasubio) vozidiel, naraz asi 550. Semafory tu idú podľa programov scenára, aby rádio neovplyvňovalo pohyb vozidiel.
+Publikované scenáre Bologna. Na overenie mimo vlastnej mapy práca používa oficiálne scenáre SUMO z mesta Bologna, ktoré vznikli v projekte iTETRIS \cite{bieker2015bologna}. Acosta je štvrť asi 1,8 $\times$ 1,4 km s hodinou premávky, autobusmi a skutočnými programami semaforov. Pasubio je ďalšia časť mesta. Scenár sa prehrá v SUMO do zvoleného času (Acosta 30. min, Pasubio 5. min), aby premávka bola ustálená. ns-3 potom začne s vozidlami na ich miestach a so zvyškom ich trás. Mapa, trasy ani semafory sa nemenia. Budovy, ktoré scenáre nemajú, sú doplnené mimo vozovky a 4 m chodníka. RSU stoja pri semaforizovaných križovatkách (Acosta 16, Pasubio 15) a mobilnú sieť tvorí 9 buniek. V simulácii je 883 (Acosta) a 704 (Pasubio) vozidiel, vo variante dopravnej špičky na Pasubiu 981. Semafory tu idú podľa programov scenára, aby rádio neovplyvňovalo pohyb vozidiel.
 
 \section{Rozsah výpočtov}\label{sec:p4.7}
 
-Jeden beh mesta so 140 vozidlami a 120 s simulácie trval 1 až 1,5 h. Behy na scenároch Bologna (60 s) trvali 2 až 6 h a beh s 1000 vozidlami 8 až 12 h a potreboval asi 25 GB pamäte. Spolu bolo vykonaných niekoľko stoviek behov. Behy sa spúšťali paralelne vlastným spúšťačom sérií, ktorý po prerušení pokračuje od nedokončených behov a riadi pamäť cez skupiny cgroup.
+Jeden beh mesta so 140 vozidlami a 120 s simulácie trval 1 až 1,5 h, beh na scenároch Bologna (60 s) 2 až 6 h a beh s 1000 vozidlami 8 až 17 h pri spotrebe až 25 GB pamäte. Spolu bolo vykonaných niekoľko stoviek behov, ktoré spúšťal vlastný spúšťač sérií.
 
 \section{Úpravy prevzatého softvéru}\label{sec:p4.8}
 
@@ -109,7 +109,7 @@ Pri tvorbe prostredia bolo nutné opraviť niekoľko chýb v prevzatom softvéri
 \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
 \hline
 Komponent & Problém & Riešenie \\ \hline
-aplikácie V2I ms-van3t & vozidlá vzniknuté v rovnakom okamihu vysielali CAM synchronizovane (rovnaké semienko \texttt{srand}) a kolidovali & náhodný posun cez generátor ns-3, ako v iných aplikáciách autorov \\ \hline
+aplikácie V2I ms-van3t & vozidlá vzniknuté v rovnakom okamihu vysielali CAM synchronizovane (rovnaké semienko generátora) a kolidovali & náhodný posun cez generátor ns-3, ako v iných aplikáciách autorov \\ \hline
 GeoNetworking ms-van3t & únik pamäte: zoznamy CBR v tabuľke polôh rástli s každým prijatým paketom & ukladajú sa len pri zapnutom module DCC autorov \\ \hline
 5G-LENA, MAC & pri viac než 255 zariadeniach sa 8-bitové zdrojové ID v SCI opakovalo & plné ID sa prenáša ako značka paketu \\ \hline
 5G-LENA, RRC & prijímací kanál sidelinku sa vkladal do zlej tabuľky & oprava tabuľky \\ \hline

@@ -1,0 +1,120 @@
+\chapter{Prehľad existujúcich riešení}\label{chap:a5}
+
+V oblasti vehikulárnych ad hoc sietí (VANET) zohráva simulácia kľúčovú úlohu pri návrhu a hodnotení komunikačných protokolov. Reálne nasadenie takýchto systémov je totiž finančne aj technicky náročné, a preto sa väčšina výskumu opiera o simulačné prostredia. Je však potrebné zdôrazniť, že výsledky simulácií nemusia vždy verne odrážať správanie systému v reálnych podmienkach.
+
+Jedným z hlavných problémov je použitie zjednodušených modelov, ktoré nedokážu zachytiť komplexitu reálnej dopravy. Tradičné mobility modely, ako napríklad random waypoint, ignorujú dôležité faktory ako dopravné zápchy, riadenie premávky semaformi, interakcie medzi vozidlami či obmedzenia cestnej infraštruktúry. V dôsledku toho môžu viesť k skresleným výsledkom a nesprávnym záverom o výkonnosti jednotlivých protokolov.
+
+Na zvýšenie presnosti simulácií sa preto využívajú realistické mobility modely založené na skutočných dopravných vzorcoch \cite{MainSol1}.
+
+Okrem mobility modelov zohráva významnú úlohu aj modelovanie fyzickej vrstvy, konkrétne šírenia signálu. Rôzne propagation modely sa výrazne líšia v charakteristikách, ako sú útlm signálu, odrazy či rušenie. Tieto faktory majú priamy vplyv na kvalitu komunikácie a tým aj na výkon protokolov. Ako ukazujú existujúce štúdie, nesprávna voľba propagation modelu môže viesť k zavádzajúcim výsledkom a nesprávnemu hodnoteniu protokolov \cite{MainSol2}.
+
+Z uvedeného vyplýva, že hodnotenie protokolov vo VANET prostredí musí byť realizované v realistických simulačných scenároch, ktoré zohľadňujú ako mobilitu uzlov, tak aj vlastnosti komunikačného prostredia. Zároveň je potrebné pristupovať k návrhu riešení komplexne a brať do úvahy interakciu medzi jednotlivými vrstvami sieťového stacku.
+
+\section{Smerovanie a súvisiace prístupy vo VANET}
+
+Veľká časť publikovaných riešení vo VANET sa venuje smerovaniu (routingu), teda výberu ďalšieho uzla, cez ktorý sa správa dostane k cieľu. Pre výber prístupovej technológie sú tieto práce dôležité hlavne tým, aké informácie o sieti používajú pri rozhodovaní. Preto ich uvádzame len stručne.
+
+\begin{itemize}
+
+\item \textbf{Kontextové a adaptívne smerovanie} \\
+Context-Aware Routing rozhoduje o ďalšom uzle podľa hustoty premávky, rýchlosti, smeru pohybu a kvality spojenia. V hustej sieti preferuje stabilné spojenia, v riedkej sieti udržanie konektivity. Nevýhodou je závislosť od aktuálnosti kontextových dát \cite{Sol1}. Cross-layer geografické smerovanie pridáva k vzdialenosti aj stabilitu a očakávanú životnosť spojenia \cite{Sol3}, cross-layer greedy forwarding informácie z MAC a fyzickej vrstvy, napríklad zaťaženie kanála a SNR \cite{Sol5}. Prediktívny protokol PGRP odhaduje budúcu polohu vozidiel a vyberá trasy, ktoré pravdepodobne vydržia dlhšie. Pri nepresnej predikcii sa však výkon zhorší \cite{Sol6}.
+
+\item \textbf{Bezpečnosť a dôveryhodnosť} \\
+SE-GPSR rozširuje geografický protokol GPSR o autentifikáciu uzlov a hodnotenie ich dôveryhodnosti \cite{Sol2}. Hybridné smerovanie podľa oneskorenia a dôveryhodnosti hľadá kompromis medzi rýchlosťou a bezpečnosťou \cite{Sol4}. Kombinácia blockchainu a MEC zabezpečuje integritu dát a spracovanie blízko vozidla, za cenu vysokej výpočtovej náročnosti \cite{Sol8}.
+
+\item \textbf{Viac ciest a viac kritérií} \\
+Multipath routing rozdeľuje dáta medzi viac nezávislých ciest, čím zvyšuje odolnosť voči výpadku jednej trasy, no zvyšuje réžiu \cite{Sol7}. QoS-aware routing vyberá trasu podľa viacerých požiadaviek naraz, napríklad oneskorenia, šírky pásma a spoľahlivosti \cite{Sol9}.
+
+\item \textbf{Presun výpočtov na okraj siete (MEC)} \\
+Vozidlo rozhoduje, či úlohu spracuje samo, alebo ju pošle na server blízko základňovej stanice, podľa latencie, šírky pásma a záťaže siete \cite{Sol12}.
+
+\end{itemize}
+
+Z týchto prác si pre výber technológie berieme hlavne poznatok, že rozhodovanie má vychádzať z aktuálneho stavu siete a že informácie z nižších vrstiev, napríklad kvalita spojenia, sú užitočnejšie než statické metriky. Zároveň ukazujú, že zložitejšie rozhodovanie zvyšuje réžiu a závislosť od presnosti vstupov.
+
+\section{QoS + RAT Selection}
+
+Riešenie rieši problém výberu prístupovej technológie (Radio Access Technology – RAT) v heterogénnych sieťach, ktoré zahŕňajú napríklad 5G, LTE alebo iné komunikačné štandardy. V takomto prostredí majú zariadenia k dispozícii viacero možností pripojenia, pričom každá má odlišné vlastnosti.
+
+Navrhnutý mechanizmus dynamicky vyberá najvhodnejšiu technológiu na základe aktuálnych podmienok siete a QoS požiadaviek používateľa. Pri rozhodovaní sa zohľadňujú parametre ako latencia, priepustnosť, zaťaženie siete a kvalita signálu.
+
+Výsledkom je efektívnejšie využitie dostupných sieťových zdrojov a zlepšenie používateľskej skúsenosti. Tento prístup je obzvlášť dôležitý v moderných vehikulárnych sieťach, ktoré sú čoraz viac heterogénne \cite{Sol11}.
+
+\section{MEC Offloading}
+
+Riešenie sa zameriava na problematiku offloadingu výpočtových úloh z vozidiel na edge servery v rámci MEC architektúry. Vozidlá často disponujú obmedzenými výpočtovými zdrojmi, čo môže byť problém pri náročných aplikáciách, ako je napríklad spracovanie obrazu alebo autonómne riadenie.
+
+Navrhnutý prístup využíva kontextové informácie a QoS požiadavky na rozhodovanie o tom, či má byť úloha spracovaná lokálne alebo offloadovaná na edge server. Pri rozhodovaní sa berú do úvahy faktory ako latencia, dostupná šírka pásma a aktuálne zaťaženie siete.
+
+Tento prístup umožňuje zníženie latencie a zlepšenie výkonu aplikácií, avšak prináša aj nové výzvy, najmä v oblasti optimalizácie rozhodovacieho procesu a správy zdrojov \cite{Sol12}.
+
+\section{Heterogeneous VANET}
+
+Riešenie navrhuje multi-tier architektúru pre VANET siete, ktorá kombinuje rôzne komunikačné technológie, konkrétne LTE a DSRC. Cieľom je využiť výhody oboch prístupov a minimalizovať ich nevýhody.
+
+DSRC (Dedicated Short Range Communications) poskytuje nízku latenciu a je vhodné pre bezpečnostne kritické aplikácie, zatiaľ čo LTE ponúka širšie pokrytie a vyššiu dostupnosť. Navrhnutá architektúra umožňuje dynamické prepínanie medzi týmito technológiami v závislosti od aktuálnych podmienok.
+
+Výsledkom je robustnejší a flexibilnejší komunikačný systém, ktorý dokáže lepšie reagovať na meniace sa podmienky v sieti. Nevýhodou je zvýšená komplexnosť riadenia siete \cite{RAT1}.
+
+\section{DRL-based RAT Selection}
+
+Riešenie využíva deep reinforcement learning (DRL) na riešenie problému výberu prístupovej technológie v dynamickom vehikulárnom prostredí. Tradičné heuristické prístupy často nedokážu efektívne reagovať na rýchlo sa meniace podmienky siete.
+
+Navrhnutý model sa učí optimálnu stratégiu výberu RAT na základe interakcie s prostredím a získavaných odmien. Vstupom do modelu sú rôzne parametre siete, ako napríklad kvalita signálu, zaťaženie alebo QoS požiadavky.
+
+Výhodou tohto prístupu je schopnosť adaptívneho správania a optimalizácie rozhodnutí v komplexnom prostredí. Nevýhodou je potreba tréningu modelu, vysoké výpočtové nároky a potenciálne problémy s konvergenciou \cite{Sol14}.
+
+\section{Výber technológie podľa záťaže}\label{sec:aMir}
+
+Mir a kol. navrhli algoritmus, ktorý presúva vozidlá medzi 802.11p a mobilnou sieťou LTE podľa záťaže siete a požiadaviek aplikácie \cite{mir2015qosrat}. Základnou technológiou je 802.11p a na LTE vozidlo prejde, keď ukazovateľ záťaže prekročí stanovený prah.
+
+Výhodou je jednoduchosť a nízka réžia, pretože vozidlo vychádza len z vlastného merania záťaže. Nevýhodou je, že záťaž s kvalitou doručenia súvisí len nepriamo. Správa sa môže stratiť aj v prázdnom kanáli, napríklad za budovou.
+
+\section{DICART}\label{sec:aDicart}
+
+DICART je metóda Karoui a kol., pri ktorej si každé vozidlo samo vyberá technológiu podľa aktuálnej situácie \cite{karoui2022dicart}. Podrobnosti sú v dizertácii M. Karoui \cite{karoui2021thesis}. Vozidlo hodnotí každé rozhranie podľa dvoch kritérií: voľnej kapacity (voľný podiel kanála vynásobený rýchlosťou rozhrania) a oneskorenia, s ktorým rozhranie správu odošle. Kritériá spája metódou TOPSIS, ktorá vyberie možnosť najbližšiu k ideálu a najvzdialenejšiu od najhoršieho prípadu \cite{hwang1981topsis}. Oneskorenie vozidlo meria kontrolnými správami, ktoré pravidelne posiela oboma rozhraniami.
+
+Výhodou je, že metóda berie do úvahy viac kritérií naraz. Nevýhodou sú kontrolné správy navyše a to, že ani kapacita, ani oneskorenie neukazujú straty na rádiovom kanáli. Autori metódu overili v simulátore OMNeT++ \cite{karoui2022dicart}.
+
+\section{Rozhodovací strom nad štatistikami príjmu}\label{sec:aKhalid}
+
+Khalid a kol. navrhli výber medzi 802.11p, priamym C-V2X a mobilnou sieťou 5G pre každú správu zvlášť \cite{khalid2024hybrid}. Zo správ CAM prijatých za posledných 5 s vozidlo počíta priemerné oneskorenie každej technológie, vzdialenosti odosielateľov a počet správ. Rozhodovací strom potom vyberie technológiu. Ak je oneskorenie 802.11p dostatočne malé a 95 \% vozidiel počutých cez C-V2X je bližšie než dosah 802.11p (125 m), použije 802.11p. Inak, ak sú splnené podmienky pre C-V2X (dosah 250 m), použije C-V2X, inak mobilnú sieť. Pri rýchlosti nad 100 km/h pridá druhú technológiu.
+
+Autori metódu overili na skutočných zariadeniach a uvádzajú lepšie oneskorenie aj doručenie než pri pevnom použití jednej technológie \cite{khalid2024hybrid}. Nevýhodou je, že vzdialenosť počutých vozidiel opisuje dosah technológie, nie to, koľko správ sa pri danej záťaži naozaj doručí.
+
+\section{Mapy kvality a predpovedanie kvality}\label{sec:aMapy}
+
+Mapa kvality uchováva namerané hodnoty kvality pre jednotlivé miesta. Vozidlo podľa nej môže prepnúť technológiu ešte pred vjazdom na miesto, kde je jedna z technológií zlá. Bréhon-Grataloup a kol. takto skúmali spoľahlivé spojenie cez viac technológií v meste, ktoré rozdelili na mriežku \cite{brehon2025multirat}. Pre 5G existujú aj mechanizmy, pri ktorých sieť vozidlu oznamuje, akú kvalitu môže očakávať na svojej trase \cite{3gpp_ts23287}.
+
+Výhodou je, že vozidlo môže reagovať skôr, než na zlé miesto príde. Nevýhodou je, že mapa obsahuje len minulosť. Keď sa podmienky zmenia, mapa vozidlo nejaký čas posiela na zlú technológiu.
+
+\section{Súhrn}
+
+Prehľad ukázal dve skupiny riešení. Prvou je smerovanie, ktoré využíva kontext siete (hustotu, pohyb, kvalitu spojenia), bezpečnostné mechanizmy alebo viac kritérií naraz \cite{Sol1} \cite{Sol2} \cite{Sol3} \cite{Sol4} \cite{Sol5} \cite{Sol6} \cite{Sol7} \cite{Sol8} \cite{Sol9}. Druhou, pre túto prácu dôležitejšou, je výber prístupovej technológie:
+
+\begin{itemize}
+
+\item \textbf{QoS + RAT Selection} \\
+Heuristický výber podľa QoS \cite{Sol11}.
+
+\item \textbf{Heterogeneous VANET} \\
+Prepínanie medzi LTE a DSRC podľa aktuálnych podmienok \cite{RAT1}.
+
+\item \textbf{DRL-based RAT Selection} \\
+Výber naučený posilňovaným učením \cite{Sol14}.
+
+\item \textbf{Výber podľa záťaže} \\
+Prechod na inú technológiu po prekročení prahu záťaže \cite{mir2015qosrat}.
+
+\item \textbf{DICART} \\
+Viackriteriálny výber podľa voľnej kapacity a oneskorenia \cite{karoui2022dicart}.
+
+\item \textbf{Rozhodovací strom nad štatistikami príjmu} \\
+Výber podľa oneskorenia a vzdialenosti počutých vozidiel \cite{khalid2024hybrid}.
+
+\item \textbf{Mapy kvality} \\
+Výber podľa kvality nameranej v minulosti na danom mieste \cite{brehon2025multirat}.
+
+\end{itemize}
+
+Väčšina uvedených metód výberu technológie rozhoduje podľa veličín, ktoré s doručením správ súvisia len nepriamo, napríklad podľa záťaže, voľnej kapacity, oneskorenia alebo vzdialenosti počutých vozidiel. Z toho vychádza návrh v kapitole~\ref{chap:a6}.

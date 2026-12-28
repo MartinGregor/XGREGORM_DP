@@ -69,7 +69,7 @@ python3 xgregorm_gen_scenario.py --map city-center \
    --qos-rat 1 --probe-hz 0.5 --cpm-q 1
 # seria podla specifikacie JSON (hotove behy preskoci)
 bash xgregorm_logs/xgregorm_chain.sh meno xgregorm_logs/d280.json
-# parove porovnanie dvoch konfiguracii na seedoch 201-205
+# parove porovnanie dvoch konfiguracii
 python3 xgregorm_pair.py "A=xgregorm_logs/qred/QTR15" \
    "B=xgregorm_logs/mixp/MIXP" 201-205
 \end{verbatim}}
@@ -98,10 +98,15 @@ Všetky vlastné miesta v prevzatom kóde sú označené komentárom \texttt{xgr
 Kód & Politika \\ \hline
 FW / FN & len 802.11p / len NR-V2X \\ \hline
 MIX & náhodne 50/50, bez zmeny \\ \hline
+MIXP & MIX + skúšky 0,5 Hz ako pri Q \\ \hline
+MIXPR15 & MIXP + kópia do kanála so záťažou pod 0,15, bez výberu \\ \hline
 ALL & každá CAM všetkými technológiami \\ \hline
 Q & výber podľa nameranej kvality (navrhovaná metóda) \\ \hline
 QF & Q + rýchla reakcia na prudký pokles \\ \hline
 QT & Q + CPM podľa kvality \\ \hline
+QTR15 & QT + kópia CAM do kanála so záťažou pod 0,15 (odporúčaná konfigurácia v meste) \\ \hline
+QFT & Q + rýchla reakcia + CPM podľa kvality \\ \hline
+QC & Q + kópia pre susedov s inou výbavou \\ \hline
 PX & Q + predikcia z mapy s kontrolou čerstvosti \\ \hline
 PM & predikcia z mapy bez kontroly \\ \hline
 GS & predikcia naučenými stromami GBM \\ \hline

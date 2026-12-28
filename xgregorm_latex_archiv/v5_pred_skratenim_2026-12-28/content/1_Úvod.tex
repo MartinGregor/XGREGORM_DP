@@ -1,0 +1,29 @@
+\chapter{Úvod}\label{chap:a1}
+\pagenumbering{arabic}
+
+Vehikulárne ad-hoc siete (VANET) predstavujú špecifický typ bezdrôtových sietí určených pre komunikáciu v dopravnom prostredí. Umožňujú výmenu informácií medzi vozidlami navzájom (V2V) a medzi vozidlami a cestnou infraštruktúrou (V2I), čím tvoria základ inteligentných dopravných systémov. Ich hlavným cieľom je zvýšenie bezpečnosti, plynulosti premávky a efektívnosti dopravy.
+
+Charakteristickou črtou VANET sietí je vysoká mobilita uzlov, dynamicky sa meniaca topológia a premenlivé podmienky komunikácie. Tieto vlastnosti výrazne ovplyvňujú návrh komunikačných mechanizmov a kladú dôraz na spoľahlivosť prenosu dát a nízku latenciu.
+
+V súčasnosti sa v prostredí vehikulárnych sietí využíva viacero komunikačných technológií, označovaných ako RAT (Radio Access Technologies), napríklad IEEE 802.11p, LTE alebo 5G. Kombinácia týchto technológií v rámci hybridných architektúr umožňuje lepšie prispôsobenie sa aktuálnym podmienkam siete. S tým úzko súvisí aj problematika výberu vhodnej prístupovej technológie, ktorá má významný vplyv na kvalitu a spoľahlivosť komunikácie.
+
+Problematika VANET sietí zahŕňa návrh efektívnych komunikačných stratégií, riadenie prenosu dát v heterogénnom prostredí a optimalizáciu využitia dostupných zdrojov. Vzhľadom na komplexnosť a dynamiku týchto systémov zohrávajú dôležitú úlohu aj simulačné a modelovacie prístupy, ktoré umožňujú ich analýzu a hodnotenie.
+
+
+Kľúčovou otázkou hybridnej komunikácie je, ktorou technológiou poslať ktorú správu a kedy. Väčšina publikovaných riešení rozhoduje podľa ukazovateľov, ktoré sa dajú ľahko zmerať, no s kvalitou doručenia súvisia len nepriamo, napríklad podľa obsadenosti kanála, vzdialenosti počutých vozidiel alebo nominálnej kapacity rozhrania. Táto práca vychádza z myšlienky, že ak chce vozidlo, aby jeho susedia dostávali jeho správy, má rozhodovať podľa toho, ako dobre sa správy k susedom naozaj dostávajú.
+
+\section*{Ciele práce}
+
+\begin{enumerate}
+\item Navrhnúť metódu výberu rádiovej prístupovej technológie pre správy V2X, ktorá beží samostatne v každom vozidle a používa len informácie, ktoré vozidlo v skutočnosti má.
+\item Vytvoriť simulačné prostredie, v ktorom má výber technológie reálny zmysel: realistický mestský kanál, súbežné rušenie technológií, riadenie zahltenia, plná záťaž správ a nezávislá prevádzka v mobilnej sieti.
+\item Porovnať navrhovanú metódu s referenciami bez reaktívnej logiky, s metódami z literatúry a s nerealizovateľnou hornou hranicou, štatisticky preukázateľne, na nezávislých náhodných behoch a na viacerých scenároch vrátane publikovaných.
+\item Overiť, či predikcia kvality (mapa kvality, naučené modely, učenie za jazdy) prináša oproti reaktívnemu meraniu ďalší úžitok, a určiť, koľko úžitku môže priniesť.
+\item Overiť robustnosť metódy voči parametrom, hustote premávky, nepresným hodinám a voľbe simulátora a určiť, pri akej záťaži výber prináša preukázateľný zisk.
+\end{enumerate}
+
+\section*{Štruktúra práce}
+
+Práca má analytickú a praktickú časť. Analytická časť opisuje autonómnu dopravu (kapitola~\ref{chap:a2}), vehikulárne siete a ich technológie (kapitola~\ref{chap:a3}), hybridné siete a výber technológie (kapitola~\ref{chap:a4}), existujúce riešenia (kapitola~\ref{chap:a5}), návrh vlastného prístupu (kapitola~\ref{chap:a6}) a simulačné nástroje (kapitola~\ref{chap:a7}). Kapitola~\ref{chap:a8} analýzu zhŕňa a stanovuje predpoklady implementácie.
+
+Praktická časť začína úvodom (kapitola~\ref{chap:pintro}) a technickými podrobnosťami (kapitola~\ref{chap:p1}). Kapitola~\ref{chap:p3} formuluje hypotézy a metodiku vyhodnotenia, kapitola~\ref{chap:p4} opisuje simulačné prostredie a scenáre. Kapitola~\ref{chap:p5} predstavuje navrhovanú metódu a jej rozšírenia, kapitola~\ref{chap:p6} skúmané alternatívy. Kapitola~\ref{chap:p7} obsahuje výsledky a kapitola~\ref{chap:p8} diskusiu. Kapitola~\ref{chap:p9} prácu zhodnocuje, uvádza, čo je vlastným prínosom a čo bolo prevzaté, a navrhuje ďalšiu prácu. Prílohy obsahujú plán práce a jeho vyhodnotenie, technickú dokumentáciu, prehľad politík, parametre konfigurácie a obsah elektronického média.

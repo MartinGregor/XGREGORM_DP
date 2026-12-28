@@ -1,0 +1,7 @@
+\chapter{Úvod do praktickej časti}\label{chap:pintro}
+
+Analytická časť ukázala, že vozidlo môže na komunikáciu použiť viacero technológií (kapitola~\ref{chap:a3}) a že výber medzi nimi výrazne ovplyvňuje spoľahlivosť komunikácie (kapitola~\ref{chap:a4}). Praktická časť sa zameriava na vozidlo, ktoré má tri rozhrania: 802.11p, priame 5G (NR-V2X) a mobilnú sieť LTE. Prvé dve slúžia na komunikáciu s okolitými vozidlami a cestnými jednotkami, mobilná sieť na spojenie s infraštruktúrou.
+
+V analýze sme predpokladali, že vhodným vstupom pre rozhodovanie bude hustota siete (kapitola~\ref{chap:a8}). Prvé pokusy v simulácii (časť~\ref{sec:p6.1}) však ukázali, že hustota ani obsadenosť kanála s kvalitou doručenia súvisia len nepriamo. V meste sa správy strácajú hlavne kvôli budovám a rušeniu na konkrétnom mieste, nie kvôli počtu vozidiel v okolí. Preto sa praktická časť zamerala na výber technológie podľa toho, ako dobre technológia v danej chvíli naozaj doručuje.
+
+Ak chce vozidlo, aby jeho susedia dostávali jeho správy, má rozhodovať podľa toho, ako dobre sa správy k susedom naozaj dostávajú. Komunikácia v pásme 5,9 GHz je približne symetrická. Vozidlo preto môže z poradových čísel správ, ktoré samo prijíma od susedov, odhadnúť, aký podiel správ by daná technológia doručila načas aj jeho susedom. Na tomto meraní je postavený navrhovaný výber podľa nameranej kvality, ktorý v ďalšom texte označujeme písmenom Q.

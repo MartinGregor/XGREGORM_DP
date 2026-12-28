@@ -1,0 +1,75 @@
+% xgregorm: prelimináriá podľa vzoru FIIT – zadanie, čestné prehlásenie, poďakovanie, anotácie
+% ---------- Zadanie (PDF schválené garantom, vygenerované z AIS) ----------
+\newpage
+\IfFileExists{assets/PDFs/zadanie.pdf}{%
+  \includepdf[pages=-,pagecommand={\thispagestyle{empty}}]{assets/PDFs/zadanie.pdf}%
+}{%
+  \thispagestyle{empty}
+  \vspace*{\fill}
+  \begin{center}
+  \fbox{\parbox{0.8\textwidth}{\centering\large
+  Sem patrí zadanie diplomovej práce schválené garantom študijného programu, vygenerované z AIS.\\[1ex]
+  \normalsize Uložte ho ako \texttt{assets/PDFs/zadanie.pdf}, pri preklade sa vloží automaticky.}}
+  \end{center}
+  \vspace*{\fill}
+}
+\newpage\thispagestyle{empty}\mbox{}
+
+% ---------- Čestné prehlásenie ----------
+\newpage\thispagestyle{empty}
+\vspace*{\fill}
+\noindent Čestne vyhlasujem, že som túto prácu vypracoval samostatne, na základe konzultácií
+a s použitím uvedenej literatúry.
+
+\vspace{2cm}
+\noindent V Bratislave, \mojDatum \hfill \makebox[5cm]{\dotfill}\\
+\hspace*{\fill}\makebox[5cm]{\myName}
+\vspace{3cm}
+\newpage\thispagestyle{empty}\mbox{}
+
+% ---------- Poďakovanie (nepovinné) ----------
+\newpage\thispagestyle{empty}
+\input{preamble/acknowledgements}
+\newpage\thispagestyle{empty}\mbox{}
+
+% ---------- Anotácia ----------
+\newpage\thispagestyle{empty}
+\section*{Anotácia}
+\noindent Slovenská technická univerzita v Bratislave\\
+FAKULTA INFORMATIKY A INFORMAČNÝCH TECHNOLÓGIÍ
+
+\medskip
+\noindent\begin{tabular}{@{}p{4.4cm}p{8.6cm}@{}}
+Študijný program: & \mojProgram \\
+Autor: & \myName \\
+Diplomová práca: & \mojaTema \\
+Vedúci diplomovej práce: & \mySupervisor \\
+\end{tabular}
+
+\noindent\mojDatum
+
+\medskip
+\input{preamble/anotacia_sk}
+\newpage\thispagestyle{empty}\mbox{}
+
+% ---------- Annotation ----------
+\newpage\thispagestyle{empty}
+\section*{Annotation}
+\noindent Slovak University of Technology Bratislava\\
+FACULTY OF INFORMATICS AND INFORMATION TECHNOLOGIES
+
+\medskip
+\noindent\begin{tabular}{@{}p{4.4cm}p{8.6cm}@{}}
+Degree course: & \myStudyProgram \\
+Author: & \myName \\
+Master's thesis: & \myTitle \\
+Supervisor: & \mySupervisor \\
+\end{tabular}
+
+\noindent\myDate
+
+\medskip
+\begin{otherlanguage}{english}
+\input{preamble/anotacia_en}
+\end{otherlanguage}
+\newpage\thispagestyle{empty}\mbox{}

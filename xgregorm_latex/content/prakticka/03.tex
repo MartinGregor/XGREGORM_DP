@@ -31,6 +31,7 @@ Mechanizmy výberu sa hodnotia hlavne voči stavu bez akejkoľvek reaktívnej lo
 \item FW: všetky vozidlá posielajú len cez 802.11p,
 \item FN: len cez NR-V2X,
 \item MIX: každé vozidlo si na začiatku náhodne zvolí jednu z dvoch priamych technológií (50/50) a nemení ju,
+\item MIXP: ako MIX, ale so skúšobnými kópiami CAM druhou technológiou v rovnakej frekvencii ako Q (0,5 Hz). Rozdiel voči MIXP je zisk samotného výberu, nie zisk z kópií,
 \item ALL: každá CAM ide všetkými technológiami naraz (redundancia bez rozhodovania).
 \end{itemize}
 
@@ -43,6 +44,7 @@ Hlavná metrika je skutočné PRR CAM medzi vozidlami do vzdialenosti 100 m. Pre
 Vedľajšie metriky:
 
 \begin{itemize}
+\item PRR bez skúšok: pri skúške sa započíta len kópia hlavnou technológiou,
 \item doručenie CPM a SPATEM (podiel očakávaných príjemcov, ktorí kópiu dostali),
 \item uplink do cestnej jednotky (podiel CAM vozidiel do 100 m od RSU, ktoré RSU prijala),
 \item vek informácie, ktorú má RSU o vozidlách,
@@ -58,5 +60,5 @@ Cena: počet prepnutí hlavnej technológie na vozidlo za minútu, skúšky na v
 
 Každá konfigurácia sa spúšťa s viacerými náhodnými semienkami (seedmi). Seed určuje náhodné procesy v ns-3 aj v SUMO. Pre daný seed majú všetky politiky rovnakú premávku, rovnaké rozmiestnenie vozidiel a rovnaké realizácie náhody, ktorá od politiky nezávisí. Porovnanie je preto párové. Pre každý seed sa vypočíta rozdiel metriky medzi dvoma politikami a z rozdielov sa určí priemer a 95 \% interval spoľahlivosti podľa Studentovho t-rozdelenia. Podiel dosiahnuteľného zisku sa určuje bootstrapom \cite{efron1979bootstrap}.
 
-Seedy sú rozdelené na ladiace (101–103) a vyhodnocovacie (1–10 pre scenáre so zónami, 201–205 pre mesto bez zón). Parametre metód sa nastavovali len na ladiacich seedoch a pred vyhodnocovacími behmi sa zmrazili. Definícia každej série (konfigurácie, seedy, kritérium) bola zapísaná pred jej spustením. Výsledky, ktoré kritérium nesplnili, sa uvádzajú tiež.
+Seedy sú rozdelené na ladiace a vyhodnocovacie. Parametre metód sa nastavovali len na ladiacich seedoch a pred vyhodnocovacími behmi sa zmrazili. Definícia každej série (konfigurácie, počet behov, kritérium) bola zapísaná pred jej spustením. Mesto sa vyhodnocuje na 5 až 10 behoch na konfiguráciu, scenáre Bologna a mapa 5 $\times$ 5 na 3 behoch, 1000 vozidiel na jednom. Výsledky, ktoré kritérium nesplnili, sa uvádzajú tiež.
 
