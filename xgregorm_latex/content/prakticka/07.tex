@@ -76,7 +76,7 @@ Mapa & Vozidlá & PRR výber / MIXP & PRR & CPM & Uplink & SPATEM \\ \hline
 \end{tabularx}
 \end{table}
 
-Pri 210 vozidlách a pri 500 vozidlách na väčšej mape výber nepomáha. Od 245 vozidiel na mape 3 $\times$ 3 a od 750 vozidiel na mape 5 $\times$ 5, keď sú priame kanály preťažené, je zisk preukázateľný a pri 245 a 280 vozidlách zlepšuje všetky štyri metriky. Ak sa nezapočítajú skúšky ani kópie, zisk je ešte väčší: pri 245 vozidlách +0,04 až +0,09, pri 280 vozidlách okolo +0,10, pri 750 a 1000 vozidlách +0,06 až +0,07. Pevné rozdelenie nemôže reagovať na to, ktorá technológia je v danom mieste a čase preťaženejšia, kým výber záťaž presúva podľa nameraného doručenia, a to s malým počtom prepnutí (pri hustej premávke 0,3 až 0,5 na vozidlo za minútu). Pri 140 vozidlách prináša zisk QTR15 hlavne kópia do málo vyťaženého kanála, pri 210 vozidlách je kanál pre kópiu už často nad prahom, ale ešte nie preťažený. Na mape 5 $\times$ 5 má QFT o 0,016 až 0,033 horšie SPATEM, pretože presúva časť CAM na 802.11p, kadiaľ idú aj SPATEM cestných jednotiek. Samotné Q je pri 750 vozidlách lepšie než MIXP vo všetkých štyroch metrikách.
+Pri 210 vozidlách a pri 500 vozidlách na väčšej mape výber nepomáha. Od 245 vozidiel na mape 3 $\times$ 3 a od 750 vozidiel na mape 5 $\times$ 5, keď sú priame kanály preťažené, je zisk preukázateľný a pri 245 a 280 vozidlách zlepšuje všetky štyri metriky. Ak sa nezapočítajú skúšky ani kópie, zisk je ešte väčší: pri 245 vozidlách +0,04 až +0,09, pri 280 vozidlách okolo +0,10, pri 750 a 1000 vozidlách +0,06 až +0,07. Pevné rozdelenie nemôže reagovať na to, ktorá technológia je v danom mieste a čase preťaženejšia, kým výber záťaž presúva podľa nameraného doručenia, a to s malým počtom prepnutí (pri hustej premávke 0,3 až 0,5 na vozidlo za minútu). Pri 140 vozidlách prináša zisk QTR15 hlavne kópia do málo vyťaženého kanála, pri 210 vozidlách pravdepodobne už chýba voľný kanál pre kópiu, ale kanály ešte nie sú preťažené natoľko, aby rozhodoval výber (príčina nebola samostatne overená). Na mape 5 $\times$ 5 má QFT o 0,016 až 0,033 horšie SPATEM, pretože presúva časť CAM na 802.11p, kadiaľ idú aj SPATEM cestných jednotiek. Samotné Q je pri 750 vozidlách lepšie než MIXP vo všetkých štyroch metrikách.
 
 Pri 1000 vozidlách sú preťažené oba priame kanály (SL-CBR NR $\geq$ 0,3 v 69 \% času) a doručenie klesá na 0,6 až 0,7. Beh si vyžiadal zjednodušenie modelu NR (výpočet kanála len pre dvojice s útlmom do 120 dB, bez rýchlych únikov NR). Overenie na 140 vozidlách ukázalo, že zjednodušenia zvýšia absolútne PRR asi o 0,01, rozdiel politík však zachovajú.
 
@@ -131,7 +131,7 @@ O3 & 0,790 & 0,772 & 0,840 & 0,869 & 0,870 \\ \hline
 \end{tabularx}
 \end{table}
 
-Tesne po zmene Q dočasne klesne na 0,725 a do 15 s sa vráti nad úroveň pred zmenou. PM klesne až na úroveň MIX, pretože mapa posiela vozidlá na technológiu, ktorá bola dobrá pred zmenou. Q pritom prepína s mediánom 4 s po vstupe do zóny a v zóne strávi na postihnutej technológii 15 až 19 \% času. Toto oneskorenie reakcie rieši rozšírenie QF.
+Tesne po zmene Q dočasne klesne na 0,725 a do 15 s sa vráti nad úroveň pred zmenou. PM klesne až na úroveň MIX, pretože mapa posiela vozidlá na technológiu, ktorá bola dobrá pred zmenou. Q pritom prepína s mediánom 4 s po vstupe do zóny a v zóne strávi na postihnutej technológii 15 až 19 \% času. Mapa PM síce prepína pred vstupom do zóny častejšie (asi tretina prepnutí oproti asi 15 \% pri Q), pri zmenách v čase však na postihnutej technológii strávi viac času. Oneskorenie reakcie Q rieši rozšírenie QF.
 
 \section{Rozšírenia metódy}\label{sec:p7.4}
 
@@ -154,7 +154,7 @@ Rýchla reakcia (QF) je v zónach preukázateľne lepšia než Q vo všetkých m
 
 CPM podľa kvality (QT) zlepší v meste bez zón PRR o +0,018 a CPM o +0,012 oproti Q, v zónach CPM o +0,03 bez zmeny PRR. Je to bezpečné rozšírenie, ktoré odstraňuje slabinu Q pri CPM.
 
-Predikcia s kontrolou čerstvosti (PX) je pri stálych zónach preukázateľne lepšia než Q (PRR +0,009, CPM +0,013, uplink +0,010) a pri zmenách v čase na rozdiel od PM neškodí (C a D bez preukázaného rozdielu, oproti PM +0,018 až +0,030). Prínos je malý, čo zodpovedá malej hornej hranici výhľadu. QF je oproti PX lepšie vo všetkých scenároch so zónami (+0,007 až +0,017), rýchla reakcia teda prináša viac než predikcia.
+Predikcia s kontrolou čerstvosti (PX) je pri stálych zónach preukázateľne lepšia než Q (PRR +0,009, CPM +0,013, uplink +0,010) a pri zmenách v čase na rozdiel od PM neškodí (C a D bez preukázaného rozdielu, oproti PM +0,018 až +0,030). Bez zón je rozdiel PX a Q nulový ($-$0,001, n. s.). Prínos je malý, čo zodpovedá malej hornej hranici výhľadu. QF je oproti PX lepšie vo všetkých scenároch so zónami (+0,007 až +0,017), rýchla reakcia teda prináša viac než predikcia.
 
 Kombinácie. QFT (Q + QF + CPM-Q) zlepší CPM vo všetkých scenároch a v zónach C a D drží PRR ako QF, v meste bez zón je však PRR o 0,007 nižšie než pri QT. Rozšírenia sa teda nesčítajú. DCC offload (správa čakajúca na DCC 802.11p dlhšie než 20 ms ide cez NR) v meste bez zón výrazne zlepšil CPM, v zónach však škodí (C $-$0,06 až $-$0,08 PRR), pretože pošle správu cez NR bez ohľadu na nameranú kvalitu NR. Preto nie je súčasťou odporúčanej konfigurácie.
 
@@ -230,7 +230,7 @@ KH & 0,677 / 0,698 & 99,5 \% & 0,664 & 0,841 & 4,7 \% \\ \hline
 \end{tabularx}
 \end{table}
 
-Q zdvihne najmä najhoršie vozidlá: podiel vozidiel pod 0,9 klesne voči MIX z 54 na 31 \%. V križovatke má vozidlo čerstvú informáciu o vozidle na kolmom ramene v 95,7 \% času (MIX 92,2 \%) a dvojíc, ktoré o sebe nevedia vôbec, je asi štvrtina. V zónach je efekt výraznejší: 10. percentil PRR po vozidlách stúpne voči MIX o 0,16 až 0,20 a čerstvá informácia v križovatke o 0,08 až 0,12.
+Q zdvihne najmä najhoršie vozidlá: podiel vozidiel pod 0,9 klesne voči MIX z 54 na 31 \%. V križovatke má vozidlo čerstvú informáciu o vozidle na kolmom ramene v 95,7 \% času (MIX 92,2 \%) a dvojíc, ktoré o sebe nevedia vôbec, je 0,8 \% oproti 3,0 \% pri MIX. V zónach je efekt výraznejší: 10. percentil PRR po vozidlách stúpne voči MIX o 0,16 až 0,20 a čerstvá informácia v križovatke o 0,08 až 0,12.
 
 \section{Zmes výbavy a jednoduché pravidlá bez merania}\label{sec:p7.11}
 

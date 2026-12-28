@@ -79,7 +79,7 @@ Vozidlo má hlavnú technológiu, ktorou posiela CAM. Raz za sekundu vyhodnotí 
 g = \hat{R}_{\text{druhá}} - \hat{R}_{\text{hlavná}} .
 \]
 
-Ak $g \ge m$ (rezerva $m = 0{,}05$) a druhá technológia nie je zahltená (obsadenosť pod 0,3, teda stav Relaxed podľa DCC), vozidlo na ňu prejde s pravdepodobnosťou $\min(1, g / 0{,}4)$. Obsadenosť 802.11p je CBR merané podľa TS 102 687. Obsadenosť NR je SL-CBR, ktoré 5G-LENA nepočíta, preto sa odhaduje z dekódovaných riadiacich kanálov PSCCH ako podiel obsadených podkanálov a slotov za 100 ms. Ide o dolný odhad, pretože nedekódované prenosy v ňom chýbajú (kapitola~\ref{sec:p8.3}).
+Ak $g > m$ (rezerva $m = 0{,}05$) a druhá technológia nie je zahltená (obsadenosť pod 0,3, teda stav Relaxed podľa DCC), vozidlo na ňu prejde s pravdepodobnosťou $\min(1, g / 0{,}4)$. Obsadenosť 802.11p je CBR merané podľa TS 102 687. Obsadenosť NR je SL-CBR, ktoré 5G-LENA nepočíta, preto sa odhaduje z dekódovaných riadiacich kanálov PSCCH ako podiel obsadených podkanálov a slotov za 100 ms. Ide o dolný odhad, pretože nedekódované prenosy v ňom chýbajú (kapitola~\ref{sec:p8.3}).
 
 Pravdepodobnostné prepnutie má zabrániť hromadnému správaniu. Ak všetky vozidlá v oblasti zmerajú, že NR je lepšie, a naraz naň prejdú, NR sa zahltí, zhorší sa a všetky sa vrátia späť. Systém by tak kmital. Pri náhodnom prepnutí s pravdepodobnosťou úmernou zisku sa v jednom kroku presunie len časť vozidiel. Zvyšné vidia účinok presunu v ďalšom meraní a podľa neho sa rozhodnú. Takéto hromadné prepínanie bolo v práci pozorované pri pravidle podľa záťaže LTE (kapitola~\ref{sec:p6.1}), kde všetky vozidlá vypli zálohu naraz. Rezerva $m$ a jednosekundová perióda tvoria hysteréziu, ktorá bráni prepínaniu pri šume odhadu.
 
