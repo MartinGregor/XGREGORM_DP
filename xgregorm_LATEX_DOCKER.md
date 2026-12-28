@@ -30,6 +30,8 @@ bash xgregorm_latex_tools/xgregorm_overleaf_docker.sh stop    # zastaviť
 Účet správcu a heslo: `~/overleaf/xgregorm_overleaf_prihlasenie.txt` (mimo gitu). Projekt „Diplomova praca v5“ je nahratý
 a v Overleafe sa preloží bez chýb (175 strán). Zmeny urobené v Overleafe sa do `xgregorm_latex/` nedostanú samé:
 Menu → Download → Source (ZIP) a rozbaliť do `xgregorm_latex/`.
+Zapnuté zdieľanie odkazom (`OVERLEAF_ALLOW_ANONYMOUS_READ_AND_WRITE_SHARING`): projekt sa otvorí bez prihlásenia
+odkazom zo súboru s prihlasovacími údajmi (Share → Link sharing).
 
 ## Inštalácia Overleafu (Overleaf Toolkit, Community Edition 6.1.2)
 
