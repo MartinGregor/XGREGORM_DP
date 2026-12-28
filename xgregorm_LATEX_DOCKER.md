@@ -14,6 +14,23 @@
 skratiek `content/skratky.tex`; praktická časť `content/prakticka/00..09.tex`, jej zdroje `bib/prakticka.bib`,
 analýza `content/1_..8_*.tex`, jej zdroje `bib/refs.bib` a `appendices/*.bib`.
 
+## Overleaf na tomto počítači (nainštalované 2026-12-28, bez Toolkitu)
+
+Integrácia WSL v Docker Desktop tu nie je zapnutá, preto Overleaf beží ako tri samostatné kontajnery cez `docker.exe`
+(Toolkit by potreboval príkaz `docker` vo WSL a priečinky z WSL ako zväzky):
+`sharelatex` (obraz `sharelatex/sharelatex:6.1.2-with-texlive` = 6.1.2 + doinštalované kolekcie TeX Live 2025 ako vyššie),
+`olmongo` (**MongoDB 8.0** – Overleaf 6.1.2 so 6.0 odmietne štart, replica set `overleaf`), `olredis` (6.2); sieť `olnet`,
+dáta v zväzkoch Dockeru `ol_data`, `ol_mongo`, `ol_redis`.
+
+```bash
+bash xgregorm_latex_tools/xgregorm_overleaf_docker.sh up      # spustiť (Docker Desktop musí bežať), potom http://localhost:8080
+bash xgregorm_latex_tools/xgregorm_overleaf_docker.sh stop    # zastaviť
+```
+
+Účet správcu a heslo: `~/overleaf/xgregorm_overleaf_prihlasenie.txt` (mimo gitu). Projekt „Diplomova praca v5“ je nahratý
+a v Overleafe sa preloží bez chýb (175 strán). Zmeny urobené v Overleafe sa do `xgregorm_latex/` nedostanú samé:
+Menu → Download → Source (ZIP) a rozbaliť do `xgregorm_latex/`.
+
 ## Inštalácia Overleafu (Overleaf Toolkit, Community Edition 6.1.2)
 
 Predpoklad: Docker Desktop vo Windows s integráciou WSL (Settings → Resources → WSL integration → Ubuntu),
