@@ -1,0 +1,45 @@
+Scenario: src/automotive/examples/xgregorm_AMIXP_s1/
+  map          : city center, 9 intersections, blocks 171-286 m, 3 lanes per direction, ring road 200 m out (3 lanes, 50 km/h)
+  traffic light: 9 (4-arm intersections only), green 30 s, yellow 3 s
+  gates        : priority (city to bypass connection)
+  traffic      : 140 vehicles (14 ambulances), 120 loops, all start at t=0
+  RSU          : 9
+  buildings    : 357 boxes in the city blocks (--channel urban)
+  preview      : sumo-gui -c src/automotive/examples/xgregorm_AMIXP_s1/xgregorm_map.sumo.cfg
+
+>>> xgregorm-hybrid
+
+XGREGORM-BUILDINGS,357
+XGREGORM-COEX,W_MHZ:5900/10,NR_MHZ:5885/20,OVERLAP_MHZ:0,ACLR_DB:30,CCA_ED_DBM:-65
+Sumo: wait for socket: 1s
+Loading configuration ... done.
+***Starting server on port 3402 ***
+Loading net-file from 'src/automotive/examples/xgregorm_AMIXP_s1/xgregorm_map.net.xml' ... done (12ms).
+Loading additional-files from 'src/automotive/examples/xgregorm_AMIXP_s1/stations.xml' ... done (0ms).
+Loading additional-files from 'src/automotive/examples/xgregorm_AMIXP_s1/xgregorm_buildings.poly.xml' ... done (1ms).
+Loading done.
+Simulation version 1.18.0 started with time: 0.00.
+  LIVE  time | veh | CONNECTED to infrastructure:   | main technology (sum 100 %):     | as backup:      | load mean (max): 802.11p CBR    NR SL-CBR (est.)  LTE UL PRB
+             |     | 802.11p    NR      LTE         | 802.11p   NR     LTE    none    |  NR     LTE     |
+  LIVE     1 s | 140 |   2.1 %   0.0 % 100.0 %       |  50.0 %  50.0 %   0.0 %   0.0 % |   0.0 %   7.9 % |      2.35 % (10.14)   0.00 % ( 0.00)   5.24 % (16.94)
+  LIVE     2 s | 140 |   0.0 %   0.0 % 100.0 %       |  50.0 %  50.0 %   0.0 %   0.0 % |   0.0 %   5.7 % |      3.36 % (14.80)   0.00 % ( 0.00)  39.12 % (56.70)
+  LIVE     3 s | 140 |   0.0 %   0.0 % 100.0 %       |  50.0 %  50.0 %   0.0 %   0.0 % |   0.0 %   4.3 % |      4.77 % (18.62)  30.94 % (50.12)  58.18 % (64.62)
+  LIVE     4 s | 140 |   0.0 %   0.0 % 100.0 %       |  50.0 %  50.0 %   0.0 %   0.0 % |   0.0 %   4.3 % |      5.77 % (17.03)  31.83 % (43.38)  51.16 % (63.00)
+  LIVE     5 s | 140 |   0.0 %   0.0 %  99.3 %       |  50.0 %  50.0 %   0.0 %   0.0 % |   0.0 %   2.9 % |      6.56 % (17.15)  34.21 % (41.75)  36.86 % (43.44)
+  LIVE     6 s | 140 |   0.0 %   0.0 % 100.0 %       |  50.0 %  50.0 %   0.0 %   0.0 % |   0.0 %   7.9 % |      7.34 % (22.19)  36.22 % (40.25)  29.32 % (39.24)
+  LIVE     7 s | 140 |   0.0 %   0.0 % 100.0 %       |  50.0 %  50.0 %   0.0 %   0.0 % |   0.0 %   8.6 % |      7.73 % (20.85)  36.65 % (40.25)  33.05 % (39.36)
+  LIVE     8 s | 140 |   0.0 %   0.0 %  99.3 %       |  50.0 %  50.0 %   0.0 %   0.0 % |   0.0 %  10.0 % |      8.17 % (18.73)  40.25 % (45.88)  38.16 % (41.52)
+  LIVE     9 s | 140 |   0.0 %   0.0 % 100.0 %       |  50.0 %  50.0 %   0.0 %   0.0 % |   0.0 %  14.3 % |      8.31 % (17.99)  38.55 % (42.12)  43.34 % (51.54)
+  LIVE    10 s | 140 |   0.0 %   0.0 % 100.0 %       |  50.0 %  50.0 %   0.0 %   0.0 % |   0.0 %  15.7 % |      8.66 % (19.34)  38.21 % (45.12)  49.84 % (56.04)
+  LIVE    11 s | 140 |   0.0 %   0.0 % 100.0 %       |  50.0 %  50.0 %   0.0 %   0.0 % |   0.0 %  17.1 % |      8.78 % (18.34)  37.55 % (42.00)  53.96 % (57.12)
+  LIVE    12 s | 140 |   0.0 %   0.0 % 100.0 %       |  50.0 %  50.0 %   0.0 %   0.0 % |   0.0 %  20.0 % |      9.09 % (21.05)  37.74 % (41.00)  55.06 % (60.72)
+  LIVE    13 s | 140 |   0.0 %   0.0 %  99.3 %       |  50.0 %  50.0 %   0.0 %   0.0 % |   0.0 %  18.6 % |      9.53 % (19.86)  36.90 % (40.38)  61.11 % (66.30)
+  LIVE    14 s | 140 |   0.0 %   0.0 % 100.0 %       |  50.0 %  50.0 %   0.0 %   0.0 % |   0.0 %  17.9 % |     10.22 % (21.66)  38.14 % (41.38)  59.04 % (66.24)
+  LIVE    15 s | 140 |   0.0 %   0.0 % 100.0 %       |  50.0 %  50.0 %   0.0 %   0.0 % |   0.0 %  20.0 % |     10.05 % (21.41)  38.23 % (41.25)  62.47 % (69.12)
+  LIVE    16 s | 140 |   0.0 %   0.0 % 100.0 %       |  50.0 %  50.0 %   0.0 %   0.0 % |   0.0 %  18.6 % |      9.96 % (19.56)  37.45 % (42.25)  59.50 % (65.58)
+  LIVE    17 s | 140 |   0.0 %   0.0 % 100.0 %       |  50.0 %  50.0 %   0.0 %   0.0 % |   0.0 %  17.1 % |      9.66 % (20.58)  35.71 % (39.38)  65.08 % (69.66)
+  LIVE    18 s | 140 |   0.0 %   0.0 %  99.3 %       |  50.0 %  50.0 %   0.0 %   0.0 % |   0.0 %  16.4 % |     10.09 % (22.01)  37.93 % (42.12)  59.81 % (63.96)
+  LIVE    19 s | 140 |   0.0 %   0.0 % 100.0 %       |  50.0 %  50.0 %   0.0 %   0.0 % |   0.0 %  14.3 % |      9.63 % (20.60)  37.51 % (42.62)  54.20 % (57.96)
+  LIVE    20 s | 140 |   0.0 %   0.0 % 100.0 %       |  50.0 %  50.0 %   0.0 %   0.0 % |   0.0 %  14.3 % |      9.78 % (22.22)  37.25 % (41.00)  55.75 % (59.40)
+  LIVE    21 s | 140 |   0.0 %   0.0 % 100.0 %       |  50.0 %  50.0 %   0.0 %   0.0 % |   0.0 %  11.4 % |      9.22 % (18.99)  37.52 % (41.75)  52.25 % (61.74)
+  LIVE    22 s | 140 |   0.0 %   0.0 % 100.0 %       |  50.0 %  50.0 %   0.0 %   0.0 % |   0.0 %  12.1 % |      9.62 % (20.80)  37.65 % (44.62)  46.22 % (54.42)

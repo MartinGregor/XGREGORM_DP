@@ -1,0 +1,83 @@
+Scenario: src/automotive/examples/xgregorm_N500QFT_s3/
+  map          : city center, 25 intersections, blocks 165-307 m, 3 lanes per direction, ring road 200 m out (3 lanes, 50 km/h)
+  traffic light: 25 (4-arm intersections only), green 30 s, yellow 3 s
+  gates        : priority (city to bypass connection)
+  traffic      : 500 vehicles (50 ambulances), 360 loops, all start at t=0
+  RSU          : 25
+  buildings    : 543 boxes in the city blocks (--channel urban)
+  preview      : sumo-gui -c src/automotive/examples/xgregorm_N500QFT_s3/xgregorm_map.sumo.cfg
+
+>>> xgregorm-hybrid
+
+XGREGORM-BUILDINGS,543
+XGREGORM-COEX,W_MHZ:5900/10,NR_MHZ:5885/20,OVERLAP_MHZ:0,ACLR_DB:30,CCA_ED_DBM:-65
+Sumo: wait for socket: 1s
+Loading configuration ... done.
+***Starting server on port 3401 ***
+Loading net-file from 'src/automotive/examples/xgregorm_N500QFT_s3/xgregorm_map.net.xml' ... done (17ms).
+Loading additional-files from 'src/automotive/examples/xgregorm_N500QFT_s3/stations.xml' ... done (0ms).
+Loading additional-files from 'src/automotive/examples/xgregorm_N500QFT_s3/xgregorm_buildings.poly.xml' ... done (1ms).
+Loading done.
+Simulation version 1.18.0 started with time: 0.00.
+  LIVE  time | veh | CONNECTED to infrastructure:   | main technology (sum 100 %):     | as backup:      | load mean (max): 802.11p CBR    NR SL-CBR (est.)  LTE UL PRB
+             |     | 802.11p    NR      LTE         | 802.11p   NR     LTE    none    |  NR     LTE     |
+  LIVE     1 s | 500 |   8.6 %   0.0 % 100.0 %       |  46.6 %  53.4 %   0.0 %   0.0 % |   0.0 %  11.8 % |      8.06 % (70.38)   0.00 % ( 0.00)   1.69 % (10.00)
+  LIVE     2 s | 500 |   0.0 %   0.0 % 100.0 %       |  46.6 %  53.4 %   0.0 %   0.0 % |   0.0 %  11.8 % |     11.12 % (68.52)   0.00 % ( 0.00)   8.68 % (39.08)
+  LIVE     3 s | 500 |   0.0 %   0.0 % 100.0 %       |  55.2 %  44.8 %   0.0 %   0.0 % |   0.0 %   9.8 % |     15.08 % (62.57)   9.69 % (29.50)  11.57 % (53.52)
+  LIVE     4 s | 500 |   0.0 %   0.0 % 100.0 %       |  66.4 %  33.6 %   0.0 %   0.0 % |   0.0 %   9.4 % |     16.10 % (52.86)  12.49 % (35.88)  14.12 % (41.56)
+  LIVE     5 s | 500 |   0.0 %   0.0 % 100.0 %       |  68.6 %  31.4 %   0.0 %   0.0 % |   0.0 %   7.6 % |     17.65 % (61.99)  15.03 % (42.75)  13.66 % (50.56)
+  LIVE     6 s | 500 |   0.0 %   0.0 % 100.0 %       |  65.6 %  34.4 %   0.0 %   0.0 % |   0.0 %   8.2 % |     17.93 % (53.86)  19.49 % (47.25)  12.03 % (33.04)
+  LIVE     7 s | 500 |   0.0 %   0.0 % 100.0 %       |  64.4 %  35.6 %   0.0 %   0.0 % |   0.0 %   9.6 % |     18.30 % (48.51)  21.22 % (50.25)  13.15 % (52.78)
+  LIVE     8 s | 500 |   0.0 %   0.0 % 100.0 %       |  62.8 %  37.2 %   0.0 %   0.0 % |   0.0 %  10.0 % |     18.68 % (50.62)  23.77 % (56.00)  10.91 % (44.92)
+  LIVE     9 s | 500 |   0.0 %   0.0 % 100.0 %       |  63.0 %  37.0 %   0.0 %   0.0 % |   0.0 %  10.6 % |     18.82 % (49.67)  25.44 % (60.88)  11.45 % (45.34)
+  LIVE    10 s | 500 |   0.0 %   0.0 % 100.0 %       |  63.6 %  36.4 %   0.0 %   0.0 % |   0.0 %  11.4 % |     19.28 % (47.55)  26.46 % (64.38)  10.72 % (39.24)
+  LIVE    11 s | 500 |   0.0 %   0.0 % 100.0 %       |  62.4 %  37.6 %   0.0 %   0.0 % |   0.0 %  11.6 % |     19.91 % (51.83)  25.97 % (58.88)  10.59 % (45.16)
+  LIVE    12 s | 500 |   0.0 %   0.0 % 100.0 %       |  61.8 %  38.2 %   0.0 %   0.0 % |   0.0 %  12.2 % |     19.90 % (57.03)  29.06 % (58.75)  11.45 % (39.98)
+  LIVE    13 s | 500 |   0.0 %   0.0 % 100.0 %       |  59.6 %  40.4 %   0.0 %   0.0 % |   0.0 %  11.8 % |     20.38 % (51.42)  29.41 % (63.62)  14.65 % (61.32)
+  LIVE    14 s | 500 |   0.0 %   0.0 % 100.0 %       |  58.0 %  42.0 %   0.0 %   0.0 % |   0.0 %  13.0 % |     20.86 % (56.02)  30.52 % (70.75)   9.07 % (30.42)
+  LIVE    15 s | 500 |   0.0 %   0.0 % 100.0 %       |  57.6 %  42.4 %   0.0 %   0.0 % |   0.0 %  12.8 % |     21.15 % (52.77)  31.54 % (71.38)  10.03 % (46.80)
+  LIVE    16 s | 500 |   0.0 %   0.0 % 100.0 %       |  54.6 %  45.4 %   0.0 %   0.0 % |   0.0 %  14.4 % |     21.13 % (53.78)  33.69 % (70.50)  12.17 % (64.96)
+  LIVE    17 s | 500 |   0.0 %   0.0 % 100.0 %       |  54.2 %  45.8 %   0.0 %   0.0 % |   0.0 %  13.6 % |     21.36 % (54.78)  30.65 % (65.00)  13.46 % (52.80)
+  LIVE    18 s | 500 |   0.0 %   0.0 % 100.0 %       |  53.8 %  46.2 %   0.0 %   0.0 % |   0.0 %  14.2 % |     20.86 % (53.32)  34.42 % (75.62)  12.75 % (54.02)
+  LIVE    19 s | 500 |   0.0 %   0.0 % 100.0 %       |  60.0 %  40.0 %   0.0 %   0.0 % |   0.0 %  12.4 % |     22.00 % (51.41)  30.15 % (74.38)  12.51 % (33.46)
+  LIVE    20 s | 500 |   0.0 %   0.0 % 100.0 %       |  61.4 %  38.6 %   0.0 %   0.0 % |   0.0 %  12.4 % |     22.04 % (55.77)  32.11 % (71.00)   9.84 % (35.28)
+  LIVE    21 s | 500 |   0.0 %   0.0 % 100.0 %       |  60.6 %  39.4 %   0.0 %   0.0 % |   0.0 %  11.4 % |     21.78 % (55.24)  32.69 % (69.88)  11.08 % (40.84)
+  LIVE    22 s | 500 |   0.0 %   0.0 % 100.0 %       |  59.4 %  40.6 %   0.0 %   0.0 % |   0.0 %  11.4 % |     21.93 % (53.65)  34.25 % (72.12)  11.94 % (45.78)
+  LIVE    23 s | 500 |   0.0 %   0.0 % 100.0 %       |  59.2 %  40.8 %   0.0 %   0.0 % |   0.0 %  11.2 % |     21.84 % (56.13)  33.21 % (70.25)  12.92 % (35.12)
+  LIVE    24 s | 500 |   0.0 %   0.0 % 100.0 %       |  60.0 %  40.0 %   0.0 %   0.0 % |   0.0 %  10.6 % |     22.32 % (52.83)  33.81 % (77.00)  11.00 % (35.98)
+  LIVE    25 s | 500 |   0.0 %   0.0 % 100.0 %       |  58.4 %  41.6 %   0.0 %   0.0 % |   0.0 %  10.2 % |     21.48 % (52.81)  35.06 % (75.62)  11.91 % (34.20)
+  LIVE    26 s | 500 |   0.0 %   0.0 % 100.0 %       |  61.0 %  39.0 %   0.0 %   0.0 % |   0.0 %  10.0 % |     22.49 % (58.49)  32.03 % (69.12)  12.02 % (41.30)
+  LIVE    27 s | 500 |   0.0 %   0.0 % 100.0 %       |  63.6 %  36.4 %   0.0 %   0.0 % |   0.0 %  10.2 % |     22.29 % (58.63)  31.84 % (71.62)  10.20 % (29.88)
+  LIVE    28 s | 500 |   0.0 %   0.0 % 100.0 %       |  63.0 %  37.0 %   0.0 %   0.0 % |   0.0 %   9.0 % |     22.55 % (53.94)  32.49 % (74.88)   9.50 % (28.22)
+  LIVE    29 s | 500 |   0.0 %   0.0 % 100.0 %       |  63.2 %  36.8 %   0.0 %   0.0 % |   0.0 %   8.8 % |     22.42 % (56.01)  31.19 % (68.75)   9.20 % (24.86)
+  LIVE    30 s | 500 |   0.0 %   0.0 % 100.0 %       |  63.2 %  36.8 %   0.0 %   0.0 % |   0.0 %   9.8 % |     22.17 % (54.51)  33.42 % (77.88)  10.65 % (45.00)
+  LIVE    31 s | 500 |   0.0 %   0.0 % 100.0 %       |  64.0 %  36.0 %   0.0 %   0.0 % |   0.0 %   8.8 % |     21.94 % (56.21)  33.15 % (66.62)  11.68 % (36.96)
+  LIVE    32 s | 500 |   0.0 %   0.0 % 100.0 %       |  63.6 %  36.4 %   0.0 %   0.0 % |   0.0 %   7.4 % |     21.66 % (56.58)  34.97 % (71.00)  10.12 % (36.28)
+  LIVE    33 s | 500 |   0.0 %   0.0 %  99.8 %       |  63.8 %  36.2 %   0.0 %   0.0 % |   0.0 %   7.6 % |     21.76 % (57.68)  29.81 % (61.50)  11.15 % (46.40)
+  LIVE    34 s | 500 |   0.0 %   0.0 % 100.0 %       |  63.8 %  36.2 %   0.0 %   0.0 % |   0.0 %  14.4 % |     22.48 % (54.22)  31.27 % (70.75)   9.08 % (33.54)
+  LIVE    35 s | 500 |   0.0 %   0.0 % 100.0 %       |  64.6 %  35.4 %   0.0 %   0.0 % |   0.0 %  13.6 % |     22.67 % (55.50)  32.81 % (73.62)   9.58 % (51.10)
+  LIVE    36 s | 500 |   0.0 %   0.0 % 100.0 %       |  62.8 %  37.2 %   0.0 %   0.0 % |   0.0 %  13.0 % |     23.32 % (58.97)  33.71 % (79.12)  10.71 % (43.34)
+  LIVE    37 s | 500 |   0.0 %   0.0 % 100.0 %       |  63.2 %  36.8 %   0.0 %   0.0 % |   0.0 %  12.4 % |     22.96 % (59.76)  37.38 % (79.50)  12.99 % (58.52)
+  LIVE    38 s | 500 |   0.0 %   0.0 % 100.0 %       |  64.2 %  35.8 %   0.0 %   0.0 % |   0.0 %  13.8 % |     22.64 % (53.07)  40.07 % (86.50)  11.24 % (53.58)
+  LIVE    39 s | 500 |   0.0 %   0.0 % 100.0 %       |  63.2 %  36.8 %   0.0 %   0.0 % |   0.0 %  15.2 % |     22.67 % (57.55)  37.85 % (81.12)  12.53 % (32.40)
+  LIVE    40 s | 500 |   0.0 %   0.0 % 100.0 %       |  63.4 %  36.6 %   0.0 %   0.0 % |   0.0 %  13.4 % |     22.99 % (54.07)  36.82 % (79.25)  11.13 % (41.12)
+  LIVE    41 s | 500 |   0.0 %   0.0 % 100.0 %       |  65.6 %  34.4 %   0.0 %   0.0 % |   0.0 %  13.0 % |     23.51 % (52.11)  36.14 % (73.62)  10.37 % (42.00)
+  LIVE    42 s | 500 |   0.0 %   0.0 % 100.0 %       |  66.4 %  33.6 %   0.0 %   0.0 % |   0.0 %  18.4 % |     23.94 % (54.17)  36.49 % (83.50)  12.79 % (41.10)
+Command 'build/src/automotive/examples/ns3-dev-xgregorm-hybrid-optimized --sumo-folder=src/automotive/examples/xgregorm_N500QFT_s3/ --mob-trace=xgregorm_cars.rou.xml --sumo-config=src/automotive/examples/xgregorm_N500QFT_s3/xgregorm_map.sumo.cfg --sim-time=45 --met-sup=true --baseline=100 --sumo-updates=0.1 --sumo-gui=false --RngRun=3 --phase-time=30 --threshold=70 --tls-radius=50 --xg-relax=false --xg-relevance=250 --beacon-ms=200 --range-stats=false --channel=urban --buildings-file=src/automotive/examples/xgregorm_N500QFT_s3/xgregorm_buildings.txt --load-stats=true --color-tech=false --live-period=1 --enb=9 --enb-isd=400.0 --lte-ue-power=23 --use-80211p=true --use-lte=true --use-nr=true --policy=adaptive --hyb-range=250 --hyb-qmin=0.9 --hyb-dwell=1.0 --load-rat=false --cbr-high=0.3 --cbr-low=0.2 --lte-high=0.6 --qos-rat=true --qos-margin=0.05 --lat-budget=0.1 --nr-max-loss=120.0 --nr-fading=false --nr-cache-ttl=1.0 --lte-bg-ue=0 --lte-bg-kbps=500 --coex=true --coex-aclr=30 --coex-wifi-ch=180 --wifi-bcast-rate=6 --clean=true --init-main=2 --probe-hz=0.5 --cell-dist=150 --wifi-rx-min=-88.0 --cpm-q=true --q-fast=true --nr-freq=5885000000.0 --nr-bw=20.0 --phone-share=0.5 --phone-kbps=20.0 --lte-bw=50 --dcc=true --nr-cr=true --fading=true --nr-noise-figure=-1 --lte-iot=-1 --warmup=25.0 --core-delay=5 --sumo-seed=3 --security=1 --spat=true --mapem-bytes=954 --cpm-share=1.0 --cpm-range=150 --tx-power=23 --summary=true --netstate-dump-file=xgregorm_tmp_N500QFT_s3/netstate.xml' died with <Signals.SIGKILL: 9>.
+Traceback (most recent call last):
+  File "/home/marti/VaN3Twin/ns-3-dev/xgregorm_gen_scenario.py", line 1452, in <module>
+    spusti(k)
+  File "/home/marti/VaN3Twin/ns-3-dev/xgregorm_gen_scenario.py", line 980, in spusti
+    suhrn(program, "".join(vystup), ma_csv, time.time() - t0, proc.returncode)
+  File "/home/marti/VaN3Twin/ns-3-dev/xgregorm_gen_scenario.py", line 1040, in suhrn
+    doprava, doprava_celkom = doprava_z_netstate(os.path.join(TMP, "netstate.xml"))
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/marti/VaN3Twin/ns-3-dev/xgregorm_gen_scenario.py", line 991, in doprava_z_netstate
+    for _, el in ET.iterparse(cesta, events=("start", "end")):
+  File "/usr/lib/python3.12/xml/etree/ElementTree.py", line 1242, in iterator
+    root = pullparser._close_and_return_root()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/xml/etree/ElementTree.py", line 1290, in _close_and_return_root
+    root = self._parser.close()
+           ^^^^^^^^^^^^^^^^^^^^
+xml.etree.ElementTree.ParseError: unclosed token: line 468590, column 16
