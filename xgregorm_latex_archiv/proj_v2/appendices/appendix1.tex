@@ -1,0 +1,39 @@
+\setcounter{figure}{0}
+\setcounter{listing}{0}
+\renewcommand{\thepage}{A-\arabic{page}}
+\setcounter{page}{1}
+
+\chapter{Plán práce na projekte \label{cha:chapter1} }
+
+\begin{refsegment}
+
+\section{Harmonogram}
+\begin{center}
+\scalebox{0.75}{
+\begin{ganttchart}[
+    time slot format=simple,
+    x unit=0.8cm,
+    y unit chart=0.8cm,
+    vgrid,
+    hgrid
+]{1}{15}
+
+\gantttitlelist{1,...,15}{1} \\
+\ganttbar{Zber literatúry a analýza zdrojov}{1}{2} \\
+\ganttbar{Vytvorenie harmonogramu a predikcia obsahu}{3}{3} \\
+\ganttbar{Autonómna doprava a ITS}{4}{5} \\
+\ganttbar{VANET siete}{6}{7} \\
+\ganttbar{Hybridné siete a výber RAT}{8}{8} \\
+\ganttbar{Prehľad existujúcich riešení}{9}{9} \\
+\ganttbar{Koncepčný návrh vlastných mechanizmov}{10}{10} \\
+\ganttbar{Analýza simulačných nástrojov}{11}{11} \\
+\ganttbar{Rozbehanie simulačného prostredia}{12}{13} \\
+\ganttbar{Záver a zapracovanie pripomienok}{14}{15} 
+
+\end{ganttchart}
+}
+\end{center}
+
+Harmonogram práce bol navrhnutý s cieľom efektívne rozvrhnúť čas počas prvej časti diplomovej práce. Jednotlivé etapy boli realizované prevažne v súlade s pôvodným plánom. Odchýlka nastala najmä pri príprave a konfigurácii simulačného prostredia, ktorých implementácia a sprevádzkovanie si vyžadovali viac času, než sa pôvodne predpokladalo.
+
+\end{refsegment}

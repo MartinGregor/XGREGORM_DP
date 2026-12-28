@@ -1,0 +1,119 @@
+CITOVANE BEZ ZAZNAMU: ['Sol13']
+ZAZNAMY NECITOVANE: 9
+NENAJDENE? | 5GEnabled | refs3.bib | 5G enabled vehicular communications and networking | 2018 | 0.34 | Introduction to 5G-Enabled VCN | 2018 | doi=10.1007/978-3-030-02176-4_1
+NENAJDENE? | AdHocNet2 | refs3.bib | Mobile ad hoc networking | 2002 | 0.56 | Ad Hoc and Sensor Networks | 2006 | doi=10.1142/6044
+NENAJDENE? | Hybrid | refs3.bib | Inter-vehicle communications-achieving safety in a distributed wireles | 2007 | 0.49 | Inter-vehicle communications: assessing information dissemination unde | 2007 | doi=10.1109/wons.2007.340471
+NENAJDENE? | Latence1 | refs4.bib | Use cases, requirements, and design considerations for 5G V2X | 2017 | 0.44 | Navigating the Road to Connectivity: Use Cases and Design Consideratio | 2024 | doi=10.36227/techrxiv.171043274.48536731/v1
+NENAJDENE? | VANET1 | refs3.bib | VANET: vehicular applications and inter-networking technologies | 2009 | 0.16 | VANET | 2009 | doi=10.1002/9780470740637
+NORMA/WEB | 3gpp_tr37885 | prakticka.bib | Study on evaluation methodology of new Vehicle-to-Everything (V2X) use | 2019 | 3rd Generation Partnership Project
+NORMA/WEB | 3gpp_tr38901 | prakticka.bib | Study on channel model for frequencies from 0.5 to 100 GHz | 2020 | 3rd Generation Partnership Project
+NORMA/WEB | 3gpp_ts22186 | prakticka.bib | Enhancement of 3GPP support for V2X scenarios; Stage 1 | 2019 | 3rd Generation Partnership Project
+NORMA/WEB | 3gpp_ts23287 | prakticka.bib | Architecture enhancements for 5G System (5GS) to support Vehicle-to-Ev | 2020 | 3rd Generation Partnership Project
+NORMA/WEB | 3gpp_ts36314 | prakticka.bib | Evolved Universal Terrestrial Radio Access (E-UTRA); Layer 2 - Measure | 2020 | 3rd Generation Partnership Project
+NORMA/WEB | 3gpp_ts38101_1 | prakticka.bib | NR; User Equipment (UE) radio transmission and reception; Part 1: Rang | 2020 | 3rd Generation Partnership Project
+NORMA/WEB | 3gpp_ts38214 | prakticka.bib | NR; Physical layer procedures for data | 2020 | 3rd Generation Partnership Project
+NORMA/WEB | 3gpp_ts38215 | prakticka.bib | NR; Physical layer measurements | 2020 | 3rd Generation Partnership Project
+NORMA/WEB | ecc_dec_20_01 | prakticka.bib | ECC Decision (20)01 on the harmonised use of the frequency band 5945-6 | 2020 | CEPT
+NORMA/WEB | etsi_en302571 | prakticka.bib | Intelligent Transport Systems (ITS); Radiocommunications equipment ope | 2017 | European Telecommunications Standards In
+NORMA/WEB | etsi_en302636_4_1 | prakticka.bib | Intelligent Transport Systems (ITS); Vehicular Communications; GeoNetw | 2020 | European Telecommunications Standards In
+NORMA/WEB | etsi_en302637_2 | prakticka.bib | Intelligent Transport Systems (ITS); Vehicular Communications; Basic S | 2019 | European Telecommunications Standards In
+NORMA/WEB | etsi_en302663 | prakticka.bib | Intelligent Transport Systems (ITS); Access layer specification for In | 2013 | European Telecommunications Standards In
+NORMA/WEB | etsi_tr103766 | prakticka.bib | Intelligent Transport Systems (ITS); Pre-standardization study on co-c | 2021 | European Telecommunications Standards In
+NORMA/WEB | etsi_ts102687 | prakticka.bib | Intelligent Transport Systems (ITS); Decentralized Congestion Control  | 2018 | European Telecommunications Standards In
+NORMA/WEB | etsi_ts103097 | prakticka.bib | Intelligent Transport Systems (ITS); Security; Security header and cer | 2021 | European Telecommunications Standards In
+NORMA/WEB | etsi_ts103301 | prakticka.bib | Intelligent Transport Systems (ITS); Vehicular Communications; Basic S | 2021 | European Telecommunications Standards In
+NORMA/WEB | etsi_ts103324 | prakticka.bib | Intelligent Transport Systems (ITS); Vehicular Communications; Basic S | 2023 | European Telecommunications Standards In
+NORMA/WEB | etsi_ts103574 | prakticka.bib | Intelligent Transport Systems (ITS); Congestion Control Mechanisms for | 2018 | European Telecommunications Standards In
+NORMA/WEB | eu_2020_1426 | prakticka.bib | Commission Implementing Decision (EU) 2020/1426 of 7 October 2020 on t | 2020 | Official Journal of the European Union, 
+NORMA/WEB | eu_2021_1067 | prakticka.bib | Commission Implementing Decision (EU) 2021/1067 on the harmonised use  | 2021 | Official Journal of the European Union, 
+OK | A1 | refs2.bib | A Systematic Review on Risk Management and Enhancing Reliability in Au | 2025 | 1.00 | A Systematic Review on Risk Management and Enhancing Reliability in Au | 2025 | doi=10.3390/machines13080646
+OK | A2 | refs2.bib | Cybersecurity in Autonomous Vehicles—Are We Ready for the Challenge? | 2024 | 1.00 | Cybersecurity in Autonomous Vehicles—Are We Ready for the Challenge? | 2024 | doi=10.3390/electronics13132654
+OK | A3 | refs2.bib | Risk assessment in autonomous driving: a comprehensive survey of risk  | 2025 | 1.00 | Risk assessment in autonomous driving: a comprehensive survey of risk  | 2025 | doi=10.1007/s43684-025-00112-1
+OK | A4 | refs2.bib | Connected and autonomous vehicles: A cyber-risk classification framewo | 2019 | 1.00 | Connected and autonomous vehicles: A cyber-risk classification framewo | 2019 | doi=10.1016/j.tra.2018.06.033
+OK | AdHocNet1 | refs3.bib | Mobile ad hoc networking | 2004 | 1.00 | Mobile Ad Hoc Networking | 2004 | doi=10.1002/0471656895
+OK | AdHocNet3 | refs3.bib | A review of current routing protocols for ad hoc mobile wireless netwo | 1999 | 1.00 | A review of current routing protocols for ad hoc mobile wireless netwo | 1999 | doi=10.1109/98.760423
+OK | Analyze-Perception | refs2.bib | Efficient and real-time perception: a survey on end-to-end event-based | 2025 | 1.00 | Efficient and real-time perception: a survey on end-to-end event-based | 2025 | doi=10.3389/frobt.2025.1674421
+OK | Architecture | refs2.bib | Perception, Planning, Control, and Coordination for Autonomous Vehicle | 2017 | 1.00 | Perception, Planning, Control, and Coordination for Autonomous Vehicle | 2017 | doi=10.3390/machines5010006
+OK | AutonomusDrivingUrban | refs2.bib | Autonomous driving in urban environments: Boss and the Urban Challenge | 2008 | 1.00 | Autonomous driving in urban environments: Boss and the Urban Challenge | 2008 | doi=10.1002/rob.20255
+OK | AutonomusVehicle | refs2.bib | A Survey of Autonomous Driving: Common Practices and Emerging Technolo | 2020 | 0.98 | A Survey of Autonomous Driving:
+                    <i>Common Practice | 2020 | doi=10.1109/access.2020.2983149
+OK | CBR | refs4.bib | Distributed fair transmit power adjustment for vehicular ad hoc networ | 2006 | 1.00 | Distributed Fair Transmit Power Adjustment for Vehicular Ad Hoc Networ | 2006 | doi=10.1109/sahcn.2006.288504
+OK | COOPERATIVEVEH | refs3.bib | Congestion and awareness control in cooperative vehicular systems | 2011 | 1.00 | Congestion and Awareness Control in Cooperative Vehicular Systems | 2011 | doi=10.1109/jproc.2011.2116751
+OK | CharacteristikVanet | refs3.bib | Towards characterising and classifying communication-based automotive  | 2012 | 1.00 | Towards characterising and classifying communication-based automotive  | 2012 | doi=10.1504/ijvas.2012.051267
+OK | DSRC | refs3.bib | Vehicle-to-vehicle safety messaging in DSRC | 2004 | 1.00 | Vehicle-to-vehicle safety messaging in DSRC | 2004 | doi=10.1145/1023875.1023879
+OK | Deep-Learning-Analyze | refs2.bib | Deep learning-based perception systems for autonomous driving: A compr | 2022 | 1.00 | Deep learning-based perception systems for autonomous driving: A compr | 2022 | doi=10.1016/j.neucom.2021.08.155
+OK | FANET-PIC | picrefs.bib | Simulation-Based Packet Delivery Performance Evaluation with Different | 2018 | 1.00 | Simulation-Based Packet Delivery Performance Evaluation with Different | 2018 | doi=10.1088/1742-6596/1015/3/032178
+OK | FANET1 | refs3.bib | A Comprehensive Study of Performance Parameters for MANET, VANET and F | 2019 | 1.00 | A Comprehensive Study of Performance Parameters for MANET, VANET and F | 2019 | doi=10.1109/iemcon.2019.8936159
+OK | IEEE802 | refs3.bib | A review on IEEE 802.11 p for intelligent transportation systems | 2020 | 1.00 | A Review on IEEE 802.11p for Intelligent Transportation Systems | 2020 | doi=10.3390/jsan9020022
+OK | Jitter | refs4.bib | A survey and comparative study of QoS aware broadcasting techniques in | 2017 | 1.00 | A survey and comparative study of QoS aware broadcasting techniques in | 2017 | doi=10.1007/s11235-017-0280-9
+OK | LTE-V | refs3.bib | A tutorial on the LTE-V2X direct communication | 2022 | 1.00 | A Tutorial on the LTE-V2X Direct Communication | 2022 | doi=10.1109/ojvt.2022.3201432
+OK | Latence2 | refs4.bib | 3GPP NR V2X mode 2: Overview, models and system-level evaluation | 2021 | 1.00 | 3GPP NR V2X Mode 2: Overview, Models and System-Level Evaluation | 2021 | doi=10.1109/access.2021.3090855
+OK | MainSol2 | refs5.bib | A performance analysis of VANETs propagation models and routing protoc | 2022 | 1.00 | A Performance Analysis of VANETs Propagation Models and Routing Protoc | 2022 | doi=10.3390/su14031379
+OK | Multiradio1 | refs4.bib | Handoffs in fourth generation heterogeneous networks | 2006 | 1.00 | Handoffs in fourth generation heterogeneous networks | 2006 | doi=10.1109/mcom.2006.1710420
+OK | Multiradio2 | refs4.bib | Vehicular ad hoc networks (VANETs): challenges and perspectives | 2006 | 1.00 | Vehicular Ad Hoc Networks (VANETs): Challenges and Perspectives | 2006 | doi=10.1109/itst.2006.289012
+OK | Perception | refs2.bib | A Systematic Review of Perception System and Simulators for Autonomous | 2019 | 1.00 | A Systematic Review of Perception System and Simulators for Autonomous | 2019 | doi=10.3390/s19030648
+OK | Perception-Control | refs2.bib | Radar Perception of Multi-Object Collision Risk Neural Domains during  | 2024 | 1.00 | Radar Perception of Multi-Object Collision Risk Neural Domains during  | 2024 | doi=10.3390/electronics13061065
+OK | RAT1 | refs4.bib | Heterogeneous vehicular networking: A survey on architecture, challeng | 2015 | 1.00 | Heterogeneous Vehicular Networking: A Survey on Architecture, Challeng | 2015 | doi=10.1109/comst.2015.2440103
+OK | RAT2 | refs4.bib | Vehicle-to-everything (V2X) services supported by LTE-based systems an | 2017 | 1.00 | Vehicle-to-Everything (v2x) Services Supported by LTE-Based Systems an | 2017 | doi=10.1109/mcomstd.2017.1700015
+OK | RATNUM1 | refs4.bib | Toward 6G networks: Use cases and technologies | 2020 | 1.00 | Toward 6G Networks: Use Cases and Technologies | 2020 | doi=10.1109/mcom.001.1900411
+OK | SAE-2 | refs1.bib | What’s in a name? Drivers’ perceptions of the use of five SAE Level 2  | 2020 | 1.00 | What’s in a name? Drivers’ perceptions of the use of five SAE Level 2  | 2020 | doi=10.1016/j.jsr.2019.11.005
+OK | SAE-3 | refs1.bib | A human factors perspective on how to keep SAE Level 3 conditional aut | 2023 | 1.00 | A human factors perspective on how to keep SAE Level 3 conditional aut | 2023 | doi=10.1016/j.trip.2023.100959
+OK | SAE-4 | refs1.bib | Communications and Driver Monitoring Aids for Fostering SAE Level-4 Ro | 2018 | 1.00 | Communications and Driver Monitoring Aids for Fostering SAE Level-4 Ro | 2018 | doi=10.3390/electronics7100228
+OK | SAE-5.1 | refs1.bib | Level-5 Autonomous Driving—Are We There Yet? A Review of Research Lite | 2022 | 1.00 | Level-5 Autonomous Driving—Are We There Yet? A Review of Research Lite | 2022 | doi=10.1145/3485767
+OK | SAE-5.2 | refs1.bib | Level 5 autonomy: The new face of disruption in road transport | 2018 | 1.00 | Level 5 autonomy: The new face of disruption in road transport | 2018 | doi=10.1016/j.techfore.2018.05.003
+OK | SAE-J30160 | refs1.bib | Automated Driving Levels | 2021 | 1.00 | Automated Driving Levels | 2021 | doi=10.1002/9781119765394.ch2
+OK | Secure1 | refs3.bib | Securing vehicular ad hoc networks | 2007 | 1.00 | Securing vehicular ad hoc networks | 2007 | doi=10.3233/jcs-2007-15103
+OK | Sol1 | refs5.bib | Adaptive Context-Aware VANET Routing Protocol for Intelligent Transpor | 2025 | 1.00 | Adaptive Context-Aware VANET Routing Protocol for Intelligent Transpor | 2025 | doi=10.3390/network5040047
+OK | Sol11 | refs5.bib | QoS-aware user association and RAT selection mechanism in 5G flow netw | 2025 | 1.00 | QoS-aware user association and RAT selection mechanism in 5G flow netw | 2025 | doi=10.1007/s10586-025-05598-1
+OK | Sol12 | refs5.bib | Context-aware task offloading with QoS-provisioning for MEC multi-RAT  | 2022 | 1.00 | Context-aware task offloading with QoS-provisioning for MEC multi-RAT  | 2022 | doi=10.1109/icccn54977.2022.9868873
+OK | Sol14 | refs5.bib | DRL-based RAT selection in a hybrid vehicular communication network | 2023 | 1.00 | DRL-Based RAT Selection in a Hybrid Vehicular Communication Network | 2023 | doi=10.1109/vtc2023-spring57618.2023.10199400
+OK | Sol2 | refs5.bib | SE-GPSR: Secured and enhanced greedy perimeter stateless routing proto | 2020 | 1.00 | SE-GPSR: Secured and Enhanced Greedy Perimeter Stateless Routing Proto | 2020 | doi=10.3991/ijim.v14i13.14537
+OK | Sol3 | refs5.bib | Geographic routing enhancement for urban VANETs using link dynamic beh | 2021 | 1.00 | Geographic routing enhancement for urban VANETs using link dynamic beh | 2021 | doi=10.1016/j.vehcom.2021.100354
+OK | Sol4 | refs5.bib | Hybrid routing protocol for VANETs: Delay and trust based approach | 2020 | 1.00 | Hybrid routing protocol for VANETs: Delay and trust based approach | 2020 | doi=10.3233/jhs-200644
+OK | Sol5 | refs5.bib | Cross-layer greedy forwarding algorithm for VANET | 2022 | 1.00 | Cross-layer greedy forwarding algorithm for VANET | 2022 | doi=10.3233/jhs-220689
+OK | Sol6 | refs5.bib | PGRP: Predictive geographic routing protocol for VANETs | 2018 | 1.00 | PGRP: Predictive geographic routing protocol for VANETs | 2018 | doi=10.1016/j.comnet.2018.05.017
+OK | Sol7 | refs5.bib | Multi-path transmission protocol in VANET | 2015 | 1.00 | Multi-path transmission protocol in VANET | 2015 | doi=10.1109/iccve.2015.25
+OK | Sol8 | refs5.bib | A security architecture of VANET based on blockchain and mobile edge c | 2018 | 1.00 | A security architecture of VANET based on blockchain and mobile edge c | 2018 | doi=10.1109/hoticn.2018.8605952
+OK | SystemStandard | refs3.bib | Cooperative intelligent transport systems standards in Europe | 2014 | 1.00 | Cooperative intelligent transport systems standards in europe | 2014 | doi=10.1109/mcom.2014.6979970
+OK | VANET-DEF1 | refs3.bib | A tutorial survey on vehicular ad hoc networks | 2008 | 1.00 | A tutorial survey on vehicular ad hoc networks | 2008 | doi=10.1109/mcom.2008.4539481
+OK | VANET-PIC | picrefs.bib | A Novel Identity-Based Privacy-Preserving Anonymous Authentication Sch | 2023 | 1.00 | A Novel Identity-Based Privacy-Preserving Anonymous Authentication Sch | 2023 | doi=10.5755/j02.eie.30990
+OK | VANET3 | refs3.bib | Vehicular mobility simulation for VANETs | 2007 | 1.00 | Vehicular Mobility Simulation for VANETs | 2007 | doi=10.1109/anss.2007.44
+OK | ali2021nrv2x | prakticka.bib | 3GPP NR V2X Mode 2: Overview, Models and System-Level Evaluation | 2021 | 1.00 | 3GPP NR V2X Mode 2: Overview, Models and System-Level Evaluation | 2021 | doi=10.1109/access.2021.3090855
+OK | auer2002bandit | prakticka.bib | Finite-time Analysis of the Multiarmed Bandit Problem | 2002 | 1.00 | Finite-time Analysis of the Multiarmed Bandit Problem | 2002 | doi=10.1023/a:1013689704352
+OK | bazzi2020coexistence | prakticka.bib | Co-channel Coexistence: Let ITS-G5 and Sidelink C-V2X Make Peace | 2020 | 1.00 | Co-channel Coexistence: Let ITS-G5 and Sidelink C-V2X Make Peace | 2020 | doi=10.1109/icmim48759.2020.9299042
+OK | bieker2015bologna | prakticka.bib | Traffic Simulation for All: A Real World Traffic Scenario from the Cit | 2015 | 1.00 | Traffic Simulation for All: A Real World Traffic Scenario from the Cit | 2015 | doi=10.1007/978-3-319-15024-6_4
+OK | brehon2025multirat | prakticka.bib | Reliable multi-RAT connectivity in urban V2X architectures: An experim | 2025 | 1.00 | Reliable multi-RAT connectivity in urban V2X architectures: An experim | 2025 | doi=10.1016/j.adhoc.2025.104007
+OK | cheng2007channel | prakticka.bib | Mobile Vehicle-to-Vehicle Narrow-Band Channel Measurement and Characte | 2007 | 1.00 | Mobile Vehicle-to-Vehicle Narrow-Band Channel Measurement and Characte | 2007 | doi=10.1109/jsac.2007.071002
+OK | efron1979bootstrap | prakticka.bib | Bootstrap Methods: Another Look at the Jackknife | 1979 | 1.00 | Bootstrap Methods: Another Look at the Jackknife | 1979 | doi=10.1214/aos/1176344552
+OK | friedman2001gbm | prakticka.bib | Greedy function approximation: A gradient boosting machine | 2001 | 1.00 | Greedy function approximation: A gradient boosting machine. | 2001 | doi=10.1214/aos/1013203451
+OK | kalman1960 | prakticka.bib | A New Approach to Linear Filtering and Prediction Problems | 1960 | 1.00 | A New Approach to Linear Filtering and Prediction Problems | 1960 | doi=10.1115/1.3662552
+OK | karoui2022dicart | prakticka.bib | A Novel Distributed Context-Aware Radio Access Technology Selection Sc | 2022 | 1.00 | A Novel Distributed Context-Aware Radio Access Technology Selection Sc | 2022 | doi=10.1109/iwcmc55113.2022.9824955
+OK | kaul2012aoi | prakticka.bib | Real-time status: How often should one update? | 2012 | 1.00 | Real-time status: How often should one update? | 2012 | doi=10.1109/infcom.2012.6195689
+OK | khalid2024hybrid | prakticka.bib | Optimizing Hybrid V2X Communication: An Intelligent Technology Selecti | 2024 | 1.00 | Optimizing Hybrid V2X Communication: An Intelligent Technology Selecti | 2024 | doi=10.3390/fi16040107
+OK | lopez2018sumo | prakticka.bib | Microscopic Traffic Simulation using SUMO | 2018 | 1.00 | Microscopic Traffic Simulation using SUMO | 2018 | doi=10.1109/itsc.2018.8569938
+OK | mir2015qosrat | prakticka.bib | QoS-Aware Radio Access Technology (RAT) Selection in Hybrid Vehicular  | 2015 | 1.00 | QoS-Aware Radio Access Technology (RAT) Selection in Hybrid Vehicular  | 2015 | doi=10.1007/978-3-319-17765-6_11
+OK | molina2017ltev | prakticka.bib | LTE-V for Sidelink 5G V2X Vehicular Communications: A New 5G Technolog | 2017 | 1.00 | LTE-V for Sidelink 5G V2X Vehicular Communications: A New 5G Technolog | 2017 | doi=10.1109/mvt.2017.2752798
+OK | molina2020comparison | prakticka.bib | Comparison of IEEE 802.11p and LTE-V2X: An Evaluation With Periodic an | 2020 | 1.00 | Comparison of IEEE 802.11p and LTE-V2X: An Evaluation With Periodic an | 2020 | doi=10.1109/access.2020.3007115
+OK | naik2019v2x | prakticka.bib | IEEE 802.11bd \& 5G NR V2X: Evolution of Radio Access Technologies for | 2019 | 0.98 | IEEE 802.11bd &amp; 5G NR V2X: Evolution of Radio Access Technologies  | 2019 | doi=10.1109/access.2019.2919489
+OK | patriciello2019lena | prakticka.bib | An E2E simulator for 5G NR networks | 2019 | 1.00 | An E2E simulator for 5G NR networks | 2019 | doi=10.1016/j.simpat.2019.101933
+OK | pegurri2026van3twin | prakticka.bib | VaN3Twin: the Multi-Technology V2X Digital Twin with Ray Tracing in th | 2026 | 1.00 | VaN3Twin: The Multi-Technology V2X Digital Twin With Ray Tracing in th | 2026 | doi=10.1109/twc.2026.3685710
+OK | piro2011lte | prakticka.bib | An LTE module for the ns-3 network simulator | 2011 | 1.00 | An LTE module for the ns-3 network simulator | 2011 | doi=10.4108/icst.simutools.2011.245571
+OK | raviglione2024msvan3t | prakticka.bib | ms-van3t: An integrated multi-stack framework for virtual validation o | 2024 | 1.00 | ms-van3t: An integrated multi-stack framework for virtual validation o | 2024 | doi=10.1016/j.comcom.2024.01.022
+OK | riley2010ns3 | prakticka.bib | The ns-3 Network Simulator | 2010 | 1.00 | The ns-3 Network Simulator | 2010 | doi=10.1007/978-3-642-12331-3_2
+OK | varga2008omnet | prakticka.bib | An overview of the OMNeT++ simulation environment | 2008 | 1.00 | AN OVERVIEW OF THE OMNeT++ SIMULATION ENVIRONMENT | 2008 | doi=10.4108/icst.simutools2008.3027
+PODOBNE | 5GNRV2X | refs3.bib | A tutorial on 5G NR V2X communications | 2021 | 0.68 | Vehicle-to-Everything (V2X) Communications | 2019 | doi=10.1016/b978-0-08-102267-2.00007-5
+PODOBNE | MANET1 | refs3.bib | Mobile ad hoc networking: imperatives and challenges | 2003 | 0.81 | Mobile Ad Hoc Networking with a View of 4G Wireless: Imperatives and C | 2004 | doi=10.1002/0471656895.ch1
+PODOBNE | Secure2 | refs3.bib | Secure vehicular communication systems: design and architecture | 2008 | 0.77 | Secure Vehicular Communication Systems | 2024 | doi=10.1007/978-3-642-27739-9_643-2
+PODOBNE | holm1979 | prakticka.bib | A Simple Sequentially Rejective Multiple Test Procedure | 1979 | 0.71 | Correction: An Improved Sequentially Rejective Bonferroni Test Procedu | 1987 | doi=10.2307/2532027
+PODOBNE | hwang1981topsis | prakticka.bib | Multiple Attribute Decision Making: Methods and Applications | 1981 | 0.74 | Multiple Attribute Decision Making | 1981 | doi=10.1007/978-3-642-48318-9
+ROK? 2010 | VANET2 | refs3.bib | Vehicular ad hoc networks (VANETS): status, results, and challenges | 2012 | 1.00 | Vehicular ad hoc networks (VANETS): status, results, and challenges | 2010 | doi=10.1007/s11235-010-9400-5
+ROK? 2011 | Standards2 | refs4.bib | Bidirectionally coupled network and road traffic simulation for improv | 2010 | 1.00 | Bidirectionally Coupled Network and Road Traffic Simulation for Improv | 2011 | doi=10.1109/tmc.2010.133
+ROK? 2014 | Vertical | refs4.bib | Enabling vertical handover decisions in heterogeneous wireless network | 2013 | 1.00 | Enabling Vertical Handover Decisions in Heterogeneous Wireless Network | 2014 | doi=10.1109/surv.2013.082713.00141
+ROK? 2016 | MultiChoice | refs4.bib | Network selection in heterogeneous wireless networks using multi-crite | 2017 | 1.00 | Network selection in heterogeneous wireless networks using multi-crite | 2016 | doi=10.1007/s11276-016-1301-4
+ROK? 2016 | Sol9 | refs5.bib | Secure and robust multi-constrained QoS aware routing algorithm for VA | 2015 | 1.00 | Secure and Robust Multi-Constrained QoS Aware Routing Algorithm for VA | 2016 | doi=10.1109/tdsc.2014.2382602
+ROK? 2017 | Mechanizm | refs4.bib | A genetic algorithm approach for multi-attribute vertical handover dec | 2018 | 1.00 | A genetic algorithm approach for multi-attribute vertical handover dec | 2017 | doi=10.1007/s11235-017-0364-6
+ROK? 2019 | NetwrokLayer | refs3.bib | Vehicular communications: A network layer perspective | 2018 | 1.00 | Vehicular Communications: A Network Layer Perspective | 2019 | doi=10.1109/tvt.2018.2833427
+ROK? 2025 | MainSol1 | refs5.bib | Modeling and simulation of VANET routing protocols under realistic mob | 2026 | 1.00 | Modeling and Simulation of VANET Routing Protocols under Realistic Mob | 2025 | doi=10.21203/rs.3.rs-7463391/v1
+ROK? None | SAE-J3016 | refs1.bib | Taxonomy and Definitions for Terms Related to Driving Automation Syste | 2021 | 1.00 | Taxonomy and Definitions for Terms Related to Driving Automation Syste | None | doi=10.4271/j3016_202104
+ROK? None | ieee80211_2020 | prakticka.bib | IEEE Standard for Information Technology--Telecommunications and Infor | 2021 | 1.00 | IEEE Standard for Information Technology--Telecommunications and Infor | None | doi=10.1109/ieeestd.2021.9363693
+ROK? None | karoui2021thesis | prakticka.bib | Congestion mitigation and network selection management in a heterogene | 2021 | 1.00 | Congestion mitigation and network selection management in a heterogene | None | doi=10.70675/6b548b6ez0aebz4d7az884azdd5b2446c1a3

@@ -1,0 +1,52 @@
+\chapter{Zhrnutie analýzy a predpoklad implementácie}\label{chap:a8}
+
+\section{Predpoklad implementácie}
+
+Na základe vykonanej analýzy existujúcich routing prístupov vo VANET prostredí sme zistili že väčšina moderných riešení smeruje k adaptívnym a kontextovo orientovaným mechanizmom. Tradičné routing protokoly založené výlučne na statických metrikách, ako je geografická vzdialenosť alebo počet hopov, nedokážu efektívne reagovať na dynamiku vehikulárnych sietí, kde sa topológia siete neustále mení v dôsledku mobility vozidiel.
+
+Cieľom teda bude návrh a implementácia adaptívneho routing mechanizmu založeného na hustote siete (Density-based Adaptive Routing), ktorý bude dynamicky meniť svoju forwarding stratégiu podľa aktuálneho stavu komunikačného prostredia.
+
+Predpokladom je, že navrhovaný mechanizmus bude schopný efektívnejšie reagovať na rozdielne podmienky siete v porovnaní s klasickými geografickými routing prístupmi. V hustých oblastiach bude preferovať stabilitu spojení a minimalizáciu retransmisií, zatiaľ čo v riedkych oblastiach sa bude zameriavať na maximalizáciu konektivity a geografickej progresie smerom k cieľu.
+
+\subsection{Scenáre simulácie}
+
+Navrhované riešenie bude testované vo viacerých simulačných scenároch reprezentujúcich rozdielne podmienky vehikulárnej komunikácie. Simulácie budú zahŕňať mestské aj prímestské prostredie s rôznou hustotou premávky a intenzitou mobility uzlov.
+
+V rámci experimentov budú analyzované najmä situácie:
+\begin{itemize}
+    \item s vysokou hustotou vozidiel,
+    \item s nízkou hustotou vozidiel,
+    \item s dynamicky meniacou sa hustotou siete,
+    \item s rôznou úrovňou mobility a rýchlosti vozidiel.
+\end{itemize}
+
+Cieľom bude overiť schopnosť adaptívneho routing mechanizmu efektívne meniť svoje správanie v závislosti od aktuálnych podmienok siete.
+
+\subsection{Metriky}
+
+Vyhodnotenie navrhovaného riešenia bude realizované pomocou viacerých už spomínaných metrík používaných pri hodnotení VANET routing protokolov.
+
+Medzi hlavné metriky budú patriť:
+\begin{itemize}
+    \item \textbf{Packet Delivery Ratio (PDR)},
+    \item \textbf{End-to-End Delay},
+    \item \textbf{Routing Overhead},
+    \item \textbf{Throughput},
+    \item \textbf{Počet prerušených spojení}.
+\end{itemize}
+
+Predpokladá sa, že adaptívny prístup založený na hustote siete bude schopný dosiahnuť vyššiu úspešnosť doručenia paketov a lepšiu stabilitu komunikácie pri zachovaní prijateľného routing overheadu.
+
+\subsection{Simulačný nástroj}
+
+Implementácia a experimentálne vyhodnotenie budú realizované pomocou kombinácie simulátorov NS-3 a SUMO. SUMO bude slúžiť na generovanie realistických mobility scenárov, zatiaľ čo NS-3 zabezpečí simuláciu komunikačnej vrstvy a implementáciu routing mechanizmu.
+
+Prepojenie týchto nástrojov umožní vytvorenie realistického VANET prostredia, v ktorom bude možné analyzovať správanie routing protokolu v podmienkach blízkych reálnej premávke. Výhodou tohto prístupu je možnosť detailného sledovania sieťových parametrov a reprodukovateľnosť experimentov.
+
+\section{Zhrnutie analýzy}
+
+Analýza existujúcich routing riešení ukázala, že moderné prístupy vo VANET sieťach sa čoraz viac orientujú na adaptívne mechanizmy využívajúce kontextové informácie, cross-layer komunikáciu, predikciu mobility alebo QoS parametre. Významnú úlohu zohráva aj bezpečnosť komunikácie, heterogenita sietí a integrácia nových technológií, ako sú MEC alebo machine learning prístupy.
+
+Zároveň sa ukazuje, že neexistuje univerzálne routing riešenie vhodné pre všetky scenáre vehikulárnej komunikácie. Výkonnosť routing protokolov výrazne závisí od hustoty siete, mobility uzlov, stability spojení a aktuálnych podmienok komunikačného prostredia.
+
+Z tohto dôvodu sa ako perspektívny javí adaptívny routing prístup založený na hustote siete, ktorý umožňuje dynamické prispôsobovanie routing stratégie podľa aktuálnej situácie v sieti. Navrhované riešenie sa bude snažiť kombinovať výhody geografického routingu a adaptívneho rozhodovania s cieľom zvýšiť robustnosť a efektivitu komunikácie vo VANET prostredí.

@@ -1,0 +1,87 @@
+\chapter{Hybridné vehikulárne siete a výber RAT}\label{chap:a4}
+
+Hybridné vehikulárne siete predstavujú moderný prístup k zabezpečeniu spoľahlivej komunikácie v inteligentných dopravných systémoch. Keďže jednotlivé komunikačné technológie majú rôzne vlastnosti a obmedzenia, ich kombinácia umožňuje dosiahnuť vyššiu spoľahlivosť, dostupnosť a kvalitu služieb. Vozidlá môžu využívať viacero rádiových prístupových technológií (RAT – Radio Access Technologies), ako sú napríklad IEEE 802.11p, LTE alebo 5G.
+
+Hlavnou myšlienkou hybridných vehikulárnych sietí je dynamický výber najvhodnejšej komunikačnej technológie na základe aktuálnych sieťových podmienok, požiadaviek aplikácie a dostupnosti infraštruktúry. Takýto prístup umožňuje optimalizovať prenos dát a minimalizovať riziko výpadkov komunikácie.
+
+\section{Koncept hybridných VANET}
+
+Hybridné VANET siete kombinujú rôzne komunikačné technológie s cieľom zlepšiť spoľahlivosť komunikácie medzi vozidlami a dopravnou infraštruktúrou. V tradičných vehikulárnych sieťach je komunikácia často založená iba na jednej technológii, čo môže viesť k problémom v prípade rušenia alebo nedostatočného pokrytia \cite{RAT1}.
+
+Hybridné riešenie umožňuje vozidlám dynamicky prepínať medzi rôznymi komunikačnými technológiami podľa aktuálnych podmienok. Tento prístup je obzvlášť dôležitý v prostredí s vysokou mobilitou uzlov, kde sa kvalita spojenia môže rýchlo meniť, \cite{Multiradio2}.
+
+\subsection{Multiradiové prostredie}
+
+Multiradiové prostredie označuje situáciu, v ktorej je vozidlo vybavené viacerými komunikačnými modulmi umožňujúcimi pripojenie k rôznym rádiovým sieťam. Každý z týchto modulov môže využívať odlišnú komunikačnú technológiu s rôznymi vlastnosťami, ako je dosah, latencia alebo prenosová rýchlosť.
+
+Používanie viacerých rádiových rozhraní umožňuje vozidlu flexibilne reagovať na meniace sa podmienky siete. Napríklad krátkodosahová komunikácia môže byť využívaná na bezpečnostné správy medzi vozidlami, zatiaľ čo mobilné siete môžu poskytovať pripojenie k širšej infraštruktúre alebo cloudovým službám \cite{RAT2} \cite{Multiradio2}.
+
+\subsection{Multi-RAT architektúra}
+
+Multi-RAT architektúra predstavuje systémovú architektúru, ktorá umožňuje súčasné využívanie viacerých rádiových prístupových technológií. V takomto systéme môže vozidlo monitorovať kvalitu dostupných komunikačných kanálov a na základe získaných údajov vybrať najvhodnejšiu technológiu pre konkrétny typ komunikácie.
+
+Architektúra multi-RAT zahŕňa mechanizmy na riadenie prístupu k jednotlivým rádiovým technológiám, ako aj algoritmy na výber optimálnej komunikačnej cesty. Dôležitou súčasťou tejto architektúry je aj schopnosť zabezpečiť plynulý prechod medzi jednotlivými technológiami bez výrazného prerušenia komunikácie \cite{RAT1} \cite{RAT2}.
+
+\subsection{Vertikálne handovery}
+
+Vertikálny handover predstavuje proces prepnutia spojenia medzi rôznymi typmi komunikačných technológií. Na rozdiel od horizontálneho handoveru, ktorý prebieha medzi rovnakými typmi sietí, vertikálny handover umožňuje prechod napríklad medzi technológiou IEEE 802.11p a mobilnou sieťou LTE alebo 5G.
+
+Tento proces je dôležitý najmä v prostredí hybridných vehikulárnych sietí, kde sa vozidlá pohybujú medzi rôznymi oblasťami pokrytia. Efektívne riadenie vertikálnych handoverov umožňuje minimalizovať stratu paketov a zlepšiť kontinuitu komunikácie \cite{Vertical} \cite{Multiradio1}.
+
+\section{Metriky hodnotenia komunikácie}
+
+Pri hodnotení výkonu vehikulárnych komunikačných systémov sa používajú rôzne metriky, ktoré umožňujú analyzovať kvalitu a spoľahlivosť prenosu dát. Tieto metriky poskytujú dôležité informácie o správaní siete a umožňujú optimalizovať komunikačné protokoly.
+
+\subsection{Packet Delivery Ratio (PDR)}
+
+Packet Delivery Ratio predstavuje pomer medzi počtom úspešne doručených paketov a celkovým počtom odoslaných paketov. Táto metrika je jedným z najdôležitejších ukazovateľov spoľahlivosti komunikácie.
+
+Vysoká hodnota PDR znamená, že väčšina správ je úspešne doručená cieľovým uzlom, čo je obzvlášť dôležité pri bezpečnostných aplikáciách, kde môže strata správy viesť k nebezpečnej situácii \cite{Standards2} \cite{FANET1}.
+
+\subsection{Latencia}
+
+Latencia predstavuje čas potrebný na prenos správy od odosielateľa k prijímateľovi. V kontexte vehikulárnych sietí je nízka latencia kľúčová najmä pre bezpečnostné aplikácie, ktoré vyžadujú rýchlu reakciu na vznikajúce situácie.
+
+Vysoká latencia môže spôsobiť oneskorené doručenie informácií, čo môže negatívne ovplyvniť rozhodovanie vozidiel alebo vodičov \cite{Latence1} \cite{Latence2}.
+
+\subsection{Jitter}
+
+Jitter označuje variabilitu latencie medzi jednotlivými prenášanými paketmi. Vysoký jitter znamená, že čas doručenia jednotlivých správ sa výrazne líši, čo môže negatívne ovplyvniť stabilitu komunikácie.
+
+Táto metrika je dôležitá najmä pri aplikáciách vyžadujúcich stabilný tok dát, napríklad pri prenosoch multimediálneho obsahu alebo pri koordinácii autonómnych vozidiel \cite{Jitter}.
+
+\subsection{Channel Busy Ratio (CBR)}
+
+Channel Busy Ratio vyjadruje podiel času, počas ktorého je komunikačný kanál obsadený prenosom dát. Táto metrika poskytuje informáciu o úrovni zaťaženia komunikačného kanála.
+
+Vysoká hodnota CBR môže naznačovať preťaženie siete, čo môže viesť k zvýšenej pravdepodobnosti kolízií paketov a zníženiu kvality komunikácie \cite{CBR}.
+
+\subsection{Počet prepnutí RAT}
+
+Počet prepnutí medzi rôznymi rádiovými technológiami predstavuje dôležitý ukazovateľ stability komunikačného systému. Časté prepínanie medzi jednotlivými technológiami môže viesť k zvýšenej latencii alebo krátkodobým výpadkom spojenia.
+
+Optimalizačné algoritmy sa preto snažia minimalizovať počet prepnutí pri zachovaní požadovanej kvality komunikácie \cite{RATNUM1} \cite{RAT1}.
+
+\section{Mechanizmus výberu rádiového prístupového systému (RAT)}
+
+Výber vhodnej rádiovej prístupovej technológie je jedným z kľúčových problémov hybridných vehikulárnych sietí. Tento proces musí zohľadňovať rôzne faktory, ako je kvalita signálu, dostupnosť siete, požiadavky aplikácie a aktuálne zaťaženie komunikačných kanálov.
+
+Efektívny mechanizmus výberu RAT môže výrazne zlepšiť výkon komunikačného systému a zabezpečiť stabilnú komunikáciu aj v dynamickom dopravnom prostredí.
+
+\subsection{Reakčné prístupy}
+
+Reakčné prístupy sú založené na zmene komunikačnej technológie v prípade zhoršenia kvality spojenia. Systém monitoruje rôzne parametre siete a v prípade prekročenia kritických hodnôt automaticky prepne komunikáciu na inú dostupnú technológiu.
+
+Tento prístup je relatívne jednoduchý na implementáciu, avšak môže viesť k oneskorenej reakcii na zmeny sieťových podmienok \cite{Multiradio1} \cite{Vertical}.
+
+\subsection{Prahové mechanizmy}
+
+Prahové mechanizmy využívajú vopred definované hodnoty rôznych metrík na rozhodovanie o prepnutí medzi jednotlivými technológiami. Ak niektorý z monitorovaných parametrov prekročí stanovený prah, systém iniciuje proces prepnutia.
+
+Tento prístup umožňuje rýchle rozhodovanie, avšak správne nastavenie prahových hodnôt môže byť náročné, najmä v dynamickom prostredí vehikulárnych sietí \cite{Vertical}.
+
+\subsection{Viackriteriálne rozhodovanie}
+
+Viackriteriálne rozhodovanie predstavuje pokročilejší prístup k výberu rádiovej technológie. Pri tomto prístupe sa berie do úvahy viacero metrík súčasne, napríklad latencia, spoľahlivosť prenosu, zaťaženie siete alebo energetická náročnosť.
+
+Na spracovanie týchto údajov sa často využívajú rôzne optimalizačné algoritmy alebo metódy umelej inteligencie. Tento prístup umožňuje dosiahnuť efektívnejšie rozhodovanie a lepšie prispôsobenie sa dynamickým podmienkam siete \cite{MultiChoice} \cite{Mechanizm}.

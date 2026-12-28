@@ -1,0 +1,39 @@
+\chapter{Kooperatívne inteligentné dopravné systémy a technológie V2X}\label{chap:p1}
+
+\section{Architektúra a správy C-ITS}\label{sec:p1.1}
+
+Európska architektúra C-ITS, ktorú normalizuje ETSI TC ITS, je vrstvová \cite{festag2014cits}. Nad prístupovou vrstvou (rádiová technológia) je sieťová vrstva GeoNetworking, ktorá adresuje pakety geograficky (napríklad „všetkým v okruhu“, „všetkým v oblasti“) \cite{etsi_en302636_4_1}. Nad ňou je transportný protokol BTP a vrstva služieb (facilities), ktorá vytvára správy pre aplikácie. Práca pracuje s týmito typmi správ:
+
+\begin{itemize}
+\item CAM (Cooperative Awareness Message) je pravidelná správa o polohe, rýchlosti, smere a stave vozidla \cite{etsi_en302637_2}. Generuje ju služba kooperatívneho povedomia. Správa sa pošle, keď sa od poslednej CAM zmenila poloha o viac než 4 m, smer o viac než 4\textdegree{} alebo rýchlosť o viac než 0,5 m/s, najneskôr však po 1 s a najskôr po 100 ms. V meste tak vozidlo posiela 1 až 10 CAM za sekundu, v simuláciách tejto práce priemerne asi 3,4 CAM na vozidlo za sekundu. CAM je hlavný nositeľ „povedomia“ o okolí a jej doručenie je hlavná metrika práce.
+\item CPM (Collective Perception Message) šíri objekty zachytené senzormi vozidla \cite{etsi_ts103324}. Vozidlo kontroluje každých 100 ms, či má objekt zaradiť (nový objekt, posun o viac než 4 m, uplynutie 1 s). CPM býva oveľa väčšia než CAM, pretože jej veľkosť rastie s počtom objektov.
+\item SPATEM a MAPEM posiela cestná jednotka pri semafore \cite{etsi_ts103301}. SPATEM nesie stav a časovanie fáz (typicky 10 Hz), MAPEM geometriu križovatky a jej pruhov (typicky 1 Hz).
+\item DENM je udalostná správa do geografickej oblasti (nehoda, prekážka). V hlavných scenároch práce sa nepoužíva.
+\end{itemize}
+
+Každá správa je podpísaná podľa ETSI TS 103 097 \cite{etsi_ts103097}. Podpis zväčšuje paket o hlavičku s odtlačkom certifikátu (digest), alebo raz za sekundu o celý certifikát. Pri malých správach ako CAM to výrazne zvyšuje záťaž kanála.
+
+\section{ITS-G5 / IEEE 802.11p}\label{sec:p1.2}
+
+ITS-G5 je európsky profil prístupovej vrstvy založený na IEEE 802.11p, ktorý je dnes súčasťou IEEE 802.11-2020 v režime „mimo kontextu BSS“ (OCB) \cite{ieee80211_2020} \cite{etsi_en302663}. Pracuje v pásme 5,855 až 5,925 GHz v kanáloch so šírkou 10 MHz. Riadiaci kanál G5-CCH má podľa EN 302 663 predvolenú rýchlosť 6 Mbit/s \cite{etsi_en302663}. Prístup ku kanálu je náhodný (CSMA/CA). Stanica pred vysielaním počúva, a ak je kanál voľný, vysiela. Broadcastové správy sa nepotvrdzujú ani neopakujú, takže stratená správa je jednoducho stratená. Výhodou je malé oneskorenie, v prázdnom kanáli zlomky milisekundy, a nezávislosť od infraštruktúry. Nevýhodou je citlivosť na kolízie skrytých staníc a zhoršenie pri vysokej záťaži kanála.
+
+\section{Celulárna priama komunikácia NR-V2X (PC5)}\label{sec:p1.3}
+
+LTE-V2X (3GPP Release 14) a NR-V2X (Release 16) prenášajú dáta priamo medzi zariadeniami cez rozhranie PC5, nazývané aj sidelink \cite{molina2017ltev} \cite{garcia2021tutorial}. V režime 2 si vozidlo prostriedky (podkanály v čase a frekvencii) vyberá samo, bez základňovej stanice. Norma predpokladá výber založený na sledovaní kanála (sensing): vozidlo si všíma rezervácie ostatných a vyhýba sa im. Release 17 doplnil aj náhodný výber na úsporu energie \cite{ali2021nrv2x}. NR-V2X používa kódovanie LDPC, HARQ a flexibilnú numerológiu. V porovnaní s 802.11p sa mu všeobecne pripisuje lepšia citlivosť a dosah, presná veľkosť výhody však závisí od modelu kanála a konfigurácie \cite{molina2020comparison} \cite{naik2019v2x}. Simulátor 5G-LENA, ktorý práca používa, implementuje NR-V2X režim 2 podľa noriem 3GPP \cite{patriciello2019lena} \cite{ali2021nrv2x}.
+
+\section{Mobilná sieť (Uu)}\label{sec:p1.4}
+
+Cez mobilnú sieť ide správa z vozidla na základňovú stanicu (uplink), ďalej cez jadro siete na server alebo k cestnej jednotke. Susedným vozidlám by sa musela doručiť cez downlink alebo multicast. V práci sa mobilná sieť LTE používa ako cesta k infraštruktúre, teda k radiču semafora, a ako cesta pre hlásenia do mapy kvality. Priamu komunikáciu medzi vozidlami nenahrádza. Oneskorenie cez Uu je v desiatkach milisekúnd a pri vyťaženej bunke rýchlo rastie. Bunku zdieľajú vozidlá aj ostatní používatelia, napríklad telefóny vo vozidlách, chodci a kancelárie \cite{piro2011lte}.
+
+\section{Riadenie zahltenia}\label{sec:p1.5}
+
+Pri veľkom počte staníc sa kanál priamej komunikácie zaplní a doručenie klesá. ETSI preto definuje decentralizované riadenie zahltenia (DCC) pre ITS-G5 \cite{etsi_ts102687}. Stanica meria podiel času, keď je kanál obsadený (CBR). V reaktívnom prístupe podľa prílohy~\ref{app:pA} normy prechádza medzi stavmi Relaxed, Active a Restrictive. Každý stav určuje minimálny odstup medzi vysielaniami (T\_off). Pre C-V2X PC5 definuje ETSI TS 103 574 limit podielu vlastného obsadenia kanála (CR) v závislosti od nameraného SL-CBR \cite{etsi_ts103574}. 3GPP meria obsadenosť sidelinku ako SL-CBR, teda podiel podkanálov s výkonom nad prahom \cite{3gpp_ts38215}. Obsadenosť bunky LTE sa vyjadruje podielom použitých blokov PRB \cite{3gpp_ts36314}.
+
+\section{Koexistencia technológií v pásme 5,9 GHz}\label{sec:p1.6}
+
+ITS-G5 aj NR-V2X sú určené pre to isté pásmo 5,9 GHz. Ak pracujú na tom istom alebo susednom kanáli, navzájom sa rušia. ITS-G5 počúva kanál podľa energie a pred cudzím signálom ustúpi. NR-V2X vysiela v pevných časových intervaloch a ITS-G5 nevníma. Bazzi a kol. ukázali, že pri spoločnom kanáli sa dosah ITS-G5 výrazne zhorší, zatiaľ čo LTE-V2X je zasiahnutý len málo \cite{bazzi2020coexistence}. Rozhodnutie Komisie (EÚ) 2020/1426 harmonizuje pásmo 5 875–5 935 MHz pre bezpečnostné aplikácie ITS technologicky neutrálne \cite{eu_2020_1426}, preto sa skúma buď spoločný kanál s mechanizmami koexistencie \cite{etsi_tr103766}, alebo rozdelenie pásma na kanály pre jednotlivé technológie. Ďalší zdroj rušenia je vyžarovanie mimo pásma zo susedného pásma Wi-Fi 6E (5945–6425 MHz), ktoré v EÚ upravuje ECC/DEC/(20)01 a vykonávacie rozhodnutie Komisie 2021/1067 \cite{ecc_dec_20_01} \cite{eu_2021_1067}.
+
+\section{Požiadavky a metriky}\label{sec:p1.7}
+
+3GPP TS 22.186 definuje spoľahlivosť V2X ako podiel správ doručených v rámci požadovaného oneskorenia na danú vzdialenosť \cite{3gpp_ts22186}. Pre pokročilé služby uvádza rozpočty oneskorenia od 3 do 100 ms. Práca používa rozpočet 100 ms, ktorý zodpovedá službám kooperatívneho povedomia. Metodika 3GPP TR 37.885 definuje metriky podiel prijatých paketov (PRR) v závislosti od vzdialenosti a čas medzi príjmami (PIR) \cite{3gpp_tr37885}. Vek informácie (AoI) \cite{kaul2012aoi} vyjadruje, ako stará je najnovšia informácia, ktorú príjemca o odosielateľovi má. Pre radič semafora a pre bezpečnosť v križovatke je to prirodzenejšia veličina než samotné PRR.
+

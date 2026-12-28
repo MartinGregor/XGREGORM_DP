@@ -1,0 +1,25 @@
+\chapter{Záver}\label{chap:p9}
+
+Práca sa zaoberala výberom rádiovej prístupovej technológie pre správy V2X vo vozidle, ktoré má rozhrania ITS-G5 (802.11p), NR-V2X (PC5) a LTE. Navrhla metódu, ktorá rozhoduje podľa priamo nameranej spoľahlivosti doručenia, teda podielu správ od susedov doručených každou technológiou v rozpočte 100 ms. Meranie umožňuje jeden bajt s poradovým číslom a značkou technológie v rezervovanom poli hlavičky GeoNetworking. Rozhodnutie je pravdepodobnostné s hysteréziou, aby sa vozidlá nepresúvali hromadne. Metódu dopĺňa rýchla reakcia na prudký pokles kvality, výber technológie pre správy CPM a predikcia z mapy kvality s kontrolou čerstvosti.
+
+Na vyhodnotenie vzniklo simulačné prostredie postavené na ns-3, SUMO a VaN3Twin s mestským kanálom 3GPP a budovami, koexistenciou 802.11p a NR, riadením zahltenia podľa ETSI, podpismi a plnou záťažou správ CAM, CPM, SPATEM a MAPEM. Metóda sa porovnala so stavom bez reaktívnej logiky, s tromi metódami z literatúry a s nerealizovateľnými orákulami. Testovalo sa na vlastnej mape, pri hustote 70 až 1000 vozidiel, na dvoch publikovaných scenároch mesta Bologna a v druhom simulátore.
+
+Hlavné zistenia:
+
+\begin{enumerate}
+\item Výber podľa nameranej kvality preukázateľne zlepšuje doručenie CAM vo všetkých scenároch. Pri lokálnych zhoršeniach a hustej premávke zlepšuje aj uplink k infraštruktúre, vek informácie a spravodlivosť medzi vozidlami. Zisk rastie s nerovnorodosťou prostredia a s hustotou: od +1,8 bodu v ustálenom meste po +13 bodov pri lokálnych zhoršeniach a +11,5 bodu pri hustej premávke.
+\item Metóda prekonáva publikované metódy, ktoré rozhodujú podľa nepriamych ukazovateľov (Khalid a kol. 2024, Mir a kol. 2015, DICART 2022), na vlastnej mape aj na scenároch Bologna.
+\item Predikcia kvality má malú hornú hranicu prínosu (do +1,1 bodu). Mapa bez kontroly a naučené modely pri zmenách škodia. Rýchla reakcia na meranie prináša viac než predikcia a v dvoch z troch scenárov so zónami dosahuje úroveň dokonalej okamžitej znalosti.
+\item Metóda je jednoduchá, lacná na výpočet, nepotrebuje infraštruktúru ani synchronizované hodiny a jej jadro je nezávislé od simulátora.
+\end{enumerate}
+
+Ďalšia práca. Najdôležitejším krokom je overenie na reálnych jednotkách s dvoma rádiami, napríklad na experimentálnom zariadení podobnom tomu, ktoré použili Khalid a kol. \cite{khalid2024hybrid}. Ďalej by bolo vhodné:
+
+\begin{itemize}
+\item normalizovať značku poradového čísla a technológie (napríklad ako rozšírenie CAM),
+\item vyhodnotiť kombináciu Q + QF + CPM-Q a rozšírenie CPM-Q na scenároch Bologna,
+\item zopakovať porovnanie s ray tracingom VaN3Twin a s NR so sensingom,
+\item doplniť výber medzi priamou komunikáciou a 5G Uu pre služby s dlhším rozpočtom oneskorenia,
+\item rozšíriť meranie kvality na ďalšie typy správ (VAM, DENM).
+\end{itemize}
+

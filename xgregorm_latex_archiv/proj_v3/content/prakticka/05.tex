@@ -1,0 +1,117 @@
+\chapter{Navrhovaná metóda: výber technológie podľa nameranej kvality}\label{chap:p5}
+
+\section{Vymedzenie voči existujúcim riešeniam}\label{sec:p5.0}
+
+Publikované metódy výberu technológie (časti~\ref{sec:aMir} až~\ref{sec:aMapy}) rozhodujú podľa veličín, ktoré s kvalitou doručenia súvisia len nepriamo: obsadenosti kanála, oneskorenia, vzdialenosti odosielateľov alebo nominálnej rýchlosti. To, o čo vozidlu ide, teda či susedia jeho správu dostanú včas, priamo nemerajú. Tabuľka~\ref{tab:p5.0} zhŕňa rozdiely.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\caption{Porovnanie navrhovanej metódy s publikovanými prácami.}\label{tab:p5.0}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+\hline
+Vlastnosť & Mir 2015 (LD) & DICART 2022 & Khalid 2024 (KH) & Posilňované učenie 2024 \cite{Sol14} & Táto práca (Q) \\ \hline
+Podľa čoho rozhoduje & záťaž kanála & voľná kapacita, oneskorenie odoslania & oneskorenie, vzdialenosti odosielateľov & naučená odmena & podiel správ od susedov doručených načas, pre každú technológiu \\ \hline
+Meria straty? & nie & nie & nie & nepriamo & áno, z poradových čísel \\ \hline
+Prevádzka navyše & žiadna & kontrolné správy na oboch rozhraniach & žiadna & učenie & 1 bajt v existujúcom poli a skúšobné správy raz za 2 s \\ \hline
+Potrebuje presne zladené hodiny & nie & áno & áno & podľa návrhu & nie \\ \hline
+Bráni hromadnému prepnutiu & nie & nie & nie & nie & áno \\ \hline
+Overenie & simulácia & OMNeT++ & skutočné zariadenia & simulácia & ns-3 a SUMO s budovami, rušením a riadením zahltenia; 2 publikované scenáre; OMNeT++ \\ \hline
+Porovnanie s inými metódami & jednoduché stratégie & – & pevné použitie jednej technológie & jednoduché pravidlá & LD, DICART, KH, pevné rozdelenia, horná hranica \\ \hline
+\end{tabularx}
+\end{table}
+
+Prínos práce oproti literatúre je v štyroch bodoch:
+
+\begin{enumerate}
+\item Vozidlo priamo meria spoľahlivosť podľa definície 3GPP (podiel správ doručených načas) zvlášť pre každú technológiu, bez zväčšenia správy a bez infraštruktúry.
+\item Pravidlo prepínania bráni tomu, aby všetky vozidlá v okolí prepli naraz, a rozšírenia ho zrýchľujú a používajú aj pre správy CPM.
+\item Práca určuje, koľko by mohla priniesť aj dokonalá predpoveď kvality, a teda koľko môže akákoľvek predpovedná metóda ešte získať.
+\item Porovnanie s metódami z literatúry prebehlo za rovnakých podmienok, na publikovaných scenároch mesta Bologna aj v druhom simulátore.
+\end{enumerate}
+
+\section{Princíp a požiadavky}\label{sec:p5.1}
+
+Navrhovaná metóda Q vychádza z troch požiadaviek:
+
+\begin{enumerate}
+\item Rozhoduje každé vozidlo samo. Metóda nepotrebuje RSU, server ani mapu, pretože priama komunikácia musí fungovať aj bez infraštruktúry.
+\item Používa len to, čo vozidlo naozaj má: obsah a čas správ, ktoré prijalo, vlastné merania kanála, vlastnú polohu a trasu. Polohy ostatných vozidiel zo simulátora ani poloha zón nie sú vstupom.
+\item Meria cieľovú veličinu priamo. Cieľom CAM je, aby ju susedia dostali načas. Spoľahlivosť podľa 3GPP TS 22.186 je podiel správ doručených v rámci rozpočtu oneskorenia \cite{3gpp_ts22186}. Metóda odhaduje práve túto veličinu, zvlášť pre každú priamu technológiu.
+\end{enumerate}
+
+Vozidlo, samozrejme, nevie, či jeho vlastnú CAM sused dostal. Potvrdenia by stáli ďalšiu prevádzku. Vozidlo však vidí, ako dobre dostáva CAM od susedov. V pásme 5,9 GHz je spojenie medzi dvoma vozidlami približne symetrické: rovnaká vzdialenosť, budovy, tienenie aj prostredie, v ktorom je rušenie. Podiel CAM, ktoré vozidlo od susedov prijme načas technológiou \textit{k}, je preto dobrý odhad toho, ako by technológia \textit{k} doručovala jeho vlastné CAM. Symetria nie je dokonalá, pretože rušenie pri prijímači sa môže líšiť. Odhad však zachytí presne tie javy, ktoré nepriame ukazovatele nevidia: NLOS za rohom, lokálne rušenie a kolízie v konkrétnom mieste.
+
+\section{Značkovanie správ}\label{sec:p5.2}
+
+Aby prijímač vedel určiť stratené správy, potrebuje poznať poradie správ odosielateľa a technológie, ktorými každá správa odišla. CAM ani hlavička GeoNetworking také pole nemajú. Základná hlavička GeoNetworking však obsahuje rezervovaný bajt (pole \textit{Reserved}), ktorý norma vyžaduje nastaviť na 0 a prijímač ho ignoruje \cite{etsi_en302636_4_1}. Prepínač ciest doň zapíše:
+
+\begin{itemize}
+\item bit 7: CAM bola odoslaná cez 802.11p,
+\item bit 6: CAM bola odoslaná cez NR-V2X,
+\item bity 0–5: poradové číslo CAM modulo 64.
+\end{itemize}
+
+Veľkosť správy sa tým nemení a zariadenia, ktoré značku nepoznajú, ju ignorujú. Ide však o rozšírenie normy, pretože pole je formálne rezervované. Pri nasadení by sa značka musela normalizovať, napríklad ako rozšírenie CAM alebo ako vlastné pole GeoNetworking. Prijímač pri každej kópii zaznamená technológiu, ktorou prišla, značku a oneskorenie, teda rozdiel času prijatia a času vzniku CAM (pole \textit{generationDeltaTime}).
+
+\section{Odhad spoľahlivosti}\label{sec:p5.3}
+
+Prijímač udržiava pre každého suseda krátky zoznam CAM čakajúcich na vyhodnotenie. CAM sa uzavrie 200 ms po prvom prijatí. Do tej doby mohli prísť jej kópie všetkými technológiami a oneskorená kópia by po rozpočte 100 ms aj tak nebola načas. Pri uzavretí sa pre každú technológiu \textit{k}, ktorú značka uvádza, pripočíta:
+
+\begin{itemize}
+\item k očakávaným CAM 1 plus počet CAM, ktoré v poradových číslach od posledného vyhodnotenia chýbajú a mali ísť technológiou \textit{k}. Predpokladá sa, že chýbajúca CAM išla rovnakými technológiami ako predchádzajúca prijatá CAM toho suseda,
+\item k doručeným načas 1, ak CAM prišla technológiou \textit{k} s oneskorením do 100 ms.
+\end{itemize}
+
+Medzera dlhšia než 3 s sa považuje za nový kontakt a chýbajúce CAM sa vtedy nepočítajú. Keďže CAM chodia najviac 10-krát za sekundu, za 3 s ich odíde najviac 30, takže poradové číslo modulo 64 sa v rámci jedného kontaktu nemôže pretočiť a počet chýbajúcich CAM je jednoznačný. Do odhadu vstupujú len susedia do 100 m, teda vzdialenosť, v ktorej sa meria aj hlavná metrika.
+
+Spoľahlivosť technológie \textit{k} je pomer kĺzavých súčtov doručených načas a očakávaných:
+
+\[
+\hat{R}_k(t) = \frac{\sum_i w_i(t)\, d_{k,i}}{\sum_i w_i(t)\, e_{k,i}}, \qquad w_i(t) = e^{-(t-t_i)/\tau},
+\]
+
+kde $e_{k,i}$ a $d_{k,i}$ sú očakávané a načas doručené CAM vyhodnotené v čase $t_i$. Zabúdanie s časovou konštantou $\tau = 2$ s sa počíta v krokoch po 100 ms. Odhad je platný, keď má každá technológia v okne aspoň 10 očakávaných CAM (pri $\tau$ = 2 s zodpovedá kĺzavý súčet približne CAM za posledné 2 s). Kým odhad nie je platný, vozidlo nemení hlavnú technológiu.
+
+Príklad. Sused S posiela CAM s poradovými číslami 10, 11 a 12. Jeho hlavná technológia je 802.11p. CAM 11 je skúška, preto odišla oboma technológiami. Vozidlo prijme CAM 10 cez 802.11p s oneskorením 25 ms a CAM 11 cez NR s oneskorením 18 ms. Kópia CAM 11 cez 802.11p sa stratí. CAM 12 príde cez 802.11p s oneskorením 140 ms, pretože dlho čakala na bránu DCC. Po uzavretí všetkých troch má 802.11p 3 očakávané CAM (10, 11, 12) a 1 doručenú načas (10). CAM 11 sa stratila a CAM 12 prišla po rozpočte. NR má 1 očakávanú a 1 doručenú načas. V tomto krátkom úseku by bola spoľahlivosť 802.11p 1/3 a NR 1/1. V skutočnosti sa súčty kĺzavo zbierajú od všetkých susedov do 100 m za približne 2 s, teda zo stoviek CAM, takže jednotlivé straty odhad nerozkolíšu. Neskorá CAM 12 ukazuje, že metóda vníma aj zahltenie: CAM doručená po rozpočte sa počíta ako zlyhanie, hoci prišla.
+
+Relatívne oneskorenie. Oneskorenie sa počíta ako rozdiel časov z dvoch rôznych hodín, prijímača a odosielateľa. Pri nesynchronizovaných hodinách obsahuje stály posun. Voliteľne preto metóda od surového oneskorenia odčíta jeho kĺzavé minimum za posledných 10 s zo všetkých správ toho istého odosielateľa. Stály posun hodín sa tak vyruší a ako oneskorená sa započíta len správa, ktorá prišla neskoro oproti ostatným od rovnakého odosielateľa. Minimum sa udržiava monotónnou frontou v konštantnom amortizovanom čase.
+
+\section{Rozhodovacie pravidlo}\label{sec:p5.4}
+
+Vozidlo má hlavnú technológiu, ktorou posiela CAM. Raz za sekundu vyhodnotí zisk druhej priamej technológie:
+
+\[
+g = \hat{R}_{\text{druhá}} - \hat{R}_{\text{hlavná}} .
+\]
+
+Ak $g \ge m$ (rezerva $m = 0{,}05$) a druhá technológia nie je zahltená (obsadenosť pod 0,3, teda stav Relaxed podľa DCC), vozidlo na ňu prejde s pravdepodobnosťou $\min(1, g / 0{,}4)$. Obsadenosť 802.11p je CBR merané podľa TS 102 687. Obsadenosť NR je SL-CBR, ktoré 5G-LENA nepočíta, preto sa odhaduje z dekódovaných riadiacich kanálov PSCCH ako podiel obsadených podkanálov a slotov za 100 ms. Ide o dolný odhad, pretože nedekódované prenosy v ňom chýbajú (kapitola~\ref{sec:p8.3}).
+
+Pravdepodobnostné prepnutie má zabrániť hromadnému správaniu. Ak všetky vozidlá v oblasti zmerajú, že NR je lepšie, a naraz naň prejdú, NR sa zahltí, zhorší sa a všetky sa vrátia späť. Systém by tak kmital. Pri náhodnom prepnutí s pravdepodobnosťou úmernou zisku sa v jednom kroku presunie len časť vozidiel. Zvyšné vidia účinok presunu v ďalšom meraní a podľa neho sa rozhodnú. Takéto hromadné prepínanie bolo v práci pozorované pri pravidle podľa záťaže LTE (kapitola~\ref{sec:p6.1}), kde všetky vozidlá vypli zálohu naraz. Rezerva $m$ a jednosekundová perióda tvoria hysteréziu, ktorá bráni prepínaniu pri šume odhadu.
+
+Skúšky. Na to, aby vozidlo odhadlo kvalitu druhej technológie, musí ňou niečo počuť. Keby každé vozidlo posielalo len hlavnou technológiou, vozidlá na 802.11p by NR nikdy nepočuli a naopak. Preto vozidlo raz za 2 s (0,5 Hz) pošle kópiu CAM aj druhou technológiou. Kópia nesie značku oboch technológií, takže prijímač môže porovnať obe cesty na tej istej správe. Skúšky predstavujú hlavnú cenu metódy (kapitola~\ref{sec:p7.6}).
+
+Rozšírenie o mobilnú sieť. Mobilná sieť sa do výberu medzi priamymi technológiami nezapája, pretože susedné vozidlá nedosiahne. Pridáva sa len pre uplink k radiču semafora, keď je vozidlo od RSU ďalej než 150 m.
+
+\section{Rozšírenia}\label{sec:p5.5}
+
+Rýchla reakcia (QF). Okno s $\tau$ = 2 s a perióda 1 s robia z Q pomalý regulátor. Pri vjazde do zóny so stratou 70 \% trvá niekoľko sekúnd, kým sa zhoršenie prejaví v odhade a padne rozhodnutie. QF preto popri dlhom okne počíta spoľahlivosť hlavnej technológie aj v krátkom okne ($\tau$ = 0,5 s) a kontroluje ju každých 100 ms. Ak je krátke okno horšie než dlhé o viac než 0,15 (pri aspoň 5 očakávaných CAM) a druhá technológia je podľa dlhého okna lepšia než hlavná v krátkom okne o viac než rezervu $m$ a nie je zahltená, vozidlo prepne hneď, bez losovania. Prepne najviac raz za sekundu. Prudký pokles je silný dôkaz zmeny podmienok, nie šum. Rýchla reakcia nekoliduje s ochranou pred hromadným prepnutím, pretože prudký pokles postihuje len vozidlá na danom mieste, nie celú oblasť.
+
+CPM podľa kvality (CPM-Q). V základnej metóde ide CPM hlavnou technológiou ako CAM. CPM sú však veľké a ich správanie pri zaťažení je iné. Pri CPM-Q sa CPM posiela cez 802.11p, ak 802.11p nie je podľa merania horšie než NR o viac než rezervu $m$, inak cez NR. Rozhodnutie je nezávislé od CAM. Záťaž sa tak rozloží medzi obe technológie a CPM neopustí 802.11p len preto, že CAM našli o kúsok lepšiu cestu.
+
+Predikcia s kontrolou čerstvosti (PX). Vozidlá posielajú merania spoľahlivosti a obsadenosti do zdieľanej mapy kvality. Je to mriežka buniek 20 $\times$ 20 m so zabúdaním s časovou konštantou 30 s, ktorá by v realite bežala na serveri a hlásenia by išli cez LTE. Vozidlo zo svojej trasy (navigácia) a rýchlosti určí body, kde bude o 1, 2 a 3 s, a z mapy odhadne kvalitu v nich. Mapa však obsahuje minulosť. Keď sa podmienky zmenia, mapa vozidlo zavádza. PX preto mapu použije len ak súhlasí s aktuálnym meraním: hodnota v bunke, kde vozidlo práve je, sa musí s jeho meraním zhodovať do 0,15 pre obe technológie. Pri čerstvej mape:
+
+\begin{itemize}
+\item prepne vopred, keď mapa na trase sľubuje väčší zisk než teraz a druhá technológia teraz nie je preukázateľne horšia,
+\item zabráni zbytočnému prepnutiu, keď je druhá technológia teraz lepšia, ale na trase bude preukázateľne horšia.
+\end{itemize}
+
+Pri nesúhlase rozhoduje len meranie, rovnako ako pri Q.
+
+\section{Zložitosť a realizovateľnosť}\label{sec:p5.6}
+
+Pre každého suseda si metóda pamätá niekoľko čísel: posledné poradové číslo a čas, stav kĺzavého minima oneskorenia a CAM čakajúce na uzavretie (najviac niekoľko). Na vozidlo pripadá dvojica kĺzavých súčtov pre každú technológiu a okno. Výpočet je pri každej prijatej CAM konštantný a rozhodnutie stojí niekoľko porovnaní raz za sekundu, pri QF raz za 100 ms. Metóda je teda nenáročná na palubný počítač vozidla.
+
+Jadro metódy je napísané ako samostatná knižnica v jazyku C++17 bez závislosti od simulátora (\texttt{xgregorm-qos-core.h}). Obsahuje záznam CAM, uzavretie, počítanie chýbajúcich poradových čísel, zabúdanie, relatívne oneskorenie, rozhodnutie Q, QF aj PX. Simulátor dodáva len čas, prijaté značky, oneskorenie, zoznam susedov a náhodné číslo. Ten istý kód je preto použitý v ns-3 aj v OMNeT++ (kapitola~\ref{sec:p7.10}) Prenos do skutočnej palubnej jednotky by nevyžadoval zmenu logiky metódy, v práci sa však neoveroval.
+

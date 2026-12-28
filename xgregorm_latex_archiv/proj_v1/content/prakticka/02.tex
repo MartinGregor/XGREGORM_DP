@@ -1,0 +1,65 @@
+\chapter{Výber rádiovej technológie v hybridných sieťach vozidiel}\label{chap:p2}
+
+\section{Prehľad prístupov}\label{sec:p2.1}
+
+Výber RAT vo vozidlových sieťach sa skúma od čias, keď sa 802.11p a LTE vnímali ako konkurenti \cite{abboud2016interworking}. Prístupy možno rozdeliť do piatich skupín:
+
+\begin{enumerate}
+\item Statické pravidlá. Technológia je pevne daná pre typ správy, aplikáciu alebo vybavenie vozidla, alebo sa správy rozdeľujú v pevnom pomere. Sú jednoduché, nereagujú však na stav siete.
+\item Pravidlá podľa záťaže. Vozidlo prejde na inú technológiu, keď je kanál preťažený (CBR, dĺžka fronty, PRB). Typický príklad je práca Mira a kol. \cite{mir2015qosrat}.
+\item Viackriteriálne rozhodovanie (MCDM). Viac ukazovateľov (kapacita, oneskorenie, cena) sa váhovo kombinuje, napríklad metódou TOPSIS \cite{hwang1981topsis}. Príklad je DICART \cite{karoui2022dicart} \cite{karoui2021thesis}.
+\item Pravidlá a stromy nad štatistikami príjmu. Vozidlo počíta štatistiky z prijatých správ (oneskorenie, vzdialenosť odosielateľov) a podľa nich vyberie technológiu \cite{khalid2024hybrid}.
+\item Učenie a predikcia. Posilňované učenie \cite{yacheur2024drl}, kontextové bandity, predikcia kvality z máp rádiového prostredia alebo z historických meraní \cite{brehon2025multirat}.
+\end{enumerate}
+
+\section{Výber podľa záťaže: Mir a kol. (2015)}\label{sec:p2.2}
+
+Mir, Toutouh, Filali a Alba navrhli algoritmus, ktorý presúva vozidlá medzi ad hoc sieťou 802.11p a LTE podľa záťaže siete a požiadaviek aplikácie na kvalitu služby \cite{mir2015qosrat}. Základnou technológiou je 802.11p a na LTE vozidlo prejde, keď ukazovateľ záťaže prekročí prah. Práca je referencia pre celú skupinu pravidiel podľa záťaže. Pre porovnanie bola metóda implementovaná ako LD: pri obsadenosti kanála 802.11p nad 0,3 (hranica stavov ETSI DCC) prejde vozidlo na druhú technológiu.
+
+\section{Viackriteriálny výber: DICART (Karoui a kol., 2022)}\label{sec:p2.3}
+
+Karoui, Mamadou a Chalhoub navrhli distribuovaný kontextový výber technológie DICART pre siete C-ITS \cite{karoui2022dicart}. Podrobnosti sú v dizertácii M. Karoui \cite{karoui2021thesis}. Vozidlo hodnotí každé rozhranie podľa dvoch kritérií: voľnej kapacity (súčin voľného podielu kanála a rýchlosti rozhrania) a oneskorenia v prístupovej vrstve. Kritériá spája metódou TOPSIS, teda vyberie alternatívu najbližšiu k ideálnemu riešeniu a najvzdialenejšiu od najhoršieho \cite{hwang1981topsis}. Oneskorenie sa meria kontrolnými správami, ktoré vozidlo periodicky posiela oboma rozhraniami. Okno merania sa prispôsobuje rýchlosti vozidla. Autori metódu overili v simulátore OMNeT++.
+
+\section{Rozhodovací strom nad štatistikami príjmu: Khalid a kol. (2024)}\label{sec:p2.4}
+
+Khalid, Maglogiannis, Naudts, Shahid a Moerman z IDLab (imec, Gentská univerzita) navrhli výber medzi DSRC (802.11p), C-V2X PC5 a 5G Uu pre každú plánovanú správu \cite{khalid2024hybrid}. Z CAM prijatých za posledných 5 s vozidlo počíta priemerné oneskorenie každej technológie, vzdialenosti odosielateľov a hustotu správ. Rozhodovací strom potom vyberie technológiu. Ak je oneskorenie 802.11p pod limitom a 95 \% odosielateľov počutých cez PC5 je bližšie než dosah 802.11p (125 m), použije 802.11p. Inak, ak sú splnené podmienky pre PC5 (dosah 250 m), použije PC5, inak Uu. Pri rýchlosti nad 100 km/h pridá druhú technológiu. Metóda bola overená na experimentálnom zariadení a autori uvádzajú zlepšenie oneskorenia, spoľahlivosti a doručenia oproti statickému použitiu jednej technológie. V práci je implementovaná ako KH.
+
+\section{Posilňované učenie}\label{sec:p2.5}
+
+Yacheur, Ahmed a Mosbah použili hlboké posilňované učenie na výber RAT v hybridnej sieti vozidiel \cite{yacheur2024drl}. Agent sa učí politiku, ktorá maximalizuje odmenu odvodenú z kvality služby. Takéto prístupy sú flexibilné, potrebujú však dlhé učenie a ich správanie mimo podmienok, na ktorých sa učili, je ťažko predvídateľné. Kapitola~\ref{chap:p6} a výsledky ukazujú, že práve prenos naučeného správania na nevidené podmienky je pri výbere RAT hlavný problém.
+
+\section{Mapy kvality a predikcia}\label{sec:p2.6}
+
+Mapa rádiového prostredia uchováva namerané hodnoty kvality v priestore. Vozidlo podľa nej môže prepnúť technológiu ešte pred vjazdom do miesta, kde je jedna z technológií zlá. Bréhon-Grataloup, Kacimi a Beylot experimentálne skúmali spoľahlivú viac-RAT konektivitu v meste s rozdelením priestoru na mriežku a výberom pred vstupom do bunky \cite{brehon2025multirat}. Pre 5G existujú v 3GPP aj mechanizmy predikcie kvality služby, pri ktorých sieť oznamuje očakávanú kvalitu na trase vozidla \cite{3gpp_ts23287}. Slabinou máp je, že obsahujú minulosť. Keď sa podmienky zmenia (nová prekážka, zmena záťaže), mapa vozidlo nejaký čas vedie zle.
+
+\section{Vymedzenie práce voči literatúre}\label{sec:p2.7}
+
+Publikované metódy rozhodujú podľa nepriamych ukazovateľov kvality: obsadenosti, oneskorenia, vzdialenosti, nominálnej rýchlosti. To, čo chce vozidlo dosiahnuť (aby susedia dostali jeho správu načas), priamo nemerajú. Tabuľka~\ref{tab:p2.1} zhŕňa rozdiely.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\caption{Porovnanie navrhovanej metódy s publikovanými prácami.}\label{tab:p2.1}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+\hline
+Vlastnosť & Mir 2015 (LD) & DICART 2022 & Khalid 2024 (KH) & DRL 2024 & Táto práca (Q) \\ \hline
+Rozhodovací vstup & záťaž kanála & voľná kapacita, oneskorenie v prístupovej vrstve & oneskorenie, vzdialenosti odosielateľov & odmena QoS & podiel správ susedov doručených načas, po technológiách \\ \hline
+Meria straty? & nie & nie & nie & nepriamo & áno, z poradových čísel \\ \hline
+Réžia & žiadna & kontrolné správy na oboch rozhraniach & žiadna & učenie & 1 bajt v existujúcom poli + skúšky 0,5 Hz \\ \hline
+Potrebuje synchronizované hodiny & nie & áno (oneskorenie) & áno (jednosmerné oneskorenie) & podľa návrhu & nie (relatívne oneskorenie) \\ \hline
+Ochrana pred hromadným prepnutím & nie & nie & nie & nie & áno (pravdepodobnostné prepnutie, hysterézia) \\ \hline
+Overenie & simulácia, 802.11p + LTE & OMNeT++ & experimentálne zariadenie & simulácia & ns-3 + SUMO s mestským kanálom, koexistenciou a DCC; 2 publikované scenáre; OMNeT++ \\ \hline
+Porovnanie s inými metódami & jednoduché stratégie & – & statické použitie & heuristiky & LD, DICART, KH, statické, horná hranica \\ \hline
+\end{tabularx}
+\end{table}
+
+Vlastný prínos práce oproti literatúre spočíva v štyroch bodoch:
+
+\begin{enumerate}
+\item Priame meranie spoľahlivosti podľa definície 3GPP (doručené načas / očakávané) zvlášť pre každú technológiu, bez zmeny veľkosti správy a bez infraštruktúry.
+\item Rozhodovacie pravidlo odolné voči hromadnému správaniu a rozšírenia, ktoré ho zrýchľujú (rýchla reakcia) a rozširujú na ďalšie typy správ (CPM).
+\item Kvantifikácia hornej hranice predikcie pomocou orákul s dokonalou znalosťou. Výsledok ukazuje, koľko zostáva na stole pre akúkoľvek predikčnú metódu.
+\item Férové porovnanie s metódami z literatúry na tých istých scenároch a náhodách, vrátane publikovaných scenárov mesta Bologna a nezávislej implementácie v druhom simulátore.
+\end{enumerate}
+

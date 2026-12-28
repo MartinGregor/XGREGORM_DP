@@ -1,0 +1,53 @@
+\chapter{Návrh vylepšenia mechanizmov}\label{chap:a6}
+
+\section{Zjednodušenie komplexnosti}
+
+\subsection{Lightweight Context-Aware Routing}
+
+Navrhovaný prístup predstavuje zjednodušenú verziu kontextovo orientovaného routingu, ktorý redukuje počet vstupných parametrov na minimálnu, ale efektívnu množinu. Namiesto komplexného spracovania viacerých kontextových informácií sa využívajú iba tri základné metriky: rýchlosť vozidla, počet susedných uzlov (neighbor density) a vzdialenosť k cieľu.
+
+Routing rozhodovanie je založené na váhovanej kombinácii týchto parametrov. Uzly s nižšou rýchlosťou a vyššou hustotou susedov sú preferované, pretože poskytujú stabilnejšie komunikačné spojenia. Tento prístup znižuje výpočtovú náročnosť oproti plnohodnotným context-aware riešeniam a zároveň zachováva schopnosť adaptácie na dynamické podmienky v sieti.
+
+Hlavným prínosom je zvýšenie stability routing rozhodnutí a zníženie počtu prerušení spojenia v prostredí s vysokou mobilitou.
+
+\subsection{Link Stability-based Routing}
+
+Tento prístup sa zameriava na predikciu stability komunikačných spojení medzi uzlami na základe ich relatívneho pohybu. Základnou myšlienkou je, že spojenia medzi vozidlami s podobnou rýchlosťou a smerom pohybu majú vyššiu pravdepodobnosť dlhodobej existencie.
+
+Stabilita linku je definovaná ako inverzná hodnota rozdielu rýchlostí medzi susednými uzlami. Routing algoritmus preferuje uzly s najvyššou odhadovanou stabilitou spojenia, čím sa minimalizuje riziko prerušení komunikácie.
+
+Tento prístup nevyžaduje zložité predikčné modely, jeho hlavným prínosom je zvýšenie spoľahlivosti prenosu a zníženie potreby retransmisií.
+
+\subsection{Lightweight Multipath Forwarding}
+
+Navrhovaný mechanizmus predstavuje zjednodušenú verziu multipath routingu, ktorá využíva iba dve paralelné trasy: primárnu a záložnú. Primárna trasa je používaná pre štandardný prenos dát, zatiaľ čo záložná trasa slúži ako fallback v prípade zlyhania spojenia.
+
+Na rozdiel od klasického multipath routingu, ktorý môže generovať vysoký overhead, tento prístup minimalizuje počet aktívnych ciest a tým znižuje záťaž siete. Mechanizmus je aktivovaný iba v prípade detekcie straty spojenia alebo výrazného zhoršenia kvality linku.
+
+Hlavným prínosom je zvýšenie odolnosti siete voči výpadkom spojenia pri zachovaní nízkej režijnej náročnosti.
+
+\subsection{SNR-aware Greedy Forwarding}
+
+Tento prístup rozširuje klasický greedy forwarding algoritmus o informácie o kvalite signálu (Signal-to-Noise Ratio). Výber ďalšieho hopu je založený nielen na geografickej vzdialenosti k cieľu, ale aj na kvalite komunikačného kanála.
+
+Každý susedný uzol je ohodnotený kombinovanou metrikou, ktorá zahŕňa vzdialenosť k cieľu a aktuálnu hodnotu SNR. Uzly s vyššou kvalitou signálu majú vyššiu prioritu, čo vedie k zníženiu počtu stratených paketov a retransmisií.
+
+Tento prístup zlepšuje spoľahlivosť komunikácie v prostredí s variabilnými rádiovými podmienkami bez výrazného zvýšenia komplexity.
+
+\subsection{Junction-aware Routing}
+
+Navrhovaný mechanizmus využíva špecifiká mestského prostredia, najmä význam dopravných križovatiek (junctions) ako kľúčových bodov pre komunikáciu. Križovatky sú identifikované ako oblasti s vyššou hustotou vozidiel a častejšou interakciou medzi uzlami.
+
+Routing algoritmus preferuje uzly nachádzajúce sa v blízkosti križovatiek, pretože tieto lokality poskytujú vyššiu pravdepodobnosť dostupnosti ďalších prepojovacích uzlov. Tento prístup zvyšuje šancu úspešného doručenia paketov v mestskom prostredí s dynamickou mobilitou.
+
+Hlavným prínosom je zlepšenie konektivity a zníženie počtu prerušených trás v urban scenároch.
+
+\section{Vlastný prístup}
+
+\subsection{Density-based Adaptive Routing}
+
+Navrhovaný adaptívny routing mechanizmus dynamicky prispôsobuje svoju stratégiu na základe lokálnej hustoty siete. Hustota je definovaná ako počet susedných uzlov v komunikačnom dosahu.
+
+V hustých oblastiach sieťového prostredia algoritmus preferuje krátke a stabilné spojenia, prípadne využíva multipath forwarding na zvýšenie priepustnosti. V riedkych oblastiach sa naopak kladie dôraz na maximalizáciu dosahu a udržanie konektivity, čo vedie k preferencii uzlov s najväčšou geografickou progresiou smerom k cieľu.
+
+Tento adaptívny prístup umožňuje efektívne fungovanie v rôznych scenároch VANET prostredia bez potreby manuálneho nastavovania parametrov. Hlavným prínosom je zvýšenie robustnosti routingu v dynamicky sa meniacich podmienkach, ako aj optimalizácia využitia sieťových zdrojov.

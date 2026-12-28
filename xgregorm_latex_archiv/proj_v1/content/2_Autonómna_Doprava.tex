@@ -1,0 +1,77 @@
+\chapter{Autonómna doprava}\label{chap:a2}
+
+Autonómna doprava predstavuje jeden z najvýznamnejších technologických trendov v oblasti mobility a inteligentných dopravných systémov. Jej cieľom je zvýšiť bezpečnosť cestnej premávky, efektivitu dopravy a prehľad o celkovom stave dopravnej situácie.
+
+
+\subsection{Úrovne autonómie vozidiel (SAE klasifikácia)}
+
+Úrovne autonómie motorového vozidla sú definované organizáciou SAE International, ktorá vytvorila štandard klasifikujúci mieru automatizácie riadenia vozidla. Tento štandard rozlišuje šesť úrovní autonómie, od úplne manuálneho riadenia (úroveň 0) až po plne autonómnu jazdu (úroveň 5). Úrovne sa potom dajú rozdeliť na 2 kategórie, ovládané primárne človekom (0-2) a ovládané primárne systémom/vozidlom (3-5)\cite{SAE-J3016}.
+
+\begin{itemize}
+
+\item \textbf{Úroveň 0 – Bez automatizácie} \\
+Na tejto úrovni je vozidlo plne riadené vodičom a všetky jazdné úlohy vykonáva človek. Vozidlo môže obsahovať iba základné varovné systémy, napríklad upozornenie na opustenie jazdného pruhu \cite{SAE-J3016} \cite{SAE-J30160}.
+
+\item \textbf{Úroveň 1 – Asistencia vodiča} \\
+Vozidlo dokáže automaticky vykonávať jednu konkrétnu funkciu, napríklad adaptívny tempomat alebo asistenciu udržiavania v jazdnom pruhu. Vodič však musí mať neustále kontrolu nad riadením \cite{SAE-J3016} \cite{SAE-J30160}.
+
+\item \textbf{Úroveň 2 – Čiastočná automatizácia} \\
+Systém dokáže súčasne ovládať riadenie aj zrýchľovanie alebo brzdenie vozidla. Vodič však musí neustále sledovať situáciu na ceste a byť pripravený prevziať kontrolu. Rozdiel oproti úrovni 1 je teda v počte operácií ovládaných systémom nie v type operácií. Toto je aktuálne kategória v ktorej sa nachádza najväčší počet vozidiel v USA \cite{SAE-2}.
+
+\item \textbf{Úroveň 3 – Podmienená automatizácia} \\
+Vozidlo dokáže samostatne riadiť väčšinu jazdných úloh v ideálnych podmienkach. Vodič môže dočasne prestať sledovať cestu, ale musí byť pripravený prevziať kontrolu na požiadanie systému \cite{SAE-3}.
+
+\item \textbf{Úroveň 4 – Vysoká automatizácia} \\
+Vozidlo dokáže samostatne jazdiť bez zásahu vodiča v definovaných prostrediach alebo situáciách, napríklad v mestských zónach alebo na diaľniciach. Má však problémy v nepredvídateľných situáciách ako napríklad neoznačené cesty, dopravná nehoda na ceste a podobne \cite{SAE-4}.
+
+\item \textbf{Úroveň 5 – Plná automatizácia} \\
+Na tejto úrovni je vozidlo plne autonómne a dokáže jazdiť v akýchkoľvek dopravných podmienkach bez potreby ľudského vodiča \cite{SAE-5.1} \cite{SAE-5.2}.
+
+\end{itemize}
+
+\subsection{Architektúra autonómneho vozidla}
+
+Architektúra autonómneho vozidla pozostáva z viacerých vrstiev, ktoré zabezpečujú vnímanie okolia, spracovanie dát a riadenie jazdy. Základné komponenty autonómneho systému možno rozdeliť do troch hlavných častí: percepcia, rozhodovanie a riadenie \cite{Architecture} \cite{AutonomusVehicle} \cite{AutonomusDrivingUrban}.
+
+\begin{itemize}
+
+\item \textbf{Percepčný systém} \\
+Zabezpečuje získavanie informácií o okolí vozidla prostredníctvom senzorov, ako sú kamery, radar, lidar a ultrazvukové senzory \cite{Perception} \cite{Perception-Control}.
+
+\item \textbf{Systém spracovania a rozhodovania} \\
+Analyzuje získané dáta a vytvára model dopravného prostredia \cite{Analyze-Perception} \cite{Deep-Learning-Analyze}.
+
+\item \textbf{Riadiaci systém} \\
+Vykonáva rozhodnutia prostredníctvom komponentov vozidla, ako sú riadenie, brzdy a akcelerátor \cite{Perception-Control} .
+
+\end{itemize}
+
+\section{Spoľahlivosť a riziká autonómnych systémov}
+
+Spoľahlivosť autonómnych dopravných systémov je kľúčovým faktorom pre ich bezpečné nasadenie v reálnom dopravnom prostredí. Autonómne vozidlá musia byť schopné fungovať spoľahlivo aj v komplexných a nepredvídateľných situáciách, ktoré sa môžu vyskytnúť na cestách.
+
+Jedným z hlavných cieľov autonómnych systémov je zníženie počtu dopravných nehôd spôsobených ľudskou chybou. Napriek tomu však tieto systémy prinášajú aj nové typy rizík, ktoré súvisia najmä s technickými poruchami, chybami softvéru alebo nedostatočnou interpretáciou senzorických údajov.
+
+Dôležitou súčasťou vývoja autonómnych systémov je preto analýza rizík a implementácia bezpečnostných mechanizmov, ktoré dokážu minimalizovať pravdepodobnosť zlyhania systému \cite{A1} \cite{A2} \cite{A3} \cite{A4}.
+
+\subsection{Systémové riziká a ich klasifikácia}
+
+Systémové riziká autonómnych vozidiel možno rozdeliť do viacerých kategórií podľa ich pôvodu a charakteru.
+
+\begin{itemize}
+
+\item \textbf{Technické riziká} \\
+Súvisia s poruchami hardvéru alebo softvéru vozidla. Patria sem napríklad zlyhania senzorov, chyby v algoritmoch alebo nedostatočná presnosť navigačných systémov \cite{A1} \cite{A3}.
+
+\item \textbf{Prevádzkové riziká} \\
+Vznikajú v dôsledku interakcie autonómneho vozidla s ostatnými účastníkmi premávky. Tieto riziká môžu byť spôsobené nepredvídateľným správaním vodičov, chodcov alebo cyklistov \cite{A1} \cite{A2} \cite{A3}.
+
+\item \textbf{Environmentálne riziká} \\
+Súvisia s vplyvom vonkajšieho prostredia, ako sú nepriaznivé poveternostné podmienky, zlá viditeľnosť alebo poškodené dopravné značenie \cite{A3}.
+
+\item \textbf{Kybernetické riziká} \\
+Predstavujú potenciálne hrozby spojené s bezpečnosťou digitálnych systémov vozidla. Autonómne vozidlá sú závislé od komplexných softvérových systémov a komunikačných technológií, čo ich môže vystavovať kybernetickým útokom \cite{A2} \cite{A4}.
+
+\end{itemize}
+
+Analýza a klasifikácia týchto rizík je nevyhnutná pre vývoj bezpečných autonómnych systémov a pre ich integráciu do reálnej dopravnej infraštruktúry.

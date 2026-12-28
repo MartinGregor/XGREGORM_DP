@@ -1,0 +1,70 @@
+\chapter{Diskusia}\label{chap:p8}
+
+\section{Odpovede na výskumné otázky}\label{sec:p8.1}
+
+VO1: Zlepší výber podľa nameranej kvality doručenie oproti stavu bez reaktívnej logiky? Áno, vo všetkých skúmaných scenároch, s preukázateľným rozdielom. Veľkosť zisku závisí od toho, ako veľmi sa kvalita technológií líši v priestore a čase. V ustálenom meste so 140 vozidlami sú obe technológie väčšinou dobré a zisk voči náhodnému rozdeleniu je 1,8 až 2,1 bodu PRR. Voči jednej technológii je zisk 5 bodov (len 802.11p) a 16 bodov (len NR). Pri lokálnych zhoršeniach príjmu stúpne zisk na 8 až 13 bodov. Pri hustej premávke (280 a 1000 vozidiel) je 7,5 až 11,5 bodu a na publikovaných scenároch Bologna 3,3 až 4,4 bodu. Zlepšenie sa neobmedzuje na priemer. Najviac sa zlepšia najhoršie vozidlá a čerstvosť informácie v križovatke, teda veličiny dôležité pre bezpečnosť.
+
+VO2: Je metóda lepšia než publikované metódy? Áno. Na tých istých scenároch a seedoch prekonáva rozhodovací strom Khalida a kol. o 15 až 30 bodov, výber podľa záťaže (Mir a kol.) o 5 bodov a DICART o 3,7 až 17 bodov PRR. Rozšírená verzia je oproti DICART lepšia pri CAM a rovnaká pri CPM. Spoločné vysvetlenie je, že všetky tri metódy rozhodujú podľa veličín, ktoré so spoľahlivosťou súvisia len nepriamo:
+
+\begin{itemize}
+\item vzdialenosť odosielateľov opisuje dosah, nie stratovosť,
+\item obsadenosť kanála v meste s DCC zostáva nízka, hoci straty spôsobujú budovy,
+\item kapacita a oneskorenie v prístupovej vrstve nevidia straty na rádiovom kanáli.
+\end{itemize}
+
+Q meria priamo to, o čo ide.
+
+VO3: Koľko prinesie predikcia? Málo. Horná hranica pozerania dopredu je pri dokonalej znalosti budúcnosti len +0,7 až +1,1 bodu PRR. Väčšina priestoru medzi reaktívnym výberom a dokonalou znalosťou pochádza z okamžitej znalosti stavu, nie z výhľadu: z oneskorenia, s ktorým meranie zachytí zmenu, a z ceny skúšok. Preto rýchla reakcia (QF) priniesla viac než ktorákoľvek predikcia (+1,4 až +1,8 bodu v zónach). Z prediktívnych metód bola preukázateľne prínosná len predikcia z mapy s kontrolou čerstvosti (PX, +0,9 bodu pri stálych zónach). Mapa bez kontroly a naučené stromy pri zmenách v čase škodili. Z toho vyplýva praktické poučenie pre návrh: pri výbere technológie pre správy V2V sa viac oplatí reagovať rýchlo a spoľahlivo na meranie než predpovedať.
+
+VO4: Je metóda robustná? Na veľkosť rezervy $m$ je necitlivá. Frekvencia skúšok a rozpočet oneskorenia majú optimum blízko predvolených hodnôt. Metóda nepotrebuje synchronizované hodiny a funguje pri 70 aj 1000 vozidlách, na vlastnej mape aj na publikovaných scenároch a s realistickým okolím. Rovnaké poradie politík dáva aj nezávislý simulátor.
+
+Vyhodnotenie hypotéz z kapitoly~\ref{sec:p3.1}.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+\hline
+Hypotéza & Výsledok & Doklad \\ \hline
+H1 presnosť predikcie & potvrdená: mapa aj naučené modely majú menšiu chybu než persistencia & časť~\ref{sec:p6.2}, 6.3 \\ \hline
+H2 načasovanie & čiastočne: mapa prepína pred vstupom do zóny častejšie (35 oproti 14 \%), pri zmenách v čase to však neprevládne & časť~\ref{sec:p7.3} \\ \hline
+H3 prínos predikcie & zamietnutá pre mapu PM a naučené stromy GS, potvrdená pre PX len pri stálych zónach (+0,009) & časť~\ref{sec:p7.3}, 7.4, 6.3 \\ \hline
+H4 kontrola bez zón & potvrdená: PM $-$ Q $-$0,003, PX $-$ Q $-$0,0009, oboje nepreukázané & časť~\ref{sec:p7.3}, 7.4 \\ \hline
+H5 cena & potvrdená: 0,5 skúšky na vozidlo za s, záťaž LTE bez zmeny & časť~\ref{sec:p7.6} \\ \hline
+\end{tabularx}
+\end{table}
+
+Vopred stanovené kritérium úspechu vyžaduje aj nehoršie doručenie CPM. Základná metóda Q ho voči MIX v meste bez zón (CPM $-$0,010) a na scenároch Bologna ($-$0,012 až $-$0,028) nesplnila, pretože CPM posiela hlavnou technológiou. Rozšírenie CPM-Q (QT) kritérium splnilo: PRR +0,036 a CPM +0,002 (nepreukázané) voči MIX. Preto je súčasťou odporúčanej konfigurácie. Na scenároch Bologna sa QT nevyhodnocovalo.
+
+\section{Vedecký a praktický prínos}\label{sec:p8.2}
+
+\begin{enumerate}
+\item Nový rozhodovací vstup. V preskúmanej literatúre sme nenašli výber technológie V2X, ktorý by priamo odhadoval spoľahlivosť podľa definície 3GPP TS 22.186 zvlášť pre každú priamu technológiu. Robí to len z bežnej prevádzky CAM a 1 bajtu v existujúcom poli hlavičky, bez potvrdení a bez infraštruktúry.
+\item Pravidlo odolné voči hromadnému správaniu a rýchla reakcia. Pravdepodobnostné prepínanie úmerné zisku má brániť oscilácii, ktorá sa pri deterministickom prahu (záloha LTE) v simulácii skutočne objavila. Rýchla reakcia na prudký pokles krátkeho okna dosahuje v scenároch A a C úroveň orákula s dokonalou okamžitou znalosťou a pritom prepína menej.
+\item Kvantifikácia limitu predikcie. Práca orákulami určila hornú hranicu prínosu pozerania dopredu pre výber technológie a ukázala, že je malá. Ukázala aj, prečo mapa kvality bez kontroly čerstvosti a naučené modely v sieti zlyhajú, hoci mimo siete predikujú lepšie. Mapa po zmene zastaráva a predikcia zužuje rozdiely, na ktoré má rozhodnutie reagovať. Pre ďalší výskum predikcie QoS vo V2X je to dôležité negatívne zistenie.
+\item Férové a reprodukovateľné porovnanie. Metódy z literatúry boli implementované v tom istom prostredí, na tých istých seedoch, s rovnakými informáciami a s opravou artefaktu, ktorý by jednu z nich neoprávnene zvýhodnil. Porovnanie je párové s intervalmi spoľahlivosti, kritériá boli stanovené pred behmi a výsledky sa overili na publikovaných scenároch a v druhom simulátore.
+\item Simulačné prostredie. Rozšírenie VaN3Twin o hybridný prepínač ciest pod GeoNetworking, mestský kanál s budovami pre 802.11p aj NR, koexistenciu bez zásahu do jadra ns-3, DCC a limit CR podľa ETSI, plnú záťaž správ, import publikovaných scenárov SUMO a opravy chýb, ktoré umožnili simulovať 1000 vozidiel s tromi technológiami. Jadro metódy je nezávislé od simulátora, rovnaký kód beží v ns-3 aj v OMNeT++.
+\end{enumerate}
+
+Prakticky z výsledkov vyplýva, že vozidlo s dvoma priamymi rádiami by nemalo technológiu voliť pevne ani podľa obsadenosti. Má ju voliť podľa toho, ako mu technológie aktuálne doručujú správy od susedov, a reagovať rýchlo na prudký pokles. Ak je k dispozícii mapa kvality, má ju použiť len vtedy, keď súhlasí s vlastným meraním.
+
+\section{Obmedzenia a hrozby platnosti}\label{sec:p8.3}
+
+\begin{itemize}
+\item Simulácia namiesto merania. Všetky výsledky pochádzajú zo simulácie. Mestský kanál 3GPP a model budov sú štandardné, ale zjednodušené. Napríklad odrazy sa modelujú len štatisticky. VaN3Twin umožňuje ray tracing \cite{pegurri2026van3twin}, ktorý v práci použitý nebol, pretože pri stovkách vozidiel by bol výpočtovo príliš náročný.
+\item Zóny sú kontrolovaný experiment. Strata 70 \% v kruhu s polomerom 150 m nie je fyzikálny model. Slúži na overenie reakcie na lokálne zhoršenie so známou polohou a časom. Výsledky bez zón a na scenároch Bologna sú od tohto predpokladu nezávislé.
+\item NR režim 2 bez sensingu. Konfigurácia VaN3Twin používa NR-V2X s náhodným výberom prostriedkov. Výber so sensingom, ktorý predpokladá Release 16, bol v 5G-LENA pri desiatkach vozidiel výpočtovo nepoužiteľný. NR má preto viac kolízií, než by malo pri sensingu. Výber podľa kvality túto vlastnosť nameria a zohľadní, mení sa však absolútna úroveň NR.
+\item Symetria kanála. Metóda predpokladá, že kvalita príjmu od susedov odráža kvalitu doručenia k nim. Pri asymetrickom rušení (napríklad zdroj rušenia pri jednom vozidle) je odhad skreslený. V zónach, kde je zhoršenie práve pri prijímači, to metóde nebránilo.
+\item Neštandardné pole. Poradové číslo a značka technológie v poli Reserved hlavičky GeoNetworking sú rozšírením normy. Pri nasadení by sa museli normalizovať.
+\item Zjednodušenia vstupov. Poloha suseda (či je do 100 m) sa v simulácii berie zo SUMO v okamihu príjmu, nie z dekódovanej CAM. Rozdiel je najviac v rádoch metrov.
+\item Počet opakovaní. Najväčšie scenáre majú len 1 (1000 vozidiel) alebo 3 (Bologna) seedy. Intervaly sú preto širšie a pri 1000 vozidlách chýbajú. Smer výsledku je však vo všetkých konzistentný s menšími scenármi s 5 až 10 seedmi.
+\item Mobilná sieť. LTE slúži len ako cesta k infraštruktúre. Vyťaženie PRB bunky (okolo 0,5 pri asi 2 Mbit/s v 10 MHz) sa javí vysoké, pravdepodobne preto, že plánovač prideľuje viac blokov, než zariadenie potrebuje. Príčina sa neoverovala, PRB preto slúži len na porovnanie politík medzi sebou. Výber medzi priamou komunikáciou a 5G Uu pre komunikáciu medzi vozidlami nebol predmetom práce.
+\item Nekombinované rozšírenia. Odporúčaná kombinácia Q + QF + CPM-Q nebola vyhodnotená v jednom behu.
+\item Skúšky a metrika „aspoň jednou kópiou“. Hlavná metrika počíta CAM ako doručenú, ak prišla aspoň jednou technológiou. Q posiela asi 15 \% CAM ako skúšky oboma technológiami, MIX žiadne. Časť zisku Q voči MIX môže preto pochádzať z tejto redundancie. Hrubý odhad: ak by zisk z kópií rástol úmerne ich podielu, 15 \% kópií by vysvetlilo najviac asi 0,8 bodu (15 \% z rozdielu ALL $-$ MIX = 5,5 bodu), teda menej než polovicu zisku v meste bez zón (1,8 bodu). Pri zónach a hustej premávke (8 až 13 bodov) je tento podiel malý. Orákulá O0 a O3 skúšky nemajú, a predsa sú lepšie než Q. Samostatný beh, ktorý by skúšky do PRR nezapočítal, sa nerobil.
+\item Odhad SL-CBR. Obsadenosť NR sa v 5G-LENA nedá zmerať podľa TS 38.215. Odhaduje sa z dekódovaných PSCCH, teda zdola. Týka sa to rovnako Q (podmienka nezahltenia), LD a DICART (voľná kapacita).
+\item T\_off pre dlhé rámce. Norma TS 102 687 uvádza T\_off len pre rámce do 1 ms. Pre dlhšie rámce (podpísané SPATEM a CPM) sa T\_off škáluje úmerne dĺžke rámca, aby sa zachoval podiel času vysielania. Ide o vlastný predpoklad, ktorý ovplyvňuje najmä doručenie SPATEM a CPM cez 802.11p.
+\item Pravdepodobnostné prepínanie nebolo oddelene overené. Neexistuje beh Q s deterministickým prepnutím, takže príspevok losovania k výsledku nie je zmeraný. QF prepína deterministicky a neškodí, čo naznačuje, že pri silnom signále losovanie potrebné nie je. Hromadné prepínanie bolo pozorované len pri pravidle zálohy LTE.
+\item Malý počet seedov a t-interval. Pri n = 3 až 5 je predpoklad normality rozdielov ťažko overiteľný. Hlavné rozdiely však majú intervaly ďaleko od nuly a ich smer je rovnaký naprieč sadami seedov, scenármi aj simulátormi.
+\end{itemize}
+
