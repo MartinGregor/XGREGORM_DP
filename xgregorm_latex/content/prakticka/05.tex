@@ -109,6 +109,8 @@ Predikcia s kontrolou čerstvosti (PX). Vozidlá posielajú merania spoľahlivos
 
 Pri nesúhlase rozhoduje len meranie, rovnako ako pri Q.
 
+Adaptívna redundancia (QTR15) a kópia pre susedov s inou výbavou (QC). Pri adaptívnej redundancii vozidlo pošle kópiu CAM aj druhou priamou technológiou, keď je jej nameraná záťaž (CBR 802.11p alebo odhad SL-CBR NR) pod prahom, predvolene 0,15. Kópia ide len do kanála, ktorý je takmer voľný, takže nikoho nevytlačí. Pri QC vozidlo pošle kópiu, keď za posledných 1,5 s prijalo CAM od suseda, ktorý má len druhú technológiu; výbava suseda sa pozná podľa technológie, ktorou jeho CAM prichádzajú. Odporúčaná podoba metódy v meste je QTR15 = Q + CPM-Q + adaptívna redundancia s prahom 0,15 (kapitola~\ref{sec:p7.13}).
+
 \section{Zložitosť a realizovateľnosť}\label{sec:p5.6}
 
 Pre každého suseda si metóda pamätá niekoľko čísel: posledné poradové číslo a čas, stav kĺzavého minima oneskorenia a CAM čakajúce na uzavretie (najviac niekoľko). Na vozidlo pripadá dvojica kĺzavých súčtov pre každú technológiu a okno. Výpočet je pri každej prijatej CAM konštantný a rozhodnutie stojí niekoľko porovnaní raz za sekundu, pri QF raz za 100 ms. Metóda je teda nenáročná na palubný počítač vozidla.

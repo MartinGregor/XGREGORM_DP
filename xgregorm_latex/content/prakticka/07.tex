@@ -215,6 +215,8 @@ Prínos výberu podľa kvality rastie s hustotou. Pri riedkej a strednej premáv
 
 Pri 1000 vozidlách bolo potrebné zjednodušiť model NR: obmedziť výpočet kanála na dvojice s útlmom do 120 dB, zabúdať parametre kanála nepoužitých dvojíc a vypnúť rýchle úniky NR. Overenie na 140 vozidloch (seedy 201–203) ukázalo, že zjednodušenia zvýšia absolútne PRR asi o 1 bod, rozdiel politík však zachovajú. Rozdiel (QS $-$ MIXS) $-$ (Q $-$ MIX) bol +0,0033 ($-$0,015; +0,022), p = 0,52.
 
+Tabuľka~\ref{tab:p7.7} porovnáva s náhodným rozdelením bez skúšok. Porovnanie s referenciou, ktorá má rovnaké skúšky, a podrobnejší priebeh podľa počtu vozidiel na dvoch mapách sú v kapitole~\ref{sec:p7.13}.
+
 \section{Porovnanie s metódami z literatúry}\label{sec:p7.8}
 
 Metódy KH \cite{khalid2024hybrid}, LD \cite{mir2015qosrat} a DICART \cite{karoui2022dicart}, opísané v častiach~\ref{sec:aMir} až~\ref{sec:aKhalid}, boli implementované v tom istom prostredí a beží na tých istých seedoch ako Q. Všetky používajú len informácie dostupné vozidlu.
@@ -272,6 +274,8 @@ Pasubio + okolie & 0,856 & 0,817 & – & 0,702 & 0,557 & +0,039 (+0,025; +0,053)
 \end{table}
 
 Na všetkých štyroch variantoch platí pri CAM aj uplinku rovnaké poradie: Q > MIX $\approx$ LD > DCX > KH. Zisk voči MIX (+3,3 až +4,4 bodu PRR, uplink +2,9 až +3,9) je väčší než v meste bez zón (+1,8). Zodpovedá to závislosti od hustoty z kapitoly~\ref{sec:p7.7}, v Bologni je naraz v sieti asi 550 vozidiel. Voči LD je zisk +0,050 až +0,053 PRR. DICART zaostáva viac než v meste. Na Acoste je Q lepšie aj pri CPM (Q $-$ DCX +0,013, Q $-$ LD +0,021). Voči MIX má základné Q horšie CPM ($-$0,012 až $-$0,028), pretože bez rozšírenia CPM-Q ide CPM hlavnou technológiou. Rozšírenie CPM-Q sa na scenároch Bologna nevyhodnocovalo. Samotné okolie výsledky takmer nemení. To je v súlade s mestom, kde okolie pôsobí len cez LTE.
+
+Pozor, MIX v tabuľke~\ref{tab:p7.9} nemá skúšky. Voči referencii s rovnakými skúškami (MIXP, kapitola~\ref{sec:p7.13}) výber pomáha na Acoste (+0,041) a v špičke na Pasubiu (+0,041), na Pasubiu mimo špičky nie.
 
 \section{Overenie v druhom simulátore}\label{sec:p7.10}
 
@@ -345,3 +349,91 @@ Riadenie zahltenia. DCC mení správanie 802.11p zásadne. Pri 140 vozidlách, p
 
 Podpis. Model podpisu zväčší CAM priemerne zo 118 na asi 250 B (digest 93 B, certifikát 242 B raz za sekundu). Pri 280 vozidlách s CPM všetkých vozidiel tak obsadenosť 802.11p stúpla na priemerne 0,25 a 37 \% času bola nad hranicou 0,3. Bez podpisu a bez CPM je kanál takmer prázdny a výber technológie nemá čo zlepšiť.
 
+\section{Kontrola skúšok, adaptívna redundancia a prah záťaže}\label{sec:p7.13}
+
+Kapitola 7.2 ukázala, že v ustálenom meste pochádza takmer celý zisk základného Q nad náhodným rozdelením z kópií CAM
+v skúškach. Preto sa do porovnania doplnila referencia MIXP: náhodné rozdelenie 50/50 so skúškami s rovnakou
+frekvenciou ako Q (0,5 Hz). MIXP posiela rovnako veľa kópií CAM druhou technológiou, ale nevyberá, takže rozdiel
+voči MIXP je zisk samotného výberu. Všetky porovnania v tejto kapitole sú párové voči MIXP.
+
+Mesto bez zón, 140 vozidiel (seedy 201–205). QT $-$ MIXP pri PRR bez skúšok +0,027 (+0,022; +0,032) a QT $-$ MIX
++0,026 (+0,023; +0,028). Rovnaký zisk vyjde aj pri rovnakom DCC offloade v oboch politikách (QTI1 $-$ MIXPI1 +0,026,
+bez skúšok +0,030). S výberom technológie pre CPM teda výber podľa kvality pomáha aj v ustálenom meste a nejde
+o artefakt kópií. V zónach (seedy 1–5) je Q $-$ MIXP +0,091 (A), +0,095 (C) a +0,046 (D) PRR, pri CPM +0,052 až
++0,109, takže ani tam zisk Q nevysvetľujú skúšky.
+
+Adaptívna redundancia (QTR15). Rozšírenie s prahom 0,15 pošle kópiu CAM aj druhou priamou technológiou, keď
+je jej nameraná záťaž pod 0,15, teda keď kópia takmer nič nestojí. QTR15 = QT + toto rozšírenie.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\caption{Redundancia a výber, mesto bez zón, 140 vozidiel, seedy 201–205 (n = 5). Zdroj: \texttt{xgregorm\_logs/qred/qred\_eval.txt}, \texttt{qredmix/qredmix\_eval.txt}.}\label{tab:p7.13a}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+\hline
+Politika & PRR & CPM & Uplink & SPATEM \\ \hline
+MIXP (50/50 + skúšky) & 0,902 & 0,851 & 0,962 & 0,876 \\ \hline
+MIXPR15 (MIXP + rovnaká kópia, bez výberu) & 0,927 & 0,825 & 0,968 & 0,875 \\ \hline
+QT & 0,926 & 0,855 & 0,965 & – \\ \hline
+QTR15 & 0,940 & 0,856 & 0,976 & 0,871 \\ \hline
+ALL (každá CAM všetkými technológiami) & 0,945 & 0,739 & 0,998 & 0,759 \\ \hline
+\end{tabularx}
+\end{table}
+
+QTR15 $-$ MIXP: PRR +0,038 (+0,030; +0,046), CPM +0,006 (+0,001; +0,010), uplink +0,014, SPATEM nepreukázane
+$-$0,005. Zisk má dve časti. Samotná kópia bez výberu (MIXPR15 $-$ MIXP) pridá PRR +0,024, ale zhorší CPM o 0,026,
+pretože zaťaží kanál. Výber pri rovnakej kópii (QTR15 $-$ MIXPR15) pridá PRR +0,014 (+0,008; +0,020) a CPM
++0,031 (+0,020; +0,043), teda stratu CPM z kópie vráti. Voči ALL má QTR15 rovnaké PRR ($-$0,005, n. s.)
+a o 0,117 lepšie CPM aj o 0,112 lepšie SPATEM, bez kópií cez LTE. Vyšší prah kópie (0,20) zlepší CAM o 0,008,
+ale zhorší CPM o 0,010, preto ostáva 0,15.
+
+Zmes výbavy. Pri flotile, v ktorej má 30 \% vozidiel len 802.11p, 30 \% len NR a 40 \% obe technológie (seedy
+201–205), spôsobuje straty hlavne nekompatibilita: CAM odchádza technológiou, ktorú sused nemá. Samotné Q tu
+pomôže málo (+0,022 voči MIX). Rozšírenie QC pošle kópiu druhou technológiou, keď vozidlo za posledných
+1,5 s videlo suseda, ktorý má len tú druhú. Q s týmto rozšírením dosiahne +0,117 (+0,101; +0,134) PRR voči MIX,
+teda 92 \% zisku pravidla, ktoré vyberá podľa výbavy susedov (+0,127). Výbavu pritom zisťuje len z prijatých CAM.
+
+Prah záťaže. Kľúčová otázka znie, kedy výber pomáha bez umelých zón. Odpoveď dáva séria s rastúcim počtom
+vozidiel na dvoch mapách.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\caption{Zisk výberu voči MIXP podľa počtu vozidiel, bez zón. Mapa 3 $\times$ 3: QTR15, 120 s, od 30 s, seedy 201–205. Mapa 5 $\times$ 5 (25 RSU, 9 buniek LTE): QFT (Q + rýchla reakcia + CPM-Q), 45 s, od 25 s, seedy 1–3, pri 1000 vozidlách len seed 1. Zdroj: Denník, \texttt{xgregorm\_logs/d210}, \texttt{d245}, \texttt{d280}, \texttt{big500}, \texttt{big750}, \texttt{big1000b}.}\label{tab:p7.13b}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+\hline
+Mapa & Vozidlá & PRR výber / MIXP & PRR & CPM & Uplink & SPATEM \\ \hline
+3 $\times$ 3 & 140 & 0,940 / 0,902 & +0,038 (+0,030; +0,046) & +0,006 & +0,014 & $-$0,005 (n. s.) \\ \hline
+3 $\times$ 3 & 210 & 0,883 / 0,870 & +0,013 ($-$0,009; +0,035), n. s. & +0,001 (n. s.) & $-$0,001 (n. s.) & $-$0,024 \\ \hline
+3 $\times$ 3 & 245 & 0,864 / 0,801 & +0,064 (+0,043; +0,085) & +0,052 & +0,045 & +0,029 \\ \hline
+3 $\times$ 3 & 280 & 0,853 / 0,765 & +0,088 (+0,079; +0,097) & +0,088 & +0,071 & +0,080 \\ \hline
+5 $\times$ 5 & 500 & 0,877 / 0,871 & +0,006 ($-$0,004; +0,016), n. s. & $-$0,012 (n. s.) & $-$0,003 & – \\ \hline
+5 $\times$ 5 & 750 & 0,773 / 0,720 & +0,053 (+0,038; +0,068) & +0,026 & +0,032 & $-$0,016 (n. s.) \\ \hline
+5 $\times$ 5 & 1000 & 0,711 / 0,660 & +0,051 (n = 1) & +0,024 & +0,033 & $-$0,033 \\ \hline
+\end{tabularx}
+\end{table}
+
+Pri 210 vozidlách a pri 500 vozidlách na väčšej mape výber nepomáha. Od 245 vozidiel na mape 3 $\times$ 3 a od 750 na
+mape 5 $\times$ 5, keď sú kanály preťažené, je zisk preukázateľný a pri 245 a 280 vozidlách zlepšuje všetky štyri
+metriky. Bez skúšok je zisk ešte väčší: 245 vozidiel +0,039 až +0,085 na jednotlivých seedoch, 280 vozidiel
+priemerne +0,102, 750 vozidiel +0,059 až +0,071, 1000 vozidiel +0,068. Pri 140 vozidlách prináša zisk QTR15
+hlavne kópia do málo vyťaženého kanála. Pri 210 vozidlách je kanál pre kópiu už často nad prahom, ale ešte nie
+preťažený; toto vysvetlenie sa samostatne nemeralo. Na mape 5 $\times$ 5 pri 750 a 1000 vozidlách má výber o 0,016 až
+0,033 horšie SPATEM, pretože QFT presúva časť CAM na 802.11p, kadiaľ idú aj SPATEM cestných jednotiek. Samotné Q
+je pri 750 vozidlách lepšie než MIXP vo všetkých štyroch metrikách (PRR +0,028, CPM +0,013, uplink +0,020,
+SPATEM +0,012).
+
+Bologna voči MIXP. Na Acoste (883 vozidiel, seedy 1–3) je QTR15 $-$ MIXP pri PRR +0,041 (+0,032; +0,049)
+a pri uplinku +0,034, CPM o 0,022 horšie. V špičke na Pasubiu (981 vozidiel, scenár s vyššou hustotou)
+QTR15 $-$ MIXP pri PRR +0,041 (+0,015; +0,067), p = 0,02, uplink +0,035, SPATEM +0,025 (p = 0,08), CPM
+nepreukázane $-$0,006; bez skúšok +0,026 až +0,052 na jednotlivých seedoch. Na Pasubiu mimo špičky (704 vozidiel)
+výber nepomáha: PRR +0,008 so skúškami a bez skúšok je QTR15 o 0,011 až 0,012 horšie, CPM $-$0,030. Výber
+s DCC offloadom tam CAM zhorší ($-$0,023), hoci CPM zlepší (+0,071). Zisk Q voči MIX uvedený v kapitole~\ref{sec:p7.9} teda na
+Pasubiu mimo špičky pochádza zo skúšok.
+
+Zhrnutie. Výber technológie podľa nameranej kvality preukázateľne pomáha v realistických scenároch bez
+umelých zhoršení vtedy, keď sú priame kanály vyťažené: na mape 3 $\times$ 3 od 245 vozidiel, na mape 5 $\times$ 5 od 750
+vozidiel, na Acoste a v špičke na Pasubiu. Pri nižšej záťaži je rovnako dobrý ako náhodné rozdelenie so
+skúškami. Výsledok nie je viazaný na jednu mapu ani na lokálne zóny, ale na záťaž kanálov.
