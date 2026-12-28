@@ -3,7 +3,92 @@
 Zapísané 2026-11-02 po zastavení behov. Tento súbor hovorí, **kde sa práca zastavila, ako v nej pokračovať
 a čo všetko sa spravilo**. Podrobné tabuľky a závery sú v Denníku v `CLAUDE.md`, pravidlá projektu tiež tam.
 
-## 000 (stav 2026-12-20 11:10)
+## ★ SÚHRN CELEJ PRÁCE (stav 2026-12-28, má prednosť pred všetkým nižšie)
+
+Všetky simulácie sú hotové, nič nebeží. Výsledky sú v Denníku (`CLAUDE.md`), v texte práce
+(`xgregorm_diplomova_praca.md`, LaTeX `xgregorm_latex/`) a všetko je na `dp/main`. Sekcie nižšie sú história.
+
+### 1. Čo je cieľom
+Auto má tri technológie: **802.11p (ITS-G5)**, **NR-V2X sidelink (PC5)** a **LTE (Uu, cez bunku)**. Práca rieši,
+**ktorou technológiou má auto poslať každú správu** (CAM, CPM), aby ju susedia a cestné jednotky (RSU) dostali.
+Vlastný algoritmus sa porovnáva s pevným výberom, s náhodným rozdelením 50/50 a s metódami z literatúry.
+
+### 2. Môj algoritmus Q a jeho rozšírenia (ako funguje)
+- **Q (výber podľa nameranej kvality):** prepínač pod GeoNet zapíše do nevyužitého bajtu hlavičky GeoNet poradové
+  číslo CAM a technológiu. Každé auto z poradových čísel susedov do 100 m počíta, aký podiel ich CAM prišiel načas
+  (≤ 100 ms), zvlášť pre 802.11p a NR (okno ~2 s). Raz za sekundu prejde na druhú technológiu, ak je lepšia aspoň
+  o 0.05 a nie je zahltená, s pravdepodobnosťou zisk/0.4 (aby neprešli všetci naraz). Skúšky 0.5 Hz = občas kópia
+  CAM druhou technológiou, aby sa merala aj tá. Synchronizované hodiny netreba (`--lat-rel`).
+  Spustenie: `--clean 1 --init-main 2 --qos-rat 1 --probe-hz 0.5`. Jadro: `xgregorm-qos-core.h`.
+- **QT** = Q + `--cpm-q 1`: aj CPM ide technológiou podľa kvality (inak CPM zahltí hlavnú technológiu). Základná podoba.
+- **QTR15** = QT + `--q-red 0.15`: kópia CAM aj druhou technológiou, keď je jej kanál vyťažený pod 0.15. Najlepšia konfigurácia na mape 3 × 3 a v Bologni.
+- **QFT** = Q + `--q-fast 1 --cpm-q 1`: navyše krátke okno 0.5 s a okamžité prepnutie pri prudkom poklese. Použité pri 500-1000 autách.
+- `--q-cov`: kópia, keď sused má len druhú technológiu (zmes výbavy áut).
+- Skúšané a horšie/bez prínosu (ostáva v kóde a v práci): mapa kvality (PM), vylepšená predikcia PX (malý zisk len pri stálych zónach),
+  naučené stromy (GS), bandit, výber podľa záťaže, DCC offload (v zónach škodí), orákulá ako horná hranica.
+
+### 3. S čím sa porovnáva
+- **FW / FN** = len 802.11p / len NR, **MIX** = náhodne 50/50, **MIXP** = 50/50 + rovnaké skúšky ako Q
+  (kľúčová referencia: rozdiel voči MIXP je zisk samotného výberu, nie kópií), **ALL** = každá CAM všetkými.
+- Literatúra: **KH** Khalid a kol. 2024, **DCX** DICART (Karoui a kol. 2022, férová verzia), **LD** Mir a kol. 2015 (podľa vyťaženia).
+- Metriky: **PRR** CAM auto-auto do 100 m (aspoň jedna kópia), **PRR bez skúšok** (`XGREGORM-V2VNP`), CPM, uplink do RSU, SPATEM.
+  Párové porovnanie na tých istých seedoch, 95 % interval (`xgregorm_pair.py`).
+
+### 4. Prostredie (ako realisticky)
+ns-3 + SUMO (VaN3Twin), mestský kanál 3GPP s budovami, rýchle úniky, podpis ETSI, SPaT/MAPEM, CPM všetkých áut,
+DCC (ETSI TS 102 687), limit CR pre NR, telefóny v autách, 802.11p 6 Mbit/s a citlivosť −88 dBm, NR 20 MHz vedľa 802.11p.
+Mapy: city-center 3 × 3 (140-280 áut), 5 × 5 (500-1000 áut, 25 RSU, 9 buniek LTE), publikované scenáre Bologna
+Acosta (883 áut) a Pasubio (704, špička 981). Kontrolne aj OMNeT++/Veins (rovnaké poradie politík).
+
+### 5. Hlavné výsledky (čo tvrdiť v práci)
+**Bez umelých zón výber pomáha vtedy, keď sú kanály vyťažené.** Rozdiel PRR voči MIXP (50/50 s rovnakými skúškami):
+
+| Scenár | Rozdiel PRR | Poznámka |
+|---|---|---|
+| mapa 3 × 3, 140 áut (QTR15, n = 5) | +0.038 | hlavne vďaka kópii; výber nad rovnakou kópiou +0.014, CPM +0.031 |
+| mapa 3 × 3, 210 áut | +0.013 | nepreukázané |
+| mapa 3 × 3, **245 áut** | **+0.064** | n = 5, lepšie všetky 4 metriky |
+| mapa 3 × 3, **280 áut** | **+0.088** | n = 5, lepšie všetky 4 metriky, bez skúšok +0.102 |
+| mapa 5 × 5, 500 áut (QFT) | +0.006 | nepreukázané |
+| mapa 5 × 5, **750 áut** | **+0.053** | n = 3, SPATEM −0.016 |
+| mapa 5 × 5, **1000 áut** | **+0.051** | len 1 seed, SPATEM −0.033 |
+| Bologna Acosta (883) | **+0.041** | n = 3, CPM −0.022 |
+| Pasubio v špičke (981) | **+0.041** | n = 3 |
+| Pasubio mimo špičky (704) | +0.008 | bez skúšok horšie → tu výber nepomáha |
+
+Ďalej preukázané:
+- **S umelými zónami** (lokálne zhoršenie príjmu, kontrolovaný experiment): Q − MIXP +0.046 až +0.095, QF ešte +0.014 až +0.018.
+- **Voči literatúre:** Q je výrazne lepšie než KH (+0.15 až +0.30) a DICART (+0.04 až +0.17), lepšie než LD (+0.05).
+- **Zmes výbavy:** Q + `--q-cov` +0.117 voči 50/50 (92 % zisku výberu podľa výbavy susedov).
+- **Spravodlivosť:** Q zdvihne najhoršie autá (podiel áut s PRR < 0.9: 54 % → 31 %), čerstvejšia informácia v križovatke.
+- **Predikcia** pridá najviac ~0.01; horná hranica pozerania dopredu je malá (+0.007 až +0.011).
+- **Bez preťaženia** je výber rovnako dobrý ako 50/50 so skúškami (neškodí), samotné Q bez `--cpm-q` má horšie CPM.
+
+### 6. Moje opravy cudzieho kódu (treba spomenúť v práci a nahlásiť)
+VaN3Twin: desynchronizácia CAM, NaN slučka v trafficManager, `vdpTraci` pre RSU, únik pamäte v `geonet.cc`.
+5G-LENA: pád pri > 255 NR zariadeniach (`nr-ue-mac.cc`, `nr-sl-ue-rrc.cc`), „Unknown IP type“, „Cannot TX while RX“.
+ns-3 LTE: pády pri odovzdávaní (`lte-enb-rrc.cc`). Podrobne tabuľka „Moje zmeny“ v `CLAUDE.md`, zálohy `xgregorm_kod_zaloha/`.
+
+### 7. Ako to zopakovať
+```bash
+cd ~/VaN3Twin/ns-3-dev
+./ns3 build                                          # len po zmene C++ (build/ nikdy nemazať)
+python3 xgregorm_gen_scenario.py --vehicles 30 --sim-time 20 --run hybrid --name OVER   # kontrola: EXP:2129,RX:2129
+MEMHIGH=12G bash xgregorm_logs/xgregorm_chain.sh meno xgregorm_logs/d280.json         # séria zo spec JSON (hotové preskočí)
+python3 xgregorm_pair.py "A=xgregorm_logs/d280/N280QTR15" "B=xgregorm_logs/d280/N280MIXP" 201-203   # párový rozdiel (seedy 204-205 sú v d280b)
+```
+Spec každej série = `xgregorm_logs/<séria>.json` (voľby a seedy), logy = `xgregorm_logs/<séria>/`.
+Pamäť: 140 áut ~1-3 GB, 280 áut ~5 GB, Bologna 5-11 GB, 1000 áut ~30 GB (RAM 22 GB + swap 16 GB; `/swapfile_xg`
+treba po reštarte WSL zapnúť z Windows: `wsl -u root swapon /swapfile_xg`; `memory.high` aspoň 21.4 GB, inak sa beh zasekne).
+Časy: 140 áut / 120 s ~1-1.5 h, 280 áut ~3-4 h, Bologna 2-6 h, 750 áut 5-12 h, 1000 áut 9-17 h.
+
+### 8. Čo ostáva
+- Skompilovať LaTeX (na tomto PC nie je), skontrolovať tabuľky 7.13a/b v `07.tex`; abstrakt doplniť aj do LaTeXu.
+- Nepovinné: 1000 áut na ďalších seedoch (n = 1), scenáre nehody (`acosta_acc`, `pasubio_acc`) pripravené, nespustené.
+- Nápady: spojiť kvalitu, záťaž a výbavu susedov do jedného pravidla; prah kópie podľa záťaže namiesto pevného 0.15;
+  DCC offload len s kontrolou kvality cieľovej technológie.
+
+## História: stav 2026-12-20 11:10 (neaktuálne)
 
 **Cieľ (zadanie používateľa 2026-12-15):** realistický, preukázateľný scenár bez umelých zón, kde výber technológie (Q)
 jasne pomáha, alebo vylepšiť Q tak, aby bolo výrazne lepšie než 50/50 a ideálne aj než iné spôsoby výberu.
@@ -54,7 +139,7 @@ Behy, ktoré len pridávajú autá (500/750/1000), idú na koniec fronty. Výsle
 - prah `--q-red` podľa vlastnej záťaže / počtu susedov namiesto pevného 0.15,
 - overiť na Bologni (Acosta, Pasubio) najlepšiu konfiguráciu proti MIXP.
 
-## 00. Fronta dokončená 2026-12-12 (má prednosť pred zvyškom súboru)
+## História: fronta dokončená 2026-12-12
 
 Všetky série sú hotové a vyhodnotené (Denník v `CLAUDE.md`): sens, envx, qt, qtz, px2, dens, ext, extz, qf,
 Bologna (acosta 15, pasubio 15, acosta_env 12, pasubio_env 12) a big1000 (Q, MIX, 1000 áut). Spúšťače rád
@@ -63,10 +148,10 @@ Bologna (acosta 15, pasubio 15, acosta_env 12, pasubio_env 12) a big1000 (Q, MIX
 - big1000 MIX padal na chybe 5G-LENA „Cannot TX while RX“ (opravené 2026-12-11, `nr-spectrum-phy.cc`, `XGREGORM-NRHDX`).
 - big1000 potrebuje ~25 GB (RAM + swap) na beh; spúšťané v user scope
   `systemd-run --user --scope -p MemoryHigh=21300000000 -p MemorySwapMax=16G` (1 beh naraz).
-- Swapfile `/swapfile_xg` (8 GB, root) ostal na disku, nie je zapnutý; zmazanie: `sudo rm /swapfile_xg`.
+- Swapfile `/swapfile_xg` (8 GB, root) ostal na disku; 2026-12-27 znova zapnutý pre 1000 áut (do reštartu WSL).
 - **Ďalší krok:** text diplomovej práce `xgregorm_diplomova_praca.md` + `xgregorm_literatura.bib` (neskôr do LaTeX šablóny).
 
-## 0. Aktuálny stav (2026-11-17, má prednosť pred zvyškom súboru)
+## História: stav 2026-11-17
 
 Po pripomienkach z obhajoby (podrobne v Denníku 2026-11-17 v `CLAUDE.md`):
 
