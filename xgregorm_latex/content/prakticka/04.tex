@@ -56,7 +56,7 @@ Aby výber technológie prebiehal pri realistickej záťaži, simulácia neobsah
 \item CAM podľa EN 302 637-2 (generovanie riadené dynamikou vozidla, 100 až 1000 ms),
 \item CPM všetkých vozidiel podľa TS 103 324: kontrola každých 100 ms, objekty do 150 m s priamou viditeľnosťou cez budovy, veľkosť 50 + 35 $\cdot$ n B,
 \item SPATEM (10 Hz, 190 B) a MAPEM (1 Hz) z každej RSU oboma priamymi technológiami,
-\item podpis podľa TS 103 097 ako model veľkosti: +93 B digest, raz za sekundu +242 B certifikát. Hodnoty sú zmerané zo skutočnej kryptografickej implementácie ms-van3t, pri ktorej by bol beh trikrát pomalší.
+\item podpis podľa TS 103 097 ako model veľkosti: +93 B digest, raz za sekundu +242 B certifikát. Hodnoty sú zmerané zo skutočnej kryptografickej implementácie ms-van3t.
 \item telefóny vo vozidlách: polovica vozidiel má telefón s uplinkom 20 kbit/s (zapínanie a vypínanie) cez LTE bunku so šírkou pásma 10 MHz (50 PRB),
 \item realistické okolie (len v časti scenárov): niekoľko telefónov na vozidlo s Poissonovým rozdelením, stojaci chodci s telefónom, kancelárske budovy so skupinami zariadení LTE (útlm prechodu stenou podľa TR 38.901 \cite{3gpp_tr38901}) a vyžarovanie Wi-Fi 6E z kancelárií mimo pásma na limite EÚ ($-$37 dBm/MHz) \cite{eu_2021_1067}.
 \end{itemize}
@@ -93,10 +93,6 @@ D & iné rozloženie a iné časy zmien (50. a 85. s), počas návrhu metód nik
 Hustota. Mesto so 70 až 280 vozidlami a rozšírená mapa s 5 $\times$ 5 križovatkami, 25 RSU a 9 bunkami LTE s 500 až 1000 vozidlami (behy 45 s, štatistiky od 25. s).
 
 Publikované scenáre Bologna. Na overenie mimo vlastnej mapy práca používa oficiálne scenáre SUMO z mesta Bologna, ktoré vznikli v projekte iTETRIS \cite{bieker2015bologna}. Acosta je štvrť asi 1,8 $\times$ 1,4 km s hodinou premávky, autobusmi a skutočnými programami semaforov. Pasubio je ďalšia časť mesta. Scenár sa prehrá v SUMO do zvoleného času (Acosta 30. min, Pasubio 5. min), aby premávka bola ustálená. ns-3 potom začne s vozidlami na ich miestach a so zvyškom ich trás. Mapa, trasy ani semafory sa nemenia. Budovy, ktoré scenáre nemajú, sú doplnené mimo vozovky a 4 m chodníka. RSU stoja pri semaforizovaných križovatkách (Acosta 16, Pasubio 15) a mobilnú sieť tvorí 9 buniek. V simulácii je 883 (Acosta) a 704 (Pasubio) vozidiel, vo variante dopravnej špičky na Pasubiu 981. Semafory tu idú podľa programov scenára, aby rádio neovplyvňovalo pohyb vozidiel.
-
-\section{Rozsah výpočtov}\label{sec:p4.7}
-
-Jeden beh mesta so 140 vozidlami a 120 s simulácie trval 1 až 1,5 h, beh na scenároch Bologna (60 s) 2 až 6 h a beh s 1000 vozidlami 8 až 17 h pri spotrebe až 25 GB pamäte. Spolu bolo vykonaných niekoľko stoviek behov, ktoré spúšťal vlastný spúšťač sérií.
 
 \section{Úpravy prevzatého softvéru}\label{sec:p4.8}
 
