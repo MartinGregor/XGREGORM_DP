@@ -1,4 +1,4 @@
-\chapter{Záver}\label{chap:p9}
+\chapter{Zhodnotenie}\label{chap:p9}
 
 Práca sa zaoberala výberom rádiovej prístupovej technológie pre správy V2X vo vozidle, ktoré má rozhrania ITS-G5 (802.11p), NR-V2X (PC5) a LTE. Navrhla metódu, ktorá rozhoduje podľa priamo nameranej spoľahlivosti doručenia, teda podielu správ od susedov doručených každou technológiou v rozpočte 100 ms. Meranie umožňuje jeden bajt s poradovým číslom a značkou technológie v rezervovanom poli hlavičky GeoNetworking. Rozhodnutie je pravdepodobnostné s hysteréziou, aby sa vozidlá nepresúvali hromadne. Metódu dopĺňa rýchla reakcia na prudký pokles kvality, výber technológie pre správy CPM a predikcia z mapy kvality s kontrolou čerstvosti.
 
@@ -13,6 +13,21 @@ Hlavné zistenia:
 \item Voči náhodnému rozdeleniu s rovnakými skúškami pomáha výber bez umelých zón vtedy, keď sú priame kanály vyťažené: od 245 vozidiel na mape 3 $\times$ 3 (+6,4 až +8,8 bodu, lepšie všetky štyri metriky), od 750 vozidiel na mape 5 $\times$ 5 (+5,1 až +5,3 bodu), na Acoste a v špičke na Pasubiu (+4,1 bodu). Pri nižšej záťaži je rovnako dobrý ako pevné rozdelenie. Adaptívna redundancia a kópia pre susedov s inou výbavou zvyšujú zisk ďalej bez zahltenia CPM.
 \item Metóda je jednoduchá, lacná na výpočet, nepotrebuje infraštruktúru ani synchronizované hodiny a jej jadro je nezávislé od simulátora.
 \end{enumerate}
+
+\section*{Čo je vlastným prínosom a čo bolo prevzaté}
+
+Prevzaté sú simulačné nástroje a ich modely: sieťový simulátor ns-3 s modulmi LTE a Wi-Fi, model NR-V2X 5G-LENA, dopravný simulátor SUMO a prostredie VaN3Twin (ms-van3t) s implementáciou správ ETSI (CAM, DENM, CPM, GeoNetworking, BTP) a s aplikáciou riadenia semaforov. Prevzaté sú aj modely kanála podľa 3GPP TR 37.885 a TR 38.901, ktoré obsahuje ns-3, publikované dopravné scenáre mesta Bologna (Acosta a Pasubio) a na kontrolné porovnanie simulátor OMNeT++ s rámcom Veins. Porovnávané metódy z literatúry (Khalid a kol., DICART, Mir a kol.) navrhli ich autori, v tejto práci sú len implementované v rovnakom prostredí podľa ich opisu, s odchýlkami uvedenými v kapitole~\ref{sec:p7.8}.
+
+Vlastnou prácou autora sú:
+\begin{itemize}
+\item návrh a implementácia výberu technológie podľa nameranej kvality (Q) vrátane značkovania správ poradovým číslom v hlavičke GeoNetworking, odhadu spoľahlivosti, pravdepodobnostného rozhodovacieho pravidla a rozšírení (rýchla reakcia, CPM-Q, adaptívna redundancia, kópia pre susedov s inou výbavou, relatívne oneskorenie, predikcia PX); jadro metódy je samostatný modul nezávislý od simulátora,
+\item hybridný prepínač ciest pod vrstvou GeoNetworking pre 802.11p, NR-V2X a LTE s výpadkami technológií,
+\item rozšírenie simulačného prostredia: mestský kanál s budovami pre 802.11p aj NR, rýchle úniky, vzájomné rušenie 802.11p a NR, riadenie zahltenia DCC a limit CR podľa noriem ETSI, model veľkosti podpisov, pozadie SPATEM, MAPEM a CPM, telefóny a ďalšia prevádzka v mobilnej sieti, zmes výbavy vozidiel, merania (skutočné PRR, PRR bez skúšok, uplink, vek informácie, PRR po vozidlách, informácia v križovatke),
+\item generátor mestských scenárov, import publikovaných scenárov SUMO, spúšťač sérií a skripty na štatistické vyhodnotenie,
+\item implementácia porovnávaných metód, alternatív (mapa kvality, naučené stromy, bandit, orákulá, jednoduché pravidlá) a aplikácie s dvoma rádiami v OMNeT++,
+\item opravy chýb v prevzatom softvéri (desynchronizácia CAM a nekonečná slučka v aplikáciách VaN3Twin, únik pamäte v GeoNetworking, pády 5G-LENA pri viac ako 255 zariadeniach a pri vysielaní počas príjmu, pády LTE pri odovzdávaní spojenia), ktoré sú zdokumentované v kapitole~\ref{chap:p4} a v technickej dokumentácii (príloha~\ref{app:tech}),
+\item návrh experimentov, všetky simulácie a ich vyhodnotenie.
+\end{itemize}
 
 Ďalšia práca. Najdôležitejším krokom je overenie na reálnych jednotkách s dvoma rádiami, napríklad na experimentálnom zariadení podobnom tomu, ktoré použili Khalid a kol. \cite{khalid2024hybrid}. Ďalej by bolo vhodné:
 

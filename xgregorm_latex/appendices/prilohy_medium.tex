@@ -1,0 +1,38 @@
+\clearpage
+\setcounter{page}{1}
+\renewcommand{\thepage}{E-\arabic{page}}
+\chapter{Obsah elektronického média}\label{app:media}
+
+Digitálna časť práce sa odovzdáva v AIS ako archív \path{xgregorm_DP_digitalna_cast.zip}. Archív obsahuje tento dokument vo formáte PDF, jeho zdrojové texty v LaTeXe a úplný repozitár práce v stave, z ktorého pochádzajú všetky výsledky. Vytvorí ho skript \path{xgregorm_latex_tools/xgregorm_digital_part.sh}. Repozitár je dostupný aj ako súkromný repozitár Git (\path{github.com/MartinGregor/XGREGORM_DP}, vetva \texttt{main}). Preložené binárne súbory (priečinok \path{build/}) archív neobsahuje, vytvoria sa prekladom podľa prílohy~\ref{app:tech}.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\caption{Obsah archívu digitálnej časti.}
+\begin{tabularx}{\textwidth}{|p{5.4cm}|>{\raggedright\arraybackslash}X|}
+\hline
+Priečinok alebo súbor & Obsah a účel \\ \hline
+\path{diplomova_praca.pdf} & tento dokument \\ \hline
+\path{anotacia_sk.txt}, \path{anotacia_en.txt} & anotácia v slovenskom a anglickom jazyku \\ \hline
+\path{latex/} & zdrojové texty dokumentu (šablóna FIIT), zdroje literatúry \path{bib/}, \path{appendices/*.bib} \\ \hline
+\path{ns-3-dev/} & repozitár práce: ns-3 s modulmi VaN3Twin a vlastnými zmenami \\ \hline
+\path{ns-3-dev/src/automotive/} & modul VaN3Twin; vlastné súbory \path{model/Applications/xgregorm-*.h}, klient a server \path{trafficManager*80211p}, príklad \path{examples/xgregorm-hybrid.cc} \\ \hline
+\path{ns-3-dev/src/nr/} & 5G-LENA s opravami (\path{nr-ue-mac.cc}, \path{nr-net-device.cc}, \path{nr-spectrum-phy.cc}) \\ \hline
+\path{ns-3-dev/xgregorm_kod_zaloha/} & pôvodné verzie upravených súborov autorov a rozdielové súbory zmien v moduloch, ktoré repozitár nesleduje (\path{src/lte}, \path{src/buildings}, \path{src/spectrum}) \\ \hline
+\path{ns-3-dev/xgregorm_gen_scenario.py} & generátor scenárov, spúšťač simulácie a súhrn behu \\ \hline
+\path{ns-3-dev/xgregorm_import_scenario.py} & import publikovaných scenárov SUMO \\ \hline
+\path{ns-3-dev/xgregorm_scenare/} & pripravené scenáre Bologna (Acosta, Pasubio, špička, nehoda) \\ \hline
+\path{ns-3-dev/xgregorm_*_eval.py}, \path{xgregorm_pair.py} & vyhodnotenie: párové porovnanie, tabuľky, metriky po vozidlách \\ \hline
+\path{ns-3-dev/xgregorm_logs/} & špecifikácie sérií (\path{<seria>.json}), spúšťače, úplné výpisy všetkých behov (\path{<seria>/*.log}) a výsledky vyhodnotenia (\path{*_eval.txt}) \\ \hline
+\path{ns-3-dev/xgregorm_omnet/} & ten istý scenár v OMNeT++ 6.0.3 a Veins 5.2, aplikácia s dvoma rádiami, porovnávacie skripty, \path{README.md} \\ \hline
+\path{ns-3-dev/xgregorm_diplomova_praca.md} & pracovná verzia textu praktickej časti v Markdowne \\ \hline
+\path{ns-3-dev/CLAUDE.md} & denník práce: všetky zmeny kódu, overenia a výsledky sérií s dátumami, pravidlá prostredia \\ \hline
+\path{ns-3-dev/xgregorm_STAV_PRACE.md} & súhrn práce, postup zopakovania výsledkov, časy a pamäť behov \\ \hline
+\path{ns-3-dev/xgregorm_PRENOS_NA_NOVY_PC.md} & inštalácia prostredia na inom počítači \\ \hline
+\path{ns-3-dev/xgregorm_LATEX_DOCKER.md}, \path{xgregorm_latex_tools/} & preklad dokumentu (Overleaf alebo TeX Live v Dockeri), kontrola zdrojov \\ \hline
+\path{ns-3-dev/xgregorm_prezentacia/} & prezentácia priebehu práce a jej zdroje \\ \hline
+\end{tabularx}
+\end{table}
+
+Výsledky ktorejkoľvek tabuľky v kapitole~\ref{chap:p7} sa dajú overiť priamo z výpisov v \path{xgregorm_logs/} skriptom \path{xgregorm_pair.py} bez opakovania simulácií. Pri každej tabuľke je uvedený zdrojový priečinok.

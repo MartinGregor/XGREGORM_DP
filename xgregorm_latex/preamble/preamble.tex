@@ -9,7 +9,8 @@
 
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-\usepackage[slovak]{babel}
+\usepackage[english,slovak]{babel} % xgregorm: english pre Annotation
+\usepackage{csquotes}
 \usepackage[hidelinks]{hyperref}
 \usepackage{pdfpages}
 \usepackage[a4paper]{geometry}
@@ -25,7 +26,7 @@
     leftsub = \glq,% 
     rightsub = \grq%
 ]{dirtytalk}
-\addto\captionsslovak{\renewcommand{\chaptername}{}}
+\addto\captionsslovak{\renewcommand{\chaptername}{}\renewcommand{\appendixname}{Príloha}} % xgregorm: Príloha namiesto Dodatok (vzor FIIT)
 \makeatletter
 \def\@makechapterhead#1{%
   {\parindent \z@ \raggedright
@@ -41,18 +42,23 @@
 
 
 % SETTINGS - NAMES
+% ===== xgregorm: ÚDAJE NA TITULNÝ LIST A ANOTÁCIE – PRED ODOVZDANÍM SKONTROLOVAŤ =====
+% Názov musí byť presne podľa poslednej revízie zadania v AIS. Evidenčné číslo je v AIS
+% (FIIT-XXXX-XXXXX, objaví sa niekoľko týždňov pred odovzdaním). Program a odbor podľa zadania.
 \newcommand{\mojaTema}[0] {Inteligentná doprava s prepojenou a koordinovanou mobilitou}
-\newcommand{\myTitle}[0] {help}
-\newcommand{\myName}[0] {Martin Gregor}
+\newcommand{\myTitle}[0] {Intelligent transport with connected and coordinated mobility}
+\newcommand{\myName}[0] {Bc. Martin Gregor}
 \newcommand{\mySupervisor}[0] {Ing. Peter Trúchly, PhD.}
-\newcommand{\myEvidenceNumber}[0] {Evidenčné číslo}
-\newcommand{\mojDatum}[0] {Máj 2026}
-\newcommand{\myDate}[0] {May 2026}
-\newcommand{\myStudyProgram}[0] {Informatics}
-\newcommand{\mojProgram}[0] {Informatics}
-\newcommand{\myDegreeCourse}[0] {Informatics}
-\newcommand{\mojKurz}[0] {Inteligentné softvérové systémy}
+\newcommand{\myEvidenceNumber}[0] {FIIT-XXXX-XXXXX}
+\newcommand{\mojTypPrace}[0] {Diplomová práca}
+\newcommand{\mojDatum}[0] {december 2026}
+\newcommand{\myDate}[0] {2026, December}
+\newcommand{\mojProgram}[0] {Inteligentné softvérové systémy}
+\newcommand{\myStudyProgram}[0] {Intelligent Software Systems}
+\newcommand{\myDegreeCourse}[0] {Intelligent Software Systems}
+\newcommand{\mojKurz}[0] {Informatika}
 \newcommand{\myInstitute}[0] {Ústav počítačového inžinierstva a aplikovanej informatiky}
+% ===== koniec údajov =====
 
 \usepackage[parfill]{parskip}
 \usepackage{enumitem}
@@ -72,6 +78,8 @@
 \newsavebox\mybox
 \usepackage{fancyhdr}
 \pagestyle{fancy}
+\setlength{\headheight}{15pt} % xgregorm: varovanie fancyhdr
+\makeatletter\renewcommand*\l@section{\@dottedtocline{1}{1.5em}{2.8em}}\renewcommand*\l@subsection{\@dottedtocline{2}{4.3em}{3.6em}}\makeatother % xgregorm: dvojciferne cisla sekcii v obsahu
 \lhead{\nouppercase{\leftmark}}
 \chead{}
 \rhead{}
@@ -93,6 +101,8 @@
   \markboth{#1}{#1}
 }
 \bibliography{\myBibliography}
+\setcounter{biburlnumpenalty}{100}\setcounter{biburlucpenalty}{200}\setcounter{biburllcpenalty}{300} % xgregorm: lamanie URL v literature
+\setlength{\emergencystretch}{2em} % xgregorm: menej preteceni okraja
 
 
 % Listing as figure

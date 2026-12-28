@@ -91,7 +91,22 @@ Výstup má byť bez riadkov `! ...` a bez nedefinovaných citácií/odkazov (v3
 stiahnuť (Menu → Download → Source), rozbaliť do `xgregorm_latex/` a commitnúť. Nepísať súčasne v Overleafe
 aj v `xgregorm_latex/` na disku.
 
+## Preklad bez Overleafu (TeX Live v Dockeri)
+
+`bash xgregorm_latex_tools/xgregorm_compile.sh xgregorm_latex` – preloží projekt v obraze `texlive/texlive:latest`
+(plný TeX Live 2026, ~5 GB, raz `docker pull texlive/texlive:latest`) a uloží `xgregorm_latex/main.pdf` a `main.log`.
+Funguje aj bez integrácie WSL v Docker Desktop (volá `docker.exe` s vlastným `DOCKER_CONFIG`, inak chyba
+`docker-credential-desktop`). Vypíše chyby `! ...` a nedefinované citácie/odkazy.
+
+Digitálna časť na odovzdanie do AIS: `bash xgregorm_latex_tools/xgregorm_digital_part.sh` → `~/xgregorm_DP_digitalna_cast.zip`
+(PDF, anotácie, zdroje LaTeXu, `git archive HEAD` repozitára; obsah opisuje príloha E dokumentu).
+
 ## Stav (2026-12-28)
 
-- v3 preložená v Overleafe bez chýb (149 strán). v4 a ďalšie úpravy z výkonnejšieho počítača (kap. 7–9
-  praktickej časti) **zatiaľ nepreložené** – pred odovzdaním preložiť a skontrolovať výstup podľa vyššie.
+- v3 preložená v Overleafe bez chýb (149 strán).
+- **v5 (2026-12-28) preložená v TeX Live 2026 bez chýb a bez nedefinovaných odkazov, 175 strán**: doplnené náležitosti
+  podľa vzoru FIIT (titulný list, miesto na zadanie `assets/PDFs/zadanie.pdf`, čestné prehlásenie, poďakovanie,
+  anotácie SK/EN 150–200 slov, ciele a štruktúra v úvode, zhodnotenie s tým, čo je vlastné a čo prevzaté, prílohy
+  A plán práce a vyhodnotenie, B technická dokumentácia, C politiky, D parametre, E obsah elektronického média).
+- **Pred odovzdaním doplniť ručne:** PDF zadania z AIS, evidenčné číslo (`\myEvidenceNumber`), skontrolovať názov,
+  program/odbor, typ práce a mesiac odovzdania v `preamble/preamble.tex`, podpísať čestné prehlásenie.
