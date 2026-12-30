@@ -76,6 +76,14 @@ Mapa & Vozidlá & PRR výber / MIXP & PRR & CPM & Uplink & SPATEM \\ \hline
 \end{tabularx}
 \end{table}
 
+\begin{figure}[H]
+\centering
+\input{assets/figs/xgregorm_hustota.tex}
+\caption{PRR výberu a náhodného rozdelenia s rovnakými skúškami (MIXP) podľa počtu vozidiel, hodnoty z tabuľky~\ref{tab:p7.13b}.}\label{fig:p7.hustota}
+\end{figure}
+
+Obrázok~\ref{fig:p7.hustota} ukazuje rovnaký obraz graficky: kým je kanál voľný, krivky idú tesne vedľa seba, pri preťažení sa rozchádzajú.
+
 Pri 210 vozidlách a pri 500 vozidlách na väčšej mape výber nepomáha. Od 245 vozidiel na mape 3 $\times$ 3 a od 750 vozidiel na mape 5 $\times$ 5, keď sú priame kanály preťažené, je zisk preukázateľný a pri 245 a 280 vozidlách zlepšuje všetky štyri metriky. Ak sa nezapočítajú skúšky ani kópie, zisk je ešte väčší: pri 245 vozidlách +0,04 až +0,09, pri 280 vozidlách okolo +0,10, pri 750 a 1000 vozidlách +0,06 až +0,07. Pevné rozdelenie nemôže reagovať na to, ktorá technológia je v danom mieste a čase preťaženejšia, kým výber záťaž presúva podľa nameraného doručenia, a to s malým počtom prepnutí (pri hustej premávke 0,3 až 0,5 na vozidlo za minútu). Pri 140 vozidlách prináša zisk QTR15 hlavne kópia do málo vyťaženého kanála, pri 210 vozidlách pravdepodobne už chýba voľný kanál pre kópiu, ale kanály ešte nie sú preťažené natoľko, aby rozhodoval výber (príčina nebola samostatne overená). Na mape 5 $\times$ 5 má QFT o 0,016 až 0,033 horšie SPATEM, pretože presúva časť CAM na 802.11p, kadiaľ idú aj SPATEM cestných jednotiek. Samotné Q je pri 750 vozidlách lepšie než MIXP vo všetkých štyroch metrikách.
 
 Pri 1000 vozidlách sú preťažené oba priame kanály (SL-CBR NR $\geq$ 0,3 v 69 \% času) a doručenie klesá na 0,6 až 0,7. Beh si vyžiadal zjednodušenie modelu NR (výpočet kanála len pre dvojice s útlmom do 120 dB, bez rýchlych únikov NR). Overenie na 140 vozidlách ukázalo, že zjednodušenia zvýšia absolútne PRR asi o 0,01, rozdiel politík však zachovajú.

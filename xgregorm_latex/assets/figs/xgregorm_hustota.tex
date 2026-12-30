@@ -1,0 +1,19 @@
+% xgregorm: PRR vyberu a MIXP podla poctu vozidiel (hodnoty z tab. p7.13b)
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 1, horizontal sep=14mm},
+  width=0.47\textwidth, height=55mm, ymin=0.6, ymax=0.97, grid=major, grid style={gray!25},
+  ylabel={PRR (do 100 m)}, xlabel={počet vozidiel}, tick label style={font=\footnotesize},
+  label style={font=\footnotesize}, title style={font=\footnotesize},
+  yticklabel style={/pgf/number format/.cd, fixed, fixed zerofill, precision=2, use comma},
+  xticklabel style={/pgf/number format/.cd, 1000 sep={}},
+  legend style={font=\scriptsize, at={(0.03,0.03)}, anchor=south west}]
+\nextgroupplot[title={mapa 3 $\times$ 3 (9 RSU, 1 bunka LTE)}, xtick={140,210,245,280}]
+  \addplot[thick, blue, mark=*] coordinates {(140,0.940) (210,0.883) (245,0.864) (280,0.853)};
+  \addplot[thick, gray, dashed, mark=square*] coordinates {(140,0.902) (210,0.870) (245,0.801) (280,0.765)};
+  \legend{výber (QTR15), 50/50 so skúškami (MIXP)}
+\nextgroupplot[title={mapa 5 $\times$ 5 (25 RSU, 9 buniek LTE)}, xtick={500,750,1000}, ylabel={}, legend style={at={(0.97,0.97)}, anchor=north east}]
+  \addplot[thick, blue, mark=*] coordinates {(500,0.877) (750,0.773) (1000,0.711)};
+  \addplot[thick, gray, dashed, mark=square*] coordinates {(500,0.871) (750,0.720) (1000,0.660)};
+  \legend{výber (QFT), 50/50 so skúškami (MIXP)}
+\end{groupplot}
+\end{tikzpicture}

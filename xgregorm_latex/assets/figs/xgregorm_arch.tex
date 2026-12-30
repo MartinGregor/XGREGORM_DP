@@ -1,0 +1,30 @@
+% xgregorm: hybridny zasobnik vozidla (nahrada ASCII obrazku)
+\begin{tikzpicture}[
+  font=\scriptsize,
+  vrstva/.style={draw, rounded corners=2pt, minimum height=7mm, align=center, fill=gray!8},
+  rad/.style={draw, rounded corners=2pt, minimum height=11mm, text width=26mm, align=center},
+  moje/.style={draw, very thick, rounded corners=2pt, align=center, fill=blue!7},
+  sip/.style={-{Stealth[length=2mm]}, thick},
+  spat/.style={-{Stealth[length=2mm]}, thick, dashed}]
+  \node[vrstva, minimum width=92mm] (app) {Aplikácia (klient riadenia semaforov)};
+  \node[vrstva, minimum width=45mm, below=3mm of app.south west, anchor=north west] (ca) {CA služba (EN 302 637-2)};
+  \node[vrstva, minimum width=45mm, below=3mm of app.south east, anchor=north east] (cpm) {CPM (TS 103 324)};
+  \node[vrstva, minimum width=92mm, below=12mm of app] (gn) {BTP / GeoNetworking (EN 302 636-4-1), podpis (TS 103 097)};
+  \node[moje, minimum width=92mm, minimum height=9mm, below=6mm of gn] (sw) {Prepínač ciest: \textbf{ktorými rozhraniami} správa odíde\\{\scriptsize zapisuje značku (technológie, poradové číslo) do poľa \textit{Reserved}}};
+  \node[rad, below=9mm of sw.south west, anchor=north west, fill=orange!12] (w) {802.11p (ITS-G5)\\{\scriptsize 6 Mbit/s, DCC}};
+  \node[rad, below=9mm of sw, fill=green!12] (nr) {NR-V2X PC5\\{\scriptsize režim 2, 20 MHz}};
+  \node[rad, below=9mm of sw.south east, anchor=north east, fill=red!8] (lte) {LTE Uu\\{\scriptsize len k RSU a serveru}};
+  \node[moje, text width=30mm, right=16mm of sw.east] (r) {Rozhodovacie pravidlo\\{\scriptsize zisk $>$ rezerva, záťaž}};
+  \node[moje, text width=30mm, right=16mm of lte.east] (q) {Odhad spoľahlivosti\\{\scriptsize načas do 100 ms, okno $\approx$ 2 s}};
+  \draw[sip] (ca) -- (ca |- gn.north) node[midway, right, font=\scriptsize]{\textit{kedy} odoslať};
+  \draw[sip] (cpm) -- (cpm |- gn.north);
+  \draw[sip] (gn) -- (sw);
+  \draw[sip] (sw.south -| w) -- (w);
+  \draw[sip] (sw) -- (nr);
+  \draw[sip] (sw.south -| lte) -- (lte);
+  \draw[spat] (w.south) -- ++(0,-4mm) -| (q.south);
+  \draw[thick, dashed] (nr.south) -- ++(0,-4mm);
+  \draw[sip] (q) -- (r);
+  \draw[sip] (r.west) -- (sw.east) node[midway, above, font=\scriptsize, align=center]{hlavná\\technológia};
+  \node[font=\scriptsize, below=7mm of nr, align=center] {plné šípky: odosielanie; prerušované: prijaté CAM susedov (značka, oneskorenie)};
+\end{tikzpicture}

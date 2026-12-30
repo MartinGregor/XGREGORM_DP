@@ -18,20 +18,8 @@ Kľúčovým prvkom architektúry je prepínač ciest pod vrstvou GeoNetworking 
 
 \begin{figure}[H]
 \centering
-\begin{minipage}{0.95\textwidth}
-\scriptsize
-\begin{verbatim}
-        Aplikácia (trafficManager klient)  -- CA služba (EN 302 637-2), CPM (TS 103 324)
-                         |
-                 BTP / GeoNetworking (EN 302 636-4-1)
-                         |
-            +---- prepínač ciest (výber RAT) ----+
-            |                |                   |
-        802.11p          NR-V2X PC5           LTE Uu
-     (ITS-G5, 6 Mbit/s)  (režim 2, 20 MHz)   (uplink k RSU/serveru)
-\end{verbatim}
-\end{minipage}
-\caption{Hybridný zásobník vozidla. Výber technológie je pod sieťovou vrstvou a nemení generovanie správ.}\label{fig:p4.1}
+\resizebox{\textwidth}{!}{\input{assets/figs/xgregorm_arch.tex}}
+\caption{Hybridný zásobník vozidla. Výber technológie je pod sieťovou vrstvou a nemení generovanie správ. Modré bloky sú vlastná implementácia, ostatné prevzaté z VaN3Twin \cite{pegurri2026van3twin}.}\label{fig:p4.1}
 \end{figure}
 
 V základnej („čistej“) konfigurácii posiela vozidlo každú CAM jednou hlavnou priamou technológiou (802.11p alebo NR). Mobilná sieť sa pridá len vtedy, keď vozidlo potrebuje radič semafora, ale je od RSU ďalej než 150 m. LTE totiž susedné vozidlá nedosiahne. Kópie CAM druhou priamou technológiou idú len ako skúšky, ktorými sa meria kvalita druhej technológie (kapitola~\ref{sec:p5.4}).
@@ -71,7 +59,13 @@ Pásmo bolo nastavené ako variant rozdelenia pásma z časti~\ref{sec:p1.6}: 80
 
 \section{Scenáre}\label{sec:p4.6}
 
-Mesto (city-center). Vlastná mapa centra s 9 križovatkami so semaformi. Všetky križovatky sú štvorramenné s tromi pruhmi v každom smere a samostatným ľavým odbočovacím pruhom. Bloky majú 171 až 286 m a ulice sú mierne posunuté, nejde o pravidelnú šachovnicu. Okolo centra vedie jednosmerný okruh. V centre je 9 RSU a 1 bunka LTE. Základný počet je 140 vozidiel. Beh trvá 120 s a štatistiky sa zbierajú od 30. s, po rozbehu premávky.
+Mesto (city-center). Vlastná mapa centra (obr.~\ref{fig:p4.cc}) s 9 križovatkami so semaformi. Všetky križovatky sú štvorramenné s tromi pruhmi v každom smere a samostatným ľavým odbočovacím pruhom. Bloky majú 171 až 286 m a ulice sú mierne posunuté, nejde o pravidelnú šachovnicu. Okolo centra vedie jednosmerný okruh. V centre je 9 RSU a 1 bunka LTE. Základný počet je 140 vozidiel. Beh trvá 120 s a štatistiky sa zbierajú od 30. s, po rozbehu premávky.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{assets/PICs/xgregorm_sumo_citycenter.png}
+\caption{Mapa mesta (city-center) v SUMO v 60. s behu so 140 vozidlami: budovy (sivé), cestné jednotky pri križovatkách (oranžové body), vozidlá (žlté, zväčšené trojnásobne). Vlastný záber zo \texttt{sumo-gui}.}\label{fig:p4.cc}
+\end{figure}
 
 Lokálne zhoršenia príjmu (zóny). Na kontrolovaný test výberu technológie sa používajú kruhové zóny s polomerom 150 m okolo vybraných RSU. V zóne prijímač stratí 70 \% rámcov danej technológie. Zóna modeluje napríklad lokálny zdroj rušenia alebo stavbu. Nejde o fyzikálny model, ale o kontrolovaný experiment, v ktorom je známe, kde a kedy je ktorá technológia zlá.
 
@@ -92,7 +86,13 @@ D & iné rozloženie a iné časy zmien (50. a 85. s), počas návrhu metód nik
 
 Hustota. Mesto so 70 až 280 vozidlami a rozšírená mapa s 5 $\times$ 5 križovatkami, 25 RSU a 9 bunkami LTE s 500 až 1000 vozidlami (behy 45 s, štatistiky od 25. s).
 
-Publikované scenáre Bologna. Na overenie mimo vlastnej mapy práca používa oficiálne scenáre SUMO z mesta Bologna, ktoré vznikli v projekte iTETRIS \cite{bieker2015bologna}. Acosta je štvrť asi 1,8 $\times$ 1,4 km s hodinou premávky, autobusmi a skutočnými programami semaforov. Pasubio je ďalšia časť mesta. Scenár sa prehrá v SUMO do zvoleného času (Acosta 30. min, Pasubio 5. min), aby premávka bola ustálená. ns-3 potom začne s vozidlami na ich miestach a so zvyškom ich trás. Mapa, trasy ani semafory sa nemenia. Budovy, ktoré scenáre nemajú, sú doplnené mimo vozovky a 4 m chodníka. RSU stoja pri semaforizovaných križovatkách (Acosta 16, Pasubio 15) a mobilnú sieť tvorí 9 buniek. V simulácii je 883 (Acosta) a 704 (Pasubio) vozidiel, vo variante dopravnej špičky na Pasubiu 981. Semafory tu idú podľa programov scenára, aby rádio neovplyvňovalo pohyb vozidiel.
+Publikované scenáre Bologna. Na overenie mimo vlastnej mapy práca používa oficiálne scenáre SUMO z mesta Bologna, ktoré vznikli v projekte iTETRIS \cite{bieker2015bologna}. Acosta (obr.~\ref{fig:p4.acosta}) je štvrť asi 1,8 $\times$ 1,4 km s hodinou premávky, autobusmi a skutočnými programami semaforov. Pasubio je ďalšia časť mesta. Scenár sa prehrá v SUMO do zvoleného času (Acosta 30. min, Pasubio 5. min), aby premávka bola ustálená. ns-3 potom začne s vozidlami na ich miestach a so zvyškom ich trás. Mapa, trasy ani semafory sa nemenia. Budovy, ktoré scenáre nemajú, sú doplnené mimo vozovky a 4 m chodníka. RSU stoja pri semaforizovaných križovatkách (Acosta 16, Pasubio 15) a mobilnú sieť tvorí 9 buniek. V simulácii je 883 (Acosta) a 704 (Pasubio) vozidiel, vo variante dopravnej špičky na Pasubiu 981. Semafory tu idú podľa programov scenára, aby rádio neovplyvňovalo pohyb vozidiel.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{assets/PICs/xgregorm_sumo_acosta.png}
+\caption{Publikovaný scenár Bologna Acosta \cite{bieker2015bologna} v SUMO v 20. s simulácie: doplnené budovy mimo vozovky, 16 cestných jednotiek pri semaforizovaných križovatkách (oranžové body) a vozidlá (žlté, zväčšené štvornásobne). Vlastný záber zo \texttt{sumo-gui}.}\label{fig:p4.acosta}
+\end{figure}
 
 \section{Úpravy prevzatého softvéru}\label{sec:p4.8}
 

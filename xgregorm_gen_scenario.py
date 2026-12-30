@@ -267,6 +267,11 @@ ap.add_argument("--run", default="nic",
                          "v2v-80211p", "hybrid", "all"],
                 help="which simulation to run after generating the scenario")
 ap.add_argument("--gui", action="store_true", help="enable the SUMO GUI")
+# xgregorm: subor nastaveni sumo-gui (pohlad, <snapshot> = zaber obrazovky v case) - len na obrazky do prace
+ap.add_argument("--gui-settings", default=None,
+                help="sumo-gui view settings file (viewport, <snapshot file=... time=...>), written into the .sumo.cfg; use with --gui")
+ap.add_argument("--gui-add", default=None,
+                help="extra SUMO additional file (e.g. polygons marking zones), only for the view; use with --gui")
 ap.add_argument("--diag", action="store_true",
                 help="before ns-3, run plain SUMO and report how smoothly the traffic flows")
 a = ap.parse_args()
@@ -707,8 +712,12 @@ if a.channel == "urban":
     additional.append(f"{P}buildings.poly.xml")
     n_bud = len(kvadre)
 
+if a.gui_add:
+    additional.append(os.path.abspath(a.gui_add))
 add_line =f'\n        <additional-files value="{",".join(additional)}"/>' if additional else ""
 
+gui_line = (f'\n    <gui_only>\n        <gui-settings-file value="{os.path.abspath(a.gui_settings)}"/>\n    </gui_only>'
+            if a.gui_settings else "")
 with open(cfg_f, "w") as f:
     f.write(f"""<configuration>
     <input>
@@ -726,7 +735,7 @@ with open(cfg_f, "w") as f:
     </processing>
     <report>
         <no-step-log value="true"/>
-    </report>
+    </report>{gui_line}
 </configuration>
 """)
 
