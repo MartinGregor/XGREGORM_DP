@@ -90,6 +90,21 @@ Pri 1000 vozidlách sú preťažené oba priame kanály (SL-CBR NR $\geq$ 0,3 v 
 
 \section{Lokálne zhoršenia príjmu a horná hranica predikcie}\label{sec:p7.3}
 
+Ako výber v zónach pracuje, ukazuje obrázok~\ref{fig:p7.zony}. Ide o záber jedného behu scenára A v 55. s, vozidlá sú zafarbené podľa hlavnej technológie ich CAM.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}{0.45\textwidth}\centering
+\includegraphics[width=\textwidth]{assets/PICs/xgregorm_zony_mix.png}\\[1mm]
+{\small 50/50 (MIX)}
+\end{minipage}\hfill
+\begin{minipage}{0.45\textwidth}\centering
+\includegraphics[width=\textwidth]{assets/PICs/xgregorm_zony_q.png}\\[1mm]
+{\small výber podľa kvality (Q)}
+\end{minipage}
+\caption{Výrez stredu mapy v scenári A, 55. s jedného behu. Červený kruh: zóna so zhoršeným 802.11p, žltý: so zhoršeným NR. Modré vozidlá posielajú CAM cez 802.11p, zelené cez NR (zväčšené trojnásobne). Pri MIX sú technológie v zónach pomiešané. Pri Q má väčšina vozidiel v hornej časti červenej zóny NR a v žltej zóne 802.11p. Vozidlá, ktoré prišli z druhej zóny, prepínajú s oneskorením niekoľkých sekúnd (odhad potrebuje okno $\approx$ 2 s). Vlastný záber zo \texttt{sumo-gui}.}\label{fig:p7.zony}
+\end{figure}
+
 \begin{table}[H]
 \centering
 \footnotesize
