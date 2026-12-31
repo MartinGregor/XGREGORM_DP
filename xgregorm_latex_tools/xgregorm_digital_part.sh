@@ -4,7 +4,7 @@
 # Obsah: diplomova_praca.pdf, anotacie (txt), latex/ (zdroje dokumentu), ns-3-dev/ (git archive HEAD = commitnuty stav).
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
-OUT=$(realpath -m "${1:-$HOME/xgregorm_DP_digitalna_cast.zip}")
+OUT=$(realpath -m "${1:-$HOME/DP_MartinGregor.zip}")
 [ -f xgregorm_latex/main.pdf ] || { echo "chyba main.pdf: najprv bash xgregorm_latex_tools/xgregorm_compile.sh"; exit 1; }
 git diff --quiet HEAD || echo "POZOR: necommitnute zmeny sa do ns-3-dev/ nedostanu (git archive HEAD)"
 T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
