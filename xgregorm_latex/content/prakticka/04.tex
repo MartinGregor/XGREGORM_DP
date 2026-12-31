@@ -8,7 +8,7 @@ Základom je otvorený rámec ms-van3t, ktorý ns-3 dopĺňa o zásobník ETSI C
 
 Použité verzie: VaN3Twin s vývojovou vetvou ns-3 a modulom 5G-LENA NR-v2.2, SUMO 1.18.0, OMNeT++ 6.0.3 a Veins 5.2.
 
-Na overenie nezávislosti výsledkov od simulátora bol ten istý scenár implementovaný aj v OMNeT++ \cite{varga2008omnet} s rámcom Veins \cite{Standards2} (kapitola~\ref{sec:p7.10}).
+Na overenie nezávislosti výsledkov od simulátora bol ten istý scenár implementovaný aj v OMNeT++ \cite{varga2008omnet} s rámcom Veins \cite{Standards2} (časť~\ref{sec:p7.10}).
 
 \section{Hybridná architektúra vozidla}\label{sec:p4.2}
 
@@ -22,7 +22,7 @@ Kľúčovým prvkom architektúry je prepínač ciest pod vrstvou GeoNetworking 
 \caption{Hybridný zásobník vozidla. Výber technológie je pod sieťovou vrstvou a nemení generovanie správ. Modré bloky sú vlastná implementácia, ostatné prevzaté z VaN3Twin \cite{pegurri2026van3twin}.}\label{fig:p4.1}
 \end{figure}
 
-V základnej („čistej“) konfigurácii posiela vozidlo každú CAM jednou hlavnou priamou technológiou (802.11p alebo NR). Mobilná sieť sa pridá len vtedy, keď vozidlo potrebuje radič semafora, ale je od RSU ďalej než 150 m. LTE totiž susedné vozidlá nedosiahne. Kópie CAM druhou priamou technológiou idú len ako skúšky, ktorými sa meria kvalita druhej technológie (kapitola~\ref{sec:p5.4}).
+V základnej („čistej“) konfigurácii posiela vozidlo každú CAM jednou hlavnou priamou technológiou (802.11p alebo NR). Mobilná sieť sa pridá len vtedy, keď vozidlo potrebuje radič semafora, ale je od RSU ďalej než 150 m. LTE totiž susedné vozidlá nedosiahne. Kópie CAM druhou priamou technológiou idú len ako skúšky, ktorými sa meria kvalita druhej technológie (časť~\ref{sec:p5.4}).
 
 \section{Rádiový kanál}\label{sec:p4.3}
 
@@ -114,7 +114,7 @@ GeoNetworking ms-van3t & únik pamäte: zoznamy CBR v tabuľke polôh rástli s 
 LTE RRC (ns-3) & neskoré správy RRC pre zrušený kontext UE pri odovzdaní ukončili simuláciu & správy sa zahodia a započítajú \\ \hline
 meranie PRR v ms-van3t & poloha odosielateľa z tabuľky polôh starej až 1 s & vlastné meranie s polohami zo SUMO \\ \hline
 riadenie semaforov (trafficManager) & každá RSU riadila všetky semafory v meste a RSU si ich navzájom prepínali; pri prázdnej križovatke delenie 0/0 zacyklilo simuláciu & každá RSU riadi len semafor svojej križovatky; prázdna križovatka sa neprepočítava \\ \hline
-802.11p v ms-van3t & broadcast išiel 3 Mbit/s bez ohľadu na nastavenú rýchlosť, prah detekcie $-$82 dBm & rýchlosť a prah nastaviteľné podľa EN 302 663 (kapitola~\ref{sec:p7.1}) \\ \hline
+802.11p v ms-van3t & broadcast išiel 3 Mbit/s bez ohľadu na nastavenú rýchlosť, prah detekcie $-$82 dBm & rýchlosť a prah nastaviteľné podľa EN 302 663 (časť~\ref{sec:p7.1}) \\ \hline
 \end{tabularx}
 \end{table}
 

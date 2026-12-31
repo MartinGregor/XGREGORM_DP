@@ -29,7 +29,7 @@ Práca tiež ukázala, kde je hranica prínosu. Výber pomáha, keď sú priame 
 
 \section*{Čo je vlastným prínosom a čo bolo prevzaté}
 
-Prevzaté sú simulačné nástroje a ich modely: ns-3 s modulmi LTE a Wi-Fi, model NR-V2X 5G-LENA, SUMO a prostredie VaN3Twin (ms-van3t) so zásobníkom ETSI a aplikáciou riadenia semaforov, modely kanála 3GPP, ktoré obsahuje ns-3, publikované scenáre mesta Bologna a na kontrolné porovnanie OMNeT++ s rámcom Veins. Porovnávané metódy z literatúry navrhli ich autori, v práci sú len implementované podľa ich opisu, s odchýlkami uvedenými v kapitole~\ref{sec:p7.8}.
+Prevzaté sú simulačné nástroje a ich modely: ns-3 s modulmi LTE a Wi-Fi, model NR-V2X 5G-LENA, SUMO a prostredie VaN3Twin (ms-van3t) so zásobníkom ETSI a aplikáciou riadenia semaforov, modely kanála 3GPP, ktoré obsahuje ns-3, publikované scenáre mesta Bologna a na kontrolné porovnanie OMNeT++ s rámcom Veins. Porovnávané metódy z literatúry navrhli ich autori, v práci sú len implementované podľa ich opisu, s odchýlkami uvedenými v časti~\ref{sec:p7.8}.
 
 Vlastnou prácou autora sú:
 \begin{itemize}
@@ -38,7 +38,7 @@ Vlastnou prácou autora sú:
 \item rozšírenie simulačného prostredia (mestský kanál s budovami, vzájomné rušenie 802.11p a NR, DCC a limit CR podľa ETSI, model podpisov, pozadie SPATEM, MAPEM a CPM, prevádzka v mobilnej sieti, zmes výbavy, merania),
 \item generátor scenárov, import publikovaných scenárov, spúšťač sérií a vyhodnocovacie skripty,
 \item implementácia porovnávaných metód, alternatív a aplikácie s dvoma rádiami v OMNeT++,
-\item opravy chýb v prevzatom softvéri (kapitola~\ref{sec:p4.8}, príloha~\ref{app:tech}),
+\item opravy chýb v prevzatom softvéri (časť~\ref{sec:p4.8}, príloha~\ref{app:tech}),
 \item návrh experimentov, všetky simulácie a ich vyhodnotenie.
 \end{itemize}
 
@@ -48,8 +48,11 @@ V nasledujúcom semestri sa dá práca posunúť týmito krokmi:
 
 \begin{itemize}
 \item zjednotiť rozšírenia do jednej konfigurácie (rýchla reakcia, CPM-Q a adaptívna redundancia) a vyhodnotiť ju na scenároch Bologna vrátane CPM, kde metóda zatiaľ zaostáva,
+\item porovnať metódu s ďalšími prácami, ktoré rozhodujú v každom vozidle: CARHet \cite{sepulcre2021carhet} a učenie viacerých agentov \cite{schaffenroth2026marl}; druhá z nich používa rovnaké prostredie VaN3Twin, takže porovnanie je možné za rovnakých podmienok,
+\item overiť predpoklad symetrie spojenia: porovnať spoľahlivosť, ktorú vozidlo odhadne z prijatých správ, so skutočným doručením jeho vlastných správ, najmä pri nerovnomernom rušení,
 \item spresniť prah záťaže: viac behov pri 1000 vozidlách a ďalšie hustoty na scenároch Bologna,
 \item preveriť vplyv modelu: NR so sensingom a ray tracing VaN3Twin aspoň na menšom scenári,
+\item spojiť výber technológie s mechanizmami súbežnej prevádzky 802.11p a C-V2X v tom istom kanáli, ktoré navrhuje ETSI \cite{etsi_tr103766},
 \item navrhnúť štandardnú podobu značky poradového čísla, napríklad ako rozšírenie CAM,
 \item ak to bude možné, overiť metódu na skutočných jednotkách s dvoma rádiami.
 \end{itemize}

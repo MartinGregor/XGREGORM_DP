@@ -40,14 +40,6 @@ Navrhnutý mechanizmus dynamicky vyberá najvhodnejšiu technológiu na základe
 
 Výsledkom je efektívnejšie využitie dostupných sieťových zdrojov a zlepšenie používateľskej skúsenosti. Tento prístup je obzvlášť dôležitý v moderných vehikulárnych sieťach, ktoré sú čoraz viac heterogénne \cite{Sol11}.
 
-\section{MEC Offloading}
-
-Riešenie sa zameriava na problematiku offloadingu výpočtových úloh z vozidiel na edge servery v rámci MEC architektúry. Vozidlá často disponujú obmedzenými výpočtovými zdrojmi, čo môže byť problém pri náročných aplikáciách, ako je napríklad spracovanie obrazu alebo autonómne riadenie.
-
-Navrhnutý prístup využíva kontextové informácie a QoS požiadavky na rozhodovanie o tom, či má byť úloha spracovaná lokálne alebo offloadovaná na edge server. Pri rozhodovaní sa berú do úvahy faktory ako latencia, dostupná šírka pásma a aktuálne zaťaženie siete.
-
-Tento prístup umožňuje zníženie latencie a zlepšenie výkonu aplikácií, avšak prináša aj nové výzvy, najmä v oblasti optimalizácie rozhodovacieho procesu a správy zdrojov \cite{Sol12}.
-
 \section{Heterogeneous VANET}
 
 Riešenie navrhuje multi-tier architektúru pre VANET siete, ktorá kombinuje rôzne komunikačné technológie, konkrétne LTE a DSRC. Cieľom je využiť výhody oboch prístupov a minimalizovať ich nevýhody.
@@ -62,7 +54,13 @@ Riešenie využíva deep reinforcement learning (DRL) na riešenie problému vý
 
 Navrhnutý model sa učí optimálnu stratégiu výberu RAT na základe interakcie s prostredím a získavaných odmien. Vstupom do modelu sú rôzne parametre siete, ako napríklad kvalita signálu, zaťaženie alebo QoS požiadavky.
 
-Výhodou tohto prístupu je schopnosť adaptívneho správania a optimalizácie rozhodnutí v komplexnom prostredí. Nevýhodou je potreba tréningu modelu, vysoké výpočtové nároky a potenciálne problémy s konvergenciou \cite{Sol14}.
+Výhodou tohto prístupu je schopnosť adaptívneho správania a optimalizácie rozhodnutí v komplexnom prostredí. Nevýhodou je potreba tréningu modelu, vysoké výpočtové nároky a potenciálne problémy s konvergenciou \cite{Sol14}. Novšia práca Schaffenroth a kol. používa učenie viacerých agentov na výber medzi priamym NR-V2X a mobilnou sieťou pre každú správu, v rovnakom simulačnom prostredí ms-van3t/VaN3Twin ako táto práca \cite{schaffenroth2026marl}. Vozidlo rozhoduje podľa obsadenosti kanálov, kvality signálu mobilnej siete, rýchlosti a parametrov správy. Skutočné doručenie sa používa len pri učení ako odmena a počíta ho simulátor, vozidlo ho za jazdy nemeria.
+
+\section{Kontextový výber v každom vozidle (CARHet)}\label{sec:aCarhet}
+
+Sepulcre a Gozalvez navrhli algoritmus CARHet, pri ktorom si každé vozidlo samo vyberá technológiu pre priamu komunikáciu s okolím \cite{sepulcre2021carhet}. Vozidlá merajú obsadenosť kanála (CBR) na všetkých rozhraniach a pravidelne ju posielajú susedom v kontextových správach spolu so svojou polohou a meraniami svojich susedov. Vozidlo potom z analytického modelu odhadne, či by daná technológia splnila požiadavku aplikácie (podiel doručených paketov do zadanej vzdialenosti), a vyberie technológiu, ktorá ju splní s najmenšou záťažou pre seba aj pre susedov do dvoch skokov.
+
+Výhodou je rozhodovanie bez infraštruktúry a ohľad na susedov. Nevýhodou sú kontextové správy navyše a to, že doručenie sa neodmeria, ale vypočíta z modelu z obsadenosti kanála a vzdialenosti. Straty za budovou alebo pri lokálnom rušení model nevidí.
 
 \section{Výber technológie podľa záťaže}\label{sec:aMir}
 
@@ -102,6 +100,9 @@ Prepínanie medzi LTE a DSRC podľa aktuálnych podmienok \cite{RAT1}.
 
 \item \textbf{DRL-based RAT Selection} \\
 Výber naučený posilňovaným učením \cite{Sol14}.
+
+\item \textbf{CARHet} \\
+Výber v každom vozidle podľa obsadenosti kanála a zdieľaného kontextu susedov \cite{sepulcre2021carhet}.
 
 \item \textbf{Výber podľa záťaže} \\
 Prechod na inú technológiu po prekročení prahu záťaže \cite{mir2015qosrat}.

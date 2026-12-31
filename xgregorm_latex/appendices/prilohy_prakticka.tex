@@ -78,7 +78,7 @@ python3 xgregorm_pair.py "A=xgregorm_logs/qred/QTR15" \
 
 \section{Overenie}\label{sec:tech-overenie}
 
-Po každej zmene kódu sa spustil kontrolný beh (30 vozidiel, 20 s, bez nových volieb) a porovnal sa s referenciou: počet očakávaných a prijatých CAM \path{XGREGORM-V2V,EXP:2129,RX:2129}, rovnaké hodnoty bez skúšok a počet a veľkosť rámcov 802.11p \path{WIFIFRAMES,N:2966,BYTES:323086}. Zhoda znamená, že zmena bez zapnutia novej voľby správanie nezmenila. Nové voľby sa overovali krátkymi behmi s výpismi (napríklad počty kópií, prepnutí a skúšok) a kontrolou dodržania odstupov CAM podľa ETSI (\texttt{XGREGORM-GAP}). Opravy chýb prevzatého softvéru sa overili zopakovaním behu, ktorý predtým padal. Rovnaký scenár v OMNeT++ s Veins slúžil ako nezávislá kontrola modelu 802.11p a poradia politík (kapitola~\ref{sec:p7.10}).
+Po každej zmene kódu sa spustil kontrolný beh (30 vozidiel, 20 s, bez nových volieb) a porovnal sa s referenciou: počet očakávaných a prijatých CAM \path{XGREGORM-V2V,EXP:2129,RX:2129}, rovnaké hodnoty bez skúšok a počet a veľkosť rámcov 802.11p \path{WIFIFRAMES,N:2966,BYTES:323086}. Zhoda znamená, že zmena bez zapnutia novej voľby správanie nezmenila. Nové voľby sa overovali krátkymi behmi s výpismi (napríklad počty kópií, prepnutí a skúšok) a kontrolou dodržania odstupov CAM podľa ETSI (\texttt{XGREGORM-GAP}). Opravy chýb prevzatého softvéru sa overili zopakovaním behu, ktorý predtým padal. Rovnaký scenár v OMNeT++ s Veins slúžil ako nezávislá kontrola modelu 802.11p a poradia politík (časť~\ref{sec:p7.10}).
 
 \section{Údržba a rozšírenie}
 
@@ -115,7 +115,7 @@ O0, O3, O8 & orákulum s dokonalou znalosťou zón, výhľad 0 / 3 / 8 s \\ \hli
 KH & Khalid a kol. 2024, rozhodovací strom \\ \hline
 LD & Mir a kol. 2015, podľa záťaže kanála \\ \hline
 DCX & DICART, Karoui a kol. 2022, TOPSIS s kontrolnými správami \\ \hline
-I1–I6 & jednoduché pravidlá bez merania (kapitola~\ref{sec:p6.6}) \\ \hline
+I1–I6 & jednoduché pravidlá bez merania (časť~\ref{sec:p6.6}) \\ \hline
 \end{tabularx}
 \end{table}
 

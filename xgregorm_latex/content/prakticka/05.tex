@@ -2,7 +2,7 @@
 
 \section{Vymedzenie voči existujúcim riešeniam}\label{sec:p5.0}
 
-Publikované metódy výberu technológie (časti~\ref{sec:aMir} až~\ref{sec:aMapy}) rozhodujú podľa veličín, ktoré s kvalitou doručenia súvisia len nepriamo: obsadenosti kanála, oneskorenia, vzdialenosti odosielateľov alebo nominálnej rýchlosti. To, o čo vozidlu ide, teda či susedia jeho správu dostanú včas, priamo nemerajú. Tabuľka~\ref{tab:p5.0} zhŕňa rozdiely.
+Publikované metódy výberu technológie (časti~\ref{sec:aCarhet} až~\ref{sec:aMapy}) rozhodujú podľa veličín, ktoré s kvalitou doručenia súvisia len nepriamo: obsadenosti kanála, oneskorenia, vzdialenosti odosielateľov alebo nominálnej rýchlosti. To, o čo vozidlu ide, teda či susedia jeho správu dostanú včas, priamo nemerajú. Tabuľka~\ref{tab:p5.0} zhŕňa rozdiely.
 
 \begin{table}[H]
 \centering
@@ -22,7 +22,7 @@ Porovnanie s inými metódami & jednoduché stratégie & – & pevné použitie 
 \end{tabularx}
 \end{table}
 
-Hlavný rozdiel je teda v tom, že navrhovaná metóda meria priamo spoľahlivosť doručenia, kým ostatné ju odvodzujú z nepriamych veličín.
+Hlavný rozdiel je teda v tom, že navrhovaná metóda meria priamo spoľahlivosť doručenia, kým ostatné ju odvodzujú z nepriamych veličín. To platí aj pre ďalšie práce, ktoré v tabuľke nie sú: CARHet \cite{sepulcre2021carhet} rozhoduje v každom vozidle podľa obsadenosti kanála a doručenie počíta z modelu, učenie viacerých agentov \cite{schaffenroth2026marl} podľa obsadenosti kanálov a kvality signálu, pričom skutočné doručenie pozná len simulátor pri učení. V dostupnej literatúre sa nenašla metóda, ktorá by vo vozidle merala doručenie od susedov zvlášť pre každú priamu technológiu.
 
 \section{Princíp a požiadavky}\label{sec:p5.1}
 
@@ -79,11 +79,11 @@ Vozidlo má hlavnú technológiu, ktorou posiela CAM. Raz za sekundu vyhodnotí 
 g = \hat{R}_{\text{druhá}} - \hat{R}_{\text{hlavná}} .
 \]
 
-Ak $g > m$ (rezerva $m = 0{,}05$) a druhá technológia nie je zahltená (obsadenosť pod 0,3, teda stav Relaxed podľa DCC), vozidlo na ňu prejde s pravdepodobnosťou $\min(1, g / 0{,}4)$. Obsadenosť 802.11p je CBR merané podľa TS 102 687. Obsadenosť NR je SL-CBR, ktoré 5G-LENA nepočíta, preto sa odhaduje z dekódovaných riadiacich kanálov PSCCH ako podiel obsadených podkanálov a slotov za 100 ms. Ide o dolný odhad, pretože nedekódované prenosy v ňom chýbajú (kapitola~\ref{sec:p8.3}).
+Ak $g > m$ (rezerva $m = 0{,}05$) a druhá technológia nie je zahltená (obsadenosť pod 0,3, teda stav Relaxed podľa DCC), vozidlo na ňu prejde s pravdepodobnosťou $\min(1, g / 0{,}4)$. Obsadenosť 802.11p je CBR merané podľa TS 102 687. Obsadenosť NR je SL-CBR, ktoré 5G-LENA nepočíta, preto sa odhaduje z dekódovaných riadiacich kanálov PSCCH ako podiel obsadených podkanálov a slotov za 100 ms. Ide o dolný odhad, pretože nedekódované prenosy v ňom chýbajú (časť~\ref{sec:p8.3}).
 
-Pravdepodobnostné prepnutie má zabrániť hromadnému správaniu. Ak všetky vozidlá v oblasti zmerajú, že NR je lepšie, a naraz naň prejdú, NR sa zahltí, zhorší sa a všetky sa vrátia späť. Systém by tak kmital. Pri náhodnom prepnutí s pravdepodobnosťou úmernou zisku sa v jednom kroku presunie len časť vozidiel. Zvyšné vidia účinok presunu v ďalšom meraní a podľa neho sa rozhodnú. Takéto hromadné prepínanie bolo v práci pozorované pri pravidle podľa záťaže LTE (kapitola~\ref{sec:p6.1}), kde všetky vozidlá vypli zálohu naraz. Rezerva $m$ a jednosekundová perióda tvoria hysteréziu, ktorá bráni prepínaniu pri šume odhadu.
+Pravdepodobnostné prepnutie má zabrániť hromadnému správaniu. Ak všetky vozidlá v oblasti zmerajú, že NR je lepšie, a naraz naň prejdú, NR sa zahltí, zhorší sa a všetky sa vrátia späť. Systém by tak kmital. Pri náhodnom prepnutí s pravdepodobnosťou úmernou zisku sa v jednom kroku presunie len časť vozidiel. Zvyšné vidia účinok presunu v ďalšom meraní a podľa neho sa rozhodnú. Takéto hromadné prepínanie bolo v práci pozorované pri pravidle podľa záťaže LTE (časť~\ref{sec:p6.1}), kde všetky vozidlá vypli zálohu naraz. Rezerva $m$ a jednosekundová perióda tvoria hysteréziu, ktorá bráni prepínaniu pri šume odhadu.
 
-Skúšky. Na to, aby vozidlo odhadlo kvalitu druhej technológie, musí ňou niečo počuť. Keby každé vozidlo posielalo len hlavnou technológiou, vozidlá na 802.11p by NR nikdy nepočuli a naopak. Preto vozidlo raz za 2 s (0,5 Hz) pošle kópiu CAM aj druhou technológiou. Kópia nesie značku oboch technológií, takže prijímač môže porovnať obe cesty na tej istej správe. Skúšky predstavujú hlavnú cenu metódy (kapitola~\ref{sec:p7.6}).
+Skúšky. Na to, aby vozidlo odhadlo kvalitu druhej technológie, musí ňou niečo počuť. Keby každé vozidlo posielalo len hlavnou technológiou, vozidlá na 802.11p by NR nikdy nepočuli a naopak. Preto vozidlo raz za 2 s (0,5 Hz) pošle kópiu CAM aj druhou technológiou. Kópia nesie značku oboch technológií, takže prijímač môže porovnať obe cesty na tej istej správe. Skúšky predstavujú hlavnú cenu metódy (časť~\ref{sec:p7.6}).
 
 Rozšírenie o mobilnú sieť. Mobilná sieť sa do výberu medzi priamymi technológiami nezapája, pretože susedné vozidlá nedosiahne. Pridáva sa len pre uplink k radiču semafora, keď je vozidlo od RSU ďalej než 150 m.
 
@@ -102,11 +102,11 @@ Predikcia s kontrolou čerstvosti (PX). Vozidlá posielajú merania spoľahlivos
 
 Pri nesúhlase rozhoduje len meranie, rovnako ako pri Q.
 
-Adaptívna redundancia (QTR15) a kópia pre susedov s inou výbavou (QC). Pri adaptívnej redundancii vozidlo pošle kópiu CAM aj druhou priamou technológiou, keď je jej nameraná záťaž (CBR 802.11p alebo odhad SL-CBR NR) pod prahom, predvolene 0,15. Kópia ide len do kanála, ktorý je takmer voľný, takže nikoho nevytlačí. Pri QC vozidlo pošle kópiu, keď za posledných 1,5 s prijalo CAM od suseda, ktorý má len druhú technológiu; výbava suseda sa pozná podľa technológie, ktorou jeho CAM prichádzajú. Odporúčaná podoba metódy v meste je QTR15 = Q + CPM-Q + adaptívna redundancia s prahom 0,15 (kapitola~\ref{sec:p7.13}).
+Adaptívna redundancia (QTR15) a kópia pre susedov s inou výbavou (QC). Pri adaptívnej redundancii vozidlo pošle kópiu CAM aj druhou priamou technológiou, keď je jej nameraná záťaž (CBR 802.11p alebo odhad SL-CBR NR) pod prahom, predvolene 0,15. Kópia ide len do kanála, ktorý je takmer voľný, takže nikoho nevytlačí. Pri QC vozidlo pošle kópiu, keď za posledných 1,5 s prijalo CAM od suseda, ktorý má len druhú technológiu; výbava suseda sa pozná podľa technológie, ktorou jeho CAM prichádzajú. Odporúčaná podoba metódy v meste je QTR15 = Q + CPM-Q + adaptívna redundancia s prahom 0,15 (časť~\ref{sec:p7.13}).
 
 \section{Zložitosť a realizovateľnosť}\label{sec:p5.6}
 
 Pre každého suseda si metóda pamätá niekoľko čísel: posledné poradové číslo a čas, stav kĺzavého minima oneskorenia a CAM čakajúce na uzavretie (najviac niekoľko). Na vozidlo pripadá dvojica kĺzavých súčtov pre každú technológiu a okno. Výpočet je pri každej prijatej CAM konštantný a rozhodnutie stojí niekoľko porovnaní raz za sekundu, pri QF raz za 100 ms. Metóda je teda nenáročná na palubný počítač vozidla.
 
-Jadro metódy je napísané ako samostatná knižnica v jazyku C++17 bez závislosti od simulátora. Obsahuje záznam CAM, uzavretie, počítanie chýbajúcich poradových čísel, zabúdanie, relatívne oneskorenie, rozhodnutie Q, QF aj PX. Simulátor dodáva len čas, prijaté značky, oneskorenie, zoznam susedov a náhodné číslo. Ten istý kód je preto použitý v ns-3 aj v OMNeT++ (kapitola~\ref{sec:p7.10}). Prenos do skutočnej palubnej jednotky by nevyžadoval zmenu logiky metódy, v práci sa však neoveroval.
+Jadro metódy je napísané ako samostatná knižnica v jazyku C++17 bez závislosti od simulátora. Obsahuje záznam CAM, uzavretie, počítanie chýbajúcich poradových čísel, zabúdanie, relatívne oneskorenie, rozhodnutie Q, QF aj PX. Simulátor dodáva len čas, prijaté značky, oneskorenie, zoznam susedov a náhodné číslo. Ten istý kód je preto použitý v ns-3 aj v OMNeT++ (časť~\ref{sec:p7.10}). Prenos do skutočnej palubnej jednotky by nevyžadoval zmenu logiky metódy, v práci sa však neoveroval.
 
