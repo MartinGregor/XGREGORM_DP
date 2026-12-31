@@ -26,19 +26,19 @@ Model rádiového kanála určuje, s akou silou dorazí signál od vysielača k 
 \end{itemize}
 Príliš zjednodušený model kanála môže výsledky výrazne skresliť, napríklad keď signál prechádza cez budovy, akoby tam neboli.
 
-\subsection{Opakovateľnosť}
+\subsection{Reprodukovateľnosť experimentov}
 
-Opakovateľnosť znamená, že ten istý pokus spustený znova dá rovnaký výsledok. Simulácia síce používa náhodné čísla (napríklad kedy presne vozidlo vyšle správu), ale tie sa dajú vytvárať z pevne zvolenej počiatočnej hodnoty. Pri rovnakej hodnote vznikne rovnaká postupnosť náhodných čísel, a teda aj rovnaký beh. Opakovateľnosť vyžaduje:
+Reprodukovateľnosť znamená, že ten istý pokus spustený znova dá rovnaký výsledok. Simulácia síce používa náhodné čísla (napríklad kedy presne vozidlo vyšle správu), ale tie sa dajú vytvárať z pevne zvolenej počiatočnej hodnoty. Pri rovnakej hodnote vznikne rovnaká postupnosť náhodných čísel, a teda aj rovnaký beh. Reprodukovateľnosť vyžaduje:
 \begin{itemize}
 \item aby scenár (mapa, vozidlá, ich trasy) vznikal vždy rovnako,
 \item aby sa počiatočné hodnoty náhodných čísel nastavovali a zaznamenávali,
 \item aby bolo zdokumentované celé nastavenie simulácie.
 \end{itemize}
-Bez opakovateľnosti nemôže nikto iný výsledky overiť.
+Bez reprodukovateľnosti nemôže nikto iný výsledky overiť.
 
 \section{SUMO}
 
-SUMO (Simulation of Urban Mobility) je voľne dostupný simulátor cestnej dopravy so zverejneným zdrojovým kódom. Simuluje pohyb vozidiel v meste aj mimo neho \cite{lopez2018sumo}.
+SUMO (Simulation of Urban Mobility) je open-source simulátor cestnej dopravy. Simuluje pohyb vozidiel v meste aj mimo neho \cite{lopez2018sumo}.
 
 \subsection{Simulácia dopravy}
 
@@ -55,7 +55,7 @@ SUMO samo komunikáciu medzi vozidlami nesimuluje. Poskytuje však rozhranie Tra
 
 \section{ns-3}
 
-ns-3 je voľne dostupný simulátor počítačových sietí \cite{riley2010ns3}. Simulácia v ňom neplynie rovnomerne. Program si udržiava zoznam naplánovaných udalostí (napríklad „o 2 ms začne vozidlo 5 vysielať“ alebo „o 0,3 ms prijímač dostane paket“) a vždy spracuje najbližšiu z nich. Medzi udalosťami sa nič nepočíta, preto simulácia jednej sekundy môže trvať kratšie alebo dlhšie než sekundu, podľa toho, koľko sa v nej deje.
+ns-3 je open-source simulátor počítačových sietí \cite{riley2010ns3}. Simulácia v ňom neplynie rovnomerne. Program si udržiava zoznam naplánovaných udalostí (napríklad „o 2 ms začne vozidlo 5 vysielať“ alebo „o 0,3 ms prijímač dostane paket“) a vždy spracuje najbližšiu z nich. Medzi udalosťami sa nič nepočíta, preto simulácia jednej sekundy môže trvať kratšie alebo dlhšie než sekundu, podľa toho, koľko sa v nej deje.
 
 \subsection{Simulácia siete}
 
@@ -77,11 +77,11 @@ OMNeT++ je druhý rozšírený simulátor sietí \cite{varga2008omnet}. Rovnako 
 
 \subsection{Skladanie modelov z blokov}
 
-Model siete sa v OMNeT++ skladá z blokov (modulov), napríklad vozidlo sa poskladá z bloku aplikácie, bloku sieťovej vrstvy a bloku rádia. Bloky sa dajú vymieňať a znova používať. OMNeT++ sám obsahuje len tento mechanizmus. Modely protokolov dodávajú doplnkové knižnice, napríklad INET (internetové protokoly) alebo Veins (vehikulárne siete).
+Model siete sa v OMNeT++ skladá z blokov (modulov), napríklad vozidlo sa poskladá z bloku aplikácie, bloku sieťovej vrstvy a bloku rádia. Bloky sa dajú vymieňať a znova používať. OMNeT++ sám obsahuje len tento mechanizmus. Modely protokolov dodávajú frameworky, napríklad INET (internetové protokoly) alebo Veins (vehikulárne siete).
 
 \section{Veins}
 
-Veins (Vehicles in Network Simulation) je doplnková knižnica pre OMNeT++, ktorá ho prepája so SUMO \cite{Standards2}. Obsahuje model 802.11p a pomocné časti pre simuláciu vehikulárnych sietí.
+Veins (Vehicles in Network Simulation) je framework pre OMNeT++, ktorý ho prepája so SUMO \cite{Standards2}. Obsahuje model 802.11p a pomocné časti pre simuláciu vehikulárnych sietí.
 
 \subsection{Prepojenie OMNeT++ a SUMO}
 
@@ -97,7 +97,7 @@ Prepojenie funguje oboma smermi:
 
 \section{Eclipse MOSAIC}
 
-Eclipse MOSAIC je prostredie, ktoré spája viacero samostatných simulátorov do jednej simulácie inteligentného dopravného systému \cite{schrab2023mosaic}.
+Eclipse MOSAIC je framework, ktorý spája viacero samostatných simulátorov do jednej simulácie inteligentného dopravného systému \cite{schrab2023mosaic}.
 
 \subsection{Viac oblastí naraz}
 
@@ -114,6 +114,6 @@ Pre každú z týchto oblastí môže použiť iný existujúci simulátor, napr
 
 \section{Porovnanie simulačných nástrojov}
 
-Nástroje sa líšia tým, na čo sú zamerané. SUMO simuluje dopravu, ns-3 komunikáciu so značnou podrobnosťou. OMNeT++ s knižnicou Veins prepája komunikáciu a dopravu do jedného celku. Eclipse MOSAIC spája viacero simulátorov a pridáva k nim aplikácie.
+Nástroje sa líšia tým, na čo sú zamerané. SUMO simuluje dopravu, ns-3 komunikáciu so značnou podrobnosťou. OMNeT++ s frameworkom Veins prepája komunikáciu a dopravu do jedného celku. Eclipse MOSAIC spája viacero simulátorov a pridáva k nim aplikácie.
 
 Táto práca potrebuje podrobne simulovať komunikáciu a zasahovať do modelov technológií, preto bola zvolená kombinácia ns-3 a SUMO. Spája realistický pohyb vozidiel s podrobným modelom komunikácie.
