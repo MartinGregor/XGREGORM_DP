@@ -11,9 +11,16 @@ PDF=xgregorm_latex/main.pdf; LOG=xgregorm_latex/main.log
 S=$(grep -o 'XGREGORM-PRILOHY-ZACIATOK=[0-9]*' "$LOG" | tail -1 | cut -d= -f2)
 N=$(pdfinfo "$PDF" | awk '/^Pages:/{print $2}')
 [ -n "$S" ] && [ "$S" -gt 1 ] && [ "$S" -le "$N" ] || { echo "chyba: zaciatok priloh nie je v logu"; exit 1; }
-T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
-pdfseparate "$PDF" "$T/p-%04d.pdf"
-pdfunite $(ls "$T"/p-*.pdf | head -n $((S-1))) "$OUT/DP_$MENO.pdf"
-pdfunite $(ls "$T"/p-*.pdf | tail -n +$S) "$OUT/DP_prilohy_$MENO.pdf"
+# pypdf (zdielane fonty; pdfunite ich kopiruje ku kazdej strane -> 13x vacsie PDF)
+PY=$HOME/.local/share/xgregorm_pdfvenv/bin/python
+[ -x "$PY" ] || { python3 -m venv "${PY%/bin/python}" && "${PY%/python}/pip" -q install pypdf; }
+"$PY" -I -c '
+import sys, pypdf
+src, s, a, b = sys.argv[1], int(sys.argv[2]), sys.argv[3], sys.argv[4]
+n = len(pypdf.PdfReader(src).pages)
+for out, (x, y) in ((a, (0, s-1)), (b, (s-1, n))):
+    w = pypdf.PdfWriter(); w.append(src, pages=(x, y), import_outline=False)
+    w.compress_identical_objects(); w.write(out)
+' "$PDF" "$S" "$OUT/DP_$MENO.pdf" "$OUT/DP_prilohy_$MENO.pdf"
 bash xgregorm_latex_tools/xgregorm_digital_part.sh "$OUT/DP_$MENO.zip"
 echo "text: strany 1-$((S-1)), prilohy: $S-$N z $N"; ls -lh "$OUT"
