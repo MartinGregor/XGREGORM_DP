@@ -1,0 +1,72 @@
+\chapter*{Zoznam skratiek}\addcontentsline{toc}{chapter}{Zoznam skratiek}
+
+\section*{Všeobecné skratky}
+
+\begin{longtable}{@{}p{0.2\textwidth}p{0.76\textwidth}@{}}
+3GPP & 3rd Generation Partnership Project, normalizačné združenie pre mobilné siete \\
+AoI & Age of Information, vek informácie \\
+BTP & Basic Transport Protocol (ETSI) \\
+C-ITS & Cooperative Intelligent Transport Systems, kooperatívne inteligentné dopravné systémy \\
+CAM & Cooperative Awareness Message, správa o kooperatívnom povedomí \\
+CBR & Channel Busy Ratio, podiel obsadenosti kanála \\
+CPM & Collective Perception Message, správa kolektívneho vnímania \\
+CR & Channel occupancy Ratio, podiel vlastného obsadenia kanála (sidelink) \\
+DCC & Decentralized Congestion Control, decentralizované riadenie zahltenia \\
+DENM & Decentralized Environmental Notification Message \\
+DRL & Deep Reinforcement Learning, hlboké posilňované učenie \\
+DSRC & Dedicated Short Range Communications \\
+eNB / gNB & základňová stanica LTE / NR \\
+ETSI & European Telecommunications Standards Institute \\
+FANET & Flying Ad-hoc Network, sieť lietajúcich zariadení \\
+GN & GeoNetworking, sieťová vrstva ETSI ITS \\
+GPSR & Greedy Perimeter Stateless Routing \\
+ITS-G5 & európska verzia IEEE 802.11p \\
+LOS / NLOS & priama viditeľnosť / bez priamej viditeľnosti \\
+LTE & Long Term Evolution (4G) \\
+LTE-V2X & priama komunikácia vozidiel v LTE (rozhranie PC5) \\
+MANET & Mobile Ad-hoc Network, mobilná ad hoc sieť \\
+MAPEM & MAP Extended Message, geometria križovatky \\
+MEC & Multi-access Edge Computing, výpočty na okraji siete \\
+NR-V2X & New Radio V2X, priama komunikácia 5G cez rozhranie PC5 \\
+OBU & On-Board Unit, palubná jednotka vozidla \\
+PC5 & rozhranie priamej komunikácie medzi zariadeniami (sidelink) \\
+PDR & Packet Delivery Ratio, podiel doručených paketov \\
+PIR & Packet Inter-Reception time, čas medzi dvoma prijatými správami \\
+PRB & Physical Resource Block, blok rádiových prostriedkov LTE/NR \\
+PRR & Packet Reception Ratio, podiel prijatých paketov \\
+QoS & Quality of Service, kvalita služby \\
+RAT & Radio Access Technology, rádiová prístupová technológia \\
+RSU & Roadside Unit, cestná jednotka \\
+SAE & SAE International, organizácia definujúca úrovne autonómie \\
+SL-CBR & Sidelink Channel Busy Ratio \\
+SNR & Signal-to-Noise Ratio, odstup signálu od šumu \\
+SPATEM & Signal Phase And Timing Extended Message, stav semafora \\
+SUMO & Simulation of Urban MObility \\
+TOPSIS & Technique for Order Preference by Similarity to Ideal Solution \\
+Uu & rozhranie medzi zariadením a základňovou stanicou mobilnej siete \\
+V2I / V2N / V2P / V2V / V2X & vozidlo–infraštruktúra / sieť / chodec / vozidlo / všetko \\
+VANET & Vehicular Ad-hoc Network, vehikulárna ad hoc sieť \\
+\end{longtable}
+
+\section*{Označenia metód a scenárov v praktickej časti}
+
+\begin{longtable}{@{}p{0.2\textwidth}p{0.76\textwidth}@{}}
+FW & všetky vozidlá posielajú len cez 802.11p \\
+FN & všetky vozidlá posielajú len cez NR-V2X \\
+MIX & každé vozidlo si na začiatku náhodne zvolí jednu priamu technológiu (50/50) \\
+ALL & každá CAM ide všetkými technológiami naraz \\
+Q & navrhovaný výber podľa nameranej kvality \\
+QF & Q s rýchlou reakciou na prudký pokles kvality \\
+CPM-Q, QT & CPM technológiou podľa nameranej kvality (Q + CPM-Q = QT) \\
+PM & predikcia z mapy kvality \\
+PX & vylepšená predikcia, mapa sa použije len ak súhlasí s meraním \\
+GS & výber podľa naučených rozhodovacích stromov (GBM) \\
+GBM & Gradient Boosting Machine, gradientné boostovanie stromov \\
+O0, O3, O8 & orákulá, presná znalosť zón s výhľadom 0, 3 a 8 s (horná hranica) \\
+LD & výber podľa záťaže (Mir a kol.) \\
+KH & rozhodovací strom nad štatistikami príjmu (Khalid a kol.) \\
+DCX & DICART s kontrolnými správami (Karoui a kol.) \\
+I6R & pravidlo podľa typu správy: CAM cez NR, CPM cez 802.11p (nápad 6) \\
+T, A, B, C, D & scenáre mesta bez zón a so zónami zhoršeného príjmu (tabuľka v časti~\ref{sec:p4.6}) \\
+H1 až H5 & hypotézy praktickej časti (časť~\ref{sec:p3.1}) \\
+\end{longtable}

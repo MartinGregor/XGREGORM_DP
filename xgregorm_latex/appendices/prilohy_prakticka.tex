@@ -43,6 +43,55 @@ spúšťač sérií & \path{xgregorm_logs/xgregorm_series.py} & spúšťanie sé
 \end{table}
 
 
+\section{Opravy a nastavenie prevzatého softvéru}\label{sec:tech-opravy}
+
+Pri tvorbe prostredia bolo nutné opraviť niekoľko chýb v prevzatom softvéri (tabuľka~\ref{tab:tech-opravy}). Každá oprava je vypínateľná alebo pri nevýskyte chyby nemení výsledok. To bolo overené referenčným behom, ktorého výstup musí po zmene zostať bit po bite rovnaký.
+
+\begin{table}[H]
+\centering
+\caption{Opravené chyby prevzatého softvéru.}\label{tab:tech-opravy}
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+\hline
+Komponent & Problém & Riešenie \\ \hline
+aplikácie V2I ms-van3t & vozidlá vzniknuté v rovnakom okamihu vysielali CAM synchronizovane (rovnaká počiatočná hodnota generátora náhodných čísel) a kolidovali & náhodný posun cez generátor ns-3, ako v iných aplikáciách autorov \\ \hline
+GeoNetworking ms-van3t & únik pamäte: zoznamy CBR v tabuľke polôh rástli s každým prijatým paketom & ukladajú sa len pri zapnutom module DCC autorov \\ \hline
+5G-LENA, MAC & pri viac než 255 zariadeniach sa 8-bitové zdrojové ID v SCI opakovalo & plné ID sa prenáša ako značka paketu \\ \hline
+5G-LENA, RRC & prijímací kanál sidelinku sa vkladal do zlej tabuľky & oprava tabuľky \\ \hline
+5G-LENA, PHY & vysielanie počas dobiehajúceho príjmu ukončilo simuláciu & príjem sa predčasne ukončí (half-duplex) \\ \hline
+5G-LENA, sieťové zariadenie & poškodený paket ukončil simuláciu & paket sa zahodí a započíta \\ \hline
+LTE RRC (ns-3) & neskoré správy RRC pre zrušený kontext UE pri odovzdaní ukončili simuláciu & správy sa zahodia a započítajú \\ \hline
+meranie PRR v ms-van3t & poloha odosielateľa z tabuľky polôh starej až 1 s & vlastné meranie s polohami zo SUMO \\ \hline
+riadenie semaforov (trafficManager) & každá RSU riadila všetky semafory v meste a RSU si ich navzájom prepínali; pri prázdnej križovatke delenie 0/0 zacyklilo simuláciu & každá RSU riadi len semafor svojej križovatky; prázdna križovatka sa neprepočítava \\ \hline
+802.11p v ms-van3t & broadcast išiel 3 Mbit/s bez ohľadu na nastavenú rýchlosť, prah detekcie $-$82 dBm & rýchlosť a prah nastaviteľné podľa EN 302 663 \\ \hline
+\end{tabularx}
+\end{table}
+
+\subsection*{Kalibrácia prostredia}
+
+Pred vyhodnotením metód sa overilo, či prostredie neuprednostňuje jednu technológiu tak silno, že výber nemá zmysel. Pôvodná konfigurácia mala tri problémy: broadcast 802.11p išiel rýchlosťou 3 Mbit/s namiesto 6 Mbit/s podľa EN 302 663, NR malo 40 MHz na tom istom kanáli ako 802.11p a prah detekcie 802.11p bol $-$82 dBm namiesto $-$88 dBm. Pri NR so šírkou 40 MHz skončili prakticky všetky vozidlá na NR a nebolo o čom rozhodovať. Po úprave na 6 Mbit/s, NR 20 MHz na susednom kanáli a prah $-$88 dBm majú obe technológie porovnateľnú kapacitu (samotné 802.11p PRR 0,837 na ladiacich behoch) a výber má reálnu protiváhu: keď na NR prejde priveľa vozidiel, SL-CBR presiahne 0,3.
+
+\subsection*{Vplyv realistického modelu}
+
+Pôvodná konfigurácia VaN3Twin \cite{pegurri2026van3twin} používa pre 802.11p logaritmický model útlmu bez únikov a pre NR model 3GPP pre diaľnicu. Dosah 802.11p tak končí ostro okolo 130 až 145 m a dosah NR je 400 až 450 m, rozdiel pochádza hlavne z modelu. V takom prostredí je NR vždy lepšie a výber nemá o čom rozhodovať.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\caption{Doručenie podľa vzdialenosti (30 vozidiel, každá CAM oboma technológiami, pred doplnením rýchlych únikov a šumu).}\label{tab:tech-dosah}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+\hline
+Spoj & 0–50 m & 50–100 & 100–150 & 150–200 & 200–250 & 250–300 & 300–350 \\ \hline
+802.11p, kanál autorov & 1,00 & 1,00 & 0,75 & 0 & – & – & – \\ \hline
+802.11p, mestský & 0,99 & 0,75 & 0,43 & 0,11 & 0,11 & 0,08 & 0,03 \\ \hline
+NR, mestský & 0,93 & 0,93 & 0,86 & 0,60 & 0,48 & 0,28 & 0,17 \\ \hline
+\end{tabularx}
+\end{table}
+
+V mestskom kanáli určujú doručenie budovy: za rohom padá 802.11p už pod 100 m. NR je odolnejšie, zblízka však stráca kvôli kolíziám náhodného výberu prostriedkov. Pri spoločnom pásme (802.11p celé v pásme NR) sa zhoršilo všetko, napríklad SPATEM cez 802.11p z 0,90 na 0,85, čo zodpovedá zisteniam Bazziho a kol. \cite{bazzi2020coexistence}; preto základná konfigurácia používa susedné kanály. DCC mení správanie 802.11p zásadne: oneskorenie s čakaním na bránu je desiatky milisekúnd, a preto metóda počíta spoľahlivosť s rozpočtom oneskorenia. Podpis zväčší CAM priemerne zo 118 na asi 250 B; bez podpisu a bez CPM je kanál takmer prázdny a výber technológie nemá čo zlepšiť.
+
 \section{Inštalácia a preklad}
 
 Prostredie beží na Ubuntu 24.04 (aj vo WSL2). Potrebné sú SUMO 1.18.0 preložené zo zdrojových textov v režime Release (verzia z balíčkov Ubuntu má zapnuté kontroly a padá), knižnica gRPC 1.60.0, ktorú vyžaduje konfigurácia VaN3Twin, a prekladač C++ s CMake. Postup prenosu na iný počítač je v súbore \path{xgregorm_PRENOS_NA_NOVY_PC.md}.

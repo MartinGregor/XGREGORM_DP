@@ -1,0 +1,346 @@
+\chapter{Výsledky}\label{chap:p7}
+
+Ak nie je uvedené inak, výsledky sú v konfigurácii z kapitoly~\ref{chap:p4}: mesto city-center, 140 vozidiel, mestský kanál s budovami, podpis, SPATEM/MAPEM, CPM všetkých vozidiel, koexistencia, DCC, limit CR, telefóny a pásmo 802.11p 6 Mbit/s na 5900 MHz s NR 20 MHz pri 5885 MHz. Behy trvajú 120 s, štatistiky sa zbierajú od 30. s. Parametre základnej konfigurácie sú v prílohe~\ref{app:pC}, kódy politík v prílohe~\ref{app:pB}. PRR znamená skutočné PRR CAM medzi vozidlami do 100 m. CPM a SPATEM sú podiely kópií doručených očakávaným príjemcom, uplink je podiel CAM vozidiel do 100 m od RSU, ktoré RSU prijala. Rozdiely sú párové a v zátvorke je 95 \% interval spoľahlivosti, n. s. označuje rozdiel, ktorý nie je preukázateľný. Všetky hodnoty v tabuľkách sú vypočítané zo záznamov behov, ktoré sú spolu s vyhodnocovacími skriptami súčasťou elektronickej prílohy (príloha~\ref{app:media}).
+
+\section{Kalibrácia prostredia}\label{sec:p7.1}
+
+Pred vyhodnotením metód sa overilo, či prostredie neuprednostňuje jednu technológiu tak silno, že výber nemá zmysel. Pôvodná konfigurácia mala tri problémy: broadcast 802.11p išiel rýchlosťou 3 Mbit/s namiesto 6 Mbit/s podľa EN 302 663, NR malo 40 MHz na tom istom kanáli ako 802.11p a prah detekcie 802.11p bol $-$82 dBm namiesto $-$88 dBm. Pri NR so šírkou 40 MHz skončili prakticky všetky vozidlá na NR a nebolo o čom rozhodovať. Po úprave na 6 Mbit/s, NR 20 MHz na susednom kanáli a prah $-$88 dBm majú obe technológie porovnateľnú kapacitu (samotné 802.11p PRR 0,837 na ladiacich behoch) a výber má reálnu protiváhu: keď na NR prejde priveľa vozidiel, SL-CBR presiahne 0,3.
+
+\section{Mesto bez lokálnych zhoršení}\label{sec:p7.2}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\caption{Mesto bez zón, 140 vozidiel, 5 behov na politiku.}\label{tab:p7.1}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+\hline
+Politika & PRR & PRR bez skúšok & CPM & Uplink \\ \hline
+FN (len NR) & 0,752 & 0,752 & 0,735 & 0,860 \\ \hline
+FW (len 802.11p) & 0,855 & 0,855 & 0,773 & 0,922 \\ \hline
+MIX (50/50) & 0,890 & 0,890 & 0,853 & 0,955 \\ \hline
+MIXP (50/50 + skúšky) & 0,902 & 0,888 & 0,851 & 0,962 \\ \hline
+Q & 0,908 & 0,894 & 0,843 & 0,960 \\ \hline
+QT (Q + CPM-Q) & 0,926 & 0,916 & 0,855 & 0,965 \\ \hline
+QTR15 (QT + adaptívna redundancia) & 0,940 & – & 0,856 & 0,976 \\ \hline
+ALL (všetkým technológiami) & 0,945 & – & 0,739* & 0,998 \\ \hline
+\end{tabularx}
+\end{table}
+
+* Pri ALL ide každá CPM oboma technológiami. Údaj vyjadruje doručenie jednej kópie, ktoré je pri preplnení horšie, nie stratu CPM u príjemcu. Pri QTR15 a ALL sa PRR bez skúšok neuvádza, pretože kópie CAM sú súčasťou samotnej politiky.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\caption{Párové rozdiely, mesto bez zón.}\label{tab:p7.1b}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+\hline
+Rozdiel & PRR & CPM \\ \hline
+Q $-$ FN & +0,156 (+0,142 až +0,170) & +0,108 \\ \hline
+Q $-$ FW & +0,053 (+0,046 až +0,060) & +0,070 (+0,059 až +0,081) \\ \hline
+Q $-$ MIX & +0,018 (+0,014 až +0,022) & $-$0,010 ($-$0,013 až $-$0,007) \\ \hline
+Q $-$ MIX, bez skúšok & +0,004 ($-$0,001 až +0,008), n. s. & – \\ \hline
+QT $-$ MIXP, bez skúšok & +0,027 (+0,022 až +0,032) & – \\ \hline
+QTR15 $-$ MIXP & +0,038 (+0,030 až +0,046) & +0,006 (+0,001 až +0,010) \\ \hline
+QTR15 $-$ MIXP s rovnakou kópiou & +0,014 (+0,008 až +0,020) & +0,031 (+0,020 až +0,043) \\ \hline
+QTR15 $-$ ALL & $-$0,005, n. s. & +0,117 \\ \hline
+\end{tabularx}
+\end{table}
+
+Výber podľa kvality je lepší než každá jedna technológia. Q drží na 802.11p asi 60 \% vozidiel a NR ponecháva pod hranicou zahltenia (SL-CBR 0,294), kým pri FN je NR zahltené (0,567) a pri MIX vyťažené viac (0,357). Q teda samo nájde rozdelenie, ktoré obe technológie využíva rozumne, hoci záťaž priamo neoptimalizuje. Odľahčené kanály skrátia aj oneskorenie medzi vozidlami vrátane čakania na DCC (802.11p z 28,8 na 24,7 ms oproti FW, NR z 26,5 na 18,9 ms oproti FN).
+
+Oproti náhodnému rozdeleniu je však v ustálenom meste zisk samotného Q malý a pochádza takmer celý zo skúšok: bez nich je Q $-$ MIX len +0,004 a nie je preukázateľný. Q totiž posiela CPM hlavnou technológiou a zaťaží ňou NR, preto má aj o 0,010 horšie CPM než MIX. Keď sa CPM vyberá samostatne podľa kvality (QT), je výber preukázateľne lepší aj bez skúšok a aj voči náhodnému rozdeleniu s rovnakými skúškami (+0,027).
+
+Najlepšou konfiguráciou v meste je QTR15. Oproti MIXP zlepší PRR o +0,038 a mierne aj CPM a uplink. Zisk má dve časti. Kópia CAM do málo vyťaženého kanála pridá asi +0,024 PRR, ale sama zhorší CPM o 0,026. Výber podľa kvality pri rovnakej kópii pridá ďalších +0,014 PRR a +0,031 CPM, teda stratu z kópie vráti. Oproti ALL, ktoré posiela každú CAM všetkými technológiami, má QTR15 rovnaké PRR, o 0,117 lepšie CPM, o 0,112 lepšie SPATEM a neposiela kópie cez LTE (ALL ich má 4,2-krát viac).
+
+\section{Hustota premávky a prah záťaže}\label{sec:p7.7}\label{sec:p7.13}
+
+Kľúčová otázka je, kedy výber pomáha bez umelých zhoršení. Odpoveď dáva séria s rastúcim počtom vozidiel na dvoch mapách, vždy voči náhodnému rozdeleniu s rovnakými skúškami (MIXP).
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\caption{Zisk výberu voči MIXP podľa počtu vozidiel, bez zón. Mapa 3 $\times$ 3: QTR15, 5 behov. Mapa 5 $\times$ 5 (25 RSU, 9 buniek LTE): QFT (Q + rýchla reakcia + CPM-Q), 3 behy, pri 1000 vozidlách jeden beh.}\label{tab:p7.13b}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+\hline
+Mapa & Vozidlá & PRR výber / MIXP & PRR & CPM & Uplink & SPATEM \\ \hline
+3 $\times$ 3 & 140 & 0,940 / 0,902 & +0,038 (+0,030 až +0,046) & +0,006 & +0,014 & $-$0,005, n. s. \\ \hline
+3 $\times$ 3 & 210 & 0,883 / 0,870 & +0,013, n. s. & +0,001, n. s. & $-$0,001, n. s. & $-$0,024 \\ \hline
+3 $\times$ 3 & 245 & 0,864 / 0,801 & +0,064 (+0,043 až +0,085) & +0,052 & +0,045 & +0,029 \\ \hline
+3 $\times$ 3 & 280 & 0,853 / 0,765 & +0,088 (+0,079 až +0,097) & +0,088 & +0,071 & +0,080 \\ \hline
+5 $\times$ 5 & 500 & 0,877 / 0,871 & +0,006, n. s. & $-$0,012, n. s. & $-$0,003 & – \\ \hline
+5 $\times$ 5 & 750 & 0,773 / 0,720 & +0,053 (+0,038 až +0,068) & +0,026 & +0,032 & $-$0,016, n. s. \\ \hline
+5 $\times$ 5 & 1000 & 0,711 / 0,660 & +0,051 (jeden beh) & +0,024 & +0,033 & $-$0,033 \\ \hline
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\input{assets/figs/xgregorm_hustota.tex}
+\caption{PRR výberu a náhodného rozdelenia s rovnakými skúškami (MIXP) podľa počtu vozidiel, hodnoty z tabuľky~\ref{tab:p7.13b}.}\label{fig:p7.hustota}
+\end{figure}
+
+Obrázok~\ref{fig:p7.hustota} ukazuje rovnaký obraz graficky: kým je kanál voľný, krivky idú tesne vedľa seba, pri preťažení sa rozchádzajú.
+
+Pri 210 vozidlách a pri 500 vozidlách na väčšej mape výber nepomáha. Od 245 vozidiel na mape 3 $\times$ 3 a od 750 vozidiel na mape 5 $\times$ 5, keď sú priame kanály preťažené, je zisk preukázateľný a pri 245 a 280 vozidlách zlepšuje všetky štyri metriky. Ak sa nezapočítajú skúšky ani kópie, zisk je ešte väčší: pri 245 vozidlách +0,04 až +0,09, pri 280 vozidlách okolo +0,10, pri 750 a 1000 vozidlách +0,06 až +0,07. Pevné rozdelenie nemôže reagovať na to, ktorá technológia je v danom mieste a čase preťaženejšia, kým výber záťaž presúva podľa nameraného doručenia, a to s malým počtom prepnutí (pri hustej premávke 0,3 až 0,5 na vozidlo za minútu). Pri 140 vozidlách prináša zisk QTR15 hlavne kópia do málo vyťaženého kanála, pri 210 vozidlách pravdepodobne už chýba voľný kanál pre kópiu, ale kanály ešte nie sú preťažené natoľko, aby rozhodoval výber (príčina nebola samostatne overená). Na mape 5 $\times$ 5 má QFT o 0,016 až 0,033 horšie SPATEM, pretože presúva časť CAM na 802.11p, kadiaľ idú aj SPATEM cestných jednotiek. Samotné Q je pri 750 vozidlách lepšie než MIXP vo všetkých štyroch metrikách.
+
+Pri 1000 vozidlách sú preťažené oba priame kanály (SL-CBR NR $\geq$ 0,3 v 69 \% času) a doručenie klesá na 0,6 až 0,7. Beh si vyžiadal zjednodušenie modelu NR (výpočet kanála len pre dvojice s útlmom do 120 dB, bez rýchlych únikov NR). Overenie na 140 vozidlách ukázalo, že zjednodušenia zvýšia absolútne PRR asi o 0,01, rozdiel politík však zachovajú.
+
+\section{Lokálne zhoršenia príjmu a horná hranica predikcie}\label{sec:p7.3}
+
+Ako výber v zónach pracuje, ukazuje obrázok~\ref{fig:p7.zony}. Ide o záber jedného behu scenára A v 55. s, vozidlá sú zafarbené podľa hlavnej technológie ich CAM.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}{0.45\textwidth}\centering
+\includegraphics[width=\textwidth]{assets/PICs/xgregorm_zony_mix.png}\\[1mm]
+{\small 50/50 (MIX)}
+\end{minipage}\hfill
+\begin{minipage}{0.45\textwidth}\centering
+\includegraphics[width=\textwidth]{assets/PICs/xgregorm_zony_q.png}\\[1mm]
+{\small výber podľa kvality (Q)}
+\end{minipage}
+\caption{Výrez stredu mapy v scenári A, 55. s jedného behu. Červený kruh: zóna so zhoršeným 802.11p, žltý: so zhoršeným NR. Modré vozidlá posielajú CAM cez 802.11p, zelené cez NR (zväčšené trojnásobne). Pri MIX sú technológie v zónach pomiešané. Pri Q má väčšina vozidiel v hornej časti červenej zóny NR a v žltej zóne 802.11p. Vozidlá, ktoré prišli z druhej zóny, prepínajú s oneskorením niekoľkých sekúnd (odhad potrebuje okno $\approx$ 2 s). Vlastný záber zo \texttt{sumo-gui}.}\label{fig:p7.zony}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\caption{Scenáre so zónami, 10 behov, PRR / CPM / uplink.}\label{tab:p7.2}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+\hline
+Scenár & MIX & Q & PM (mapa) & O0 & O3 \\ \hline
+A (stále zóny) & 0,653 / 0,607 / 0,808 & 0,787 / 0,723 / 0,902 & 0,788 / 0,723 / 0,905 & 0,796 / 0,756 / 0,911 & 0,807 / 0,768 / 0,925 \\ \hline
+C (zmeny v čase) & 0,661 / 0,615 / 0,807 & 0,790 / 0,721 / 0,899 & 0,761 / 0,685 / 0,874 & 0,805 / 0,758 / 0,919 & 0,814 / 0,765 / 0,928 \\ \hline
+D (nevidený) & 0,734 / 0,700 / 0,836 & 0,815 / 0,756 / 0,905 & 0,800 / 0,734 / 0,892 & 0,836 / 0,809 / 0,931 & 0,842 / 0,814 / 0,939 \\ \hline
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\caption{Párové rozdiely PRR v scenároch so zónami (riadok MIXP z 5 behov, ostatné z 10).}\label{tab:p7.3}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+\hline
+Rozdiel & A & C & D \\ \hline
+Q $-$ MIX & +0,134 (+0,125 až +0,143) & +0,129 (+0,121 až +0,137) & +0,081 (+0,074 až +0,088) \\ \hline
+Q $-$ MIXP & +0,091 (+0,080 až +0,101) & +0,095 (+0,081 až +0,109) & +0,046 (+0,031 až +0,060) \\ \hline
+PM $-$ Q & +0,001, n. s. & $-$0,029 ($-$0,033 až $-$0,025) & $-$0,015 ($-$0,020 až $-$0,010) \\ \hline
+O0 $-$ Q & +0,010 (+0,006 až +0,013) & +0,016 (+0,009 až +0,022) & +0,021 (+0,017 až +0,025) \\ \hline
+O3 $-$ O0 & +0,011 (+0,008 až +0,014) & +0,009 (+0,005 až +0,012) & +0,007 (+0,005 až +0,008) \\ \hline
+\end{tabularx}
+\end{table}
+
+Pri lokálnych zhoršeniach je prínos výberu najväčší: +0,08 až +0,13 PRR oproti MIX a +0,05 až +0,10 aj oproti náhodnému rozdeleniu s rovnakými skúškami. Zlepší sa aj CPM (o 0,06 až 0,12) a uplink (o 0,07 až 0,09) a vek informácie RSU je o 0,3 až 0,4 s mladší. Vozidlo, ktoré vojde do zóny zlej pre jeho hlavnú technológiu, zmeria pokles a prejde na druhú, pri pevnom rozdelení v zóne stráca.
+
+Horná hranica predikcie. Pozeranie dopredu (O3 $-$ O0) prinesie aj s dokonalou znalosťou len +0,007 až +0,011 PRR a prah 0,01 stanovený vopred prekročí len v scenári A. Väčšiu hodnotu má okamžitá znalosť stavu bez skúšok (O0 $-$ Q, +0,010 až +0,021). Q dosahuje 75 až 87 \% zisku, ktorý je oproti MIX vôbec dosiahnuteľný. Mapa kvality (PM) pri stálych zónach prepína o 29 \% menej, pri zmenách v čase je však preukázateľne horšia, pretože drží staré hodnoty.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\caption{PRR v úsekoch scenára C (zmena zón v 60. a 90. s).}\label{tab:p7.3a}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+\hline
+Politika & 30–60 s & 60–75 s & 75–90 s & 90–105 s & 105–120 s \\ \hline
+MIX & 0,607 & 0,604 & 0,697 & 0,779 & 0,769 \\ \hline
+Q & 0,761 & 0,725 & 0,843 & 0,851 & 0,864 \\ \hline
+PM & 0,764 & 0,609 & 0,766 & 0,855 & 0,865 \\ \hline
+O3 & 0,790 & 0,772 & 0,840 & 0,869 & 0,870 \\ \hline
+\end{tabularx}
+\end{table}
+
+Tesne po zmene Q dočasne klesne na 0,725 a do 15 s sa vráti nad úroveň pred zmenou. PM klesne až na úroveň MIX, pretože mapa posiela vozidlá na technológiu, ktorá bola dobrá pred zmenou. Q pritom prepína s mediánom 4 s po vstupe do zóny a v zóne strávi na postihnutej technológii 15 až 19 \% času. Mapa PM síce prepína pred vstupom do zóny častejšie (asi tretina prepnutí oproti asi 15 \% pri Q), pri zmenách v čase však na postihnutej technológii strávi viac času. Oneskorenie reakcie Q rieši rozšírenie QF.
+
+\section{Rozšírenia metódy}\label{sec:p7.4}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\caption{Rýchla reakcia, QF $-$ Q, 5 behov.}\label{tab:p7.4}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+\hline
+Scenár & PRR & CPM & Uplink & Prepnutia [1/vozidlo/min] \\ \hline
+A & +0,017 (+0,011 až +0,024) & +0,021 & +0,013 & $-$0,26 \\ \hline
+C & +0,018 (+0,013 až +0,023) & +0,020 & +0,013 & $-$0,48 \\ \hline
+D & +0,014 (+0,008 až +0,019) & +0,012 & +0,009 & $-$0,35 \\ \hline
+T (bez zón) & +0,000, n. s. & $-$0,001 & – & $-$0,63 \\ \hline
+\end{tabularx}
+\end{table}
+
+Rýchla reakcia (QF) je v zónach preukázateľne lepšia než Q vo všetkých metrikách, bez zón neškodí a prepína menej. V scenári A dosahuje úroveň orákula s dokonalou okamžitou znalosťou a zo zvyšného rozdielu Q $-$ O3 uzavrie 50 až 77 \%.
+
+CPM podľa kvality (QT) zlepší v meste bez zón PRR o +0,018 a CPM o +0,012 oproti Q, v zónach CPM o +0,03 bez zmeny PRR. Je to bezpečné rozšírenie, ktoré odstraňuje slabinu Q pri CPM.
+
+Predikcia s kontrolou čerstvosti (PX) je pri stálych zónach preukázateľne lepšia než Q (PRR +0,009, CPM +0,013, uplink +0,010) a pri zmenách v čase na rozdiel od PM neškodí (C a D bez preukázaného rozdielu, oproti PM +0,018 až +0,030). Bez zón je rozdiel PX a Q nulový ($-$0,001, n. s.). Prínos je malý, čo zodpovedá malej hornej hranici výhľadu. QF je oproti PX lepšie vo všetkých scenároch so zónami (+0,007 až +0,017), rýchla reakcia teda prináša viac než predikcia.
+
+Kombinácie. QFT (Q + QF + CPM-Q) zlepší CPM vo všetkých scenároch a v zónach C a D drží PRR ako QF, v meste bez zón je však PRR o 0,007 nižšie než pri QT. Rozšírenia sa teda nesčítajú. DCC offload (správa čakajúca na DCC 802.11p dlhšie než 20 ms ide cez NR) v meste bez zón výrazne zlepšil CPM, v zónach však škodí (C $-$0,06 až $-$0,08 PRR), pretože pošle správu cez NR bez ohľadu na nameranú kvalitu NR. Preto nie je súčasťou odporúčanej konfigurácie.
+
+\section{Porovnanie s metódami z literatúry}\label{sec:p7.8}
+
+Metódy KH \cite{khalid2024hybrid}, LD \cite{mir2015qosrat} a DICART \cite{karoui2022dicart}, opísané v častiach~\ref{sec:aMir} až~\ref{sec:aKhalid}, boli implementované v tom istom prostredí a bežali s tými istými počiatočnými hodnotami náhodných čísel ako Q. Všetky používajú len informácie dostupné vozidlu.
+
+\begin{itemize}
+\item KH zachováva prahy z článku (125 a 250 m, okno 5 s). Limit oneskorenia je 100 ms ako pri Q, článok odporúča nastaviť ho podľa aplikácie. Vetva „len Uu“ používa NR, pretože CAM cez LTE v našej architektúre dostane len RSU.
+\item LD prechádza pri CBR 802.11p nad 0,3, teda na hranici stavov Relaxed a Active podľa ETSI \cite{etsi_ts102687}. Metóda nemá žiadny voľný parameter nastavený v prospech Q.
+\item DICART (DCX) posiela kontrolné správy (50 B) na oboch rozhraniach 2-krát za sekundu, meria nimi oneskorenie v prístupovej vrstve a kombinuje ho s voľnou kapacitou metódou TOPSIS. Váhy a okno sú prevzaté z dizertácie \cite{karoui2021thesis}, nominálna rýchlosť NR sa určuje podľa TS 38.214 \cite{3gpp_ts38214}.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\caption{Metódy z literatúry, mesto bez zón, 5 behov.}\label{tab:p7.8}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+\hline
+Politika & PRR & CPM & Uplink & Q $-$ metóda (PRR) \\ \hline
+KH (Khalid 2024) & 0,753 & 0,739 & 0,856 & +0,155 (+0,138 až +0,172) \\ \hline
+LD (Mir 2015) & 0,857 & 0,778 & 0,923 & +0,051 (+0,044 až +0,059) \\ \hline
+DCX (DICART 2022) & 0,871 & 0,863 & 0,940 & +0,037 (+0,032 až +0,042) \\ \hline
+Q & 0,908 & 0,843 & 0,960 & – \\ \hline
+QT (Q + CPM-Q) & 0,926 & 0,855 & 0,965 & – \\ \hline
+\end{tabularx}
+\end{table}
+
+Q prekonáva všetky tri metódy pri CAM aj uplinku. QT je oproti DICART lepšie pri PRR o +0,055 a pri CPM mierne horšie (o 0,008). V realistickom okolí s telefónmi, chodcami a kanceláriami je poradie rovnaké (Q $-$ DCX +0,035, Q $-$ LD +0,050, Q $-$ KH +0,154); okolie pôsobí len cez záťaž LTE a vyžarovanie Wi-Fi 6E na limite EÚ ostáva hlboko pod šumom.
+
+Prečo metódy zaostávajú. KH v meste s budovami pošle takmer všetky vozidlá na NR, pretože 95. percentil vzdialenosti počutých odosielateľov je takmer vždy nad 125 m; NR sa zahltí ako pri FN. LD sa takmer neprepne, lebo obsadenosť 802.11p s DCC je v meste okolo 0,11, ďaleko pod prahom 0,3, a správa sa ako FW. DICART hodnotí kapacitu a oneskorenie, nie straty, takže technológia s voľným kanálom vyjde ako ideálna, aj keď v danom mieste kvôli NLOS stráca. Lepšie CPM má preto, že nechá viac CPM na 802.11p; rovnaký efekt dosiahne rozšírenie CPM-Q.
+
+\section{Publikované scenáre mesta Bologna}\label{sec:p7.9}
+
+Vlastná mapa mohla mať vlastnosti, ktoré Q náhodou vyhovujú. Preto sa metóda overila aj na publikovaných scenároch Acosta a Pasubio \cite{bieker2015bologna} so skutočnou uličnou sieťou, autobusmi a programami semaforov, s realistickým okolím aj bez neho (60 s, štatistiky od 20. s, 3 behy).
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\caption{Scenáre Bologna, PRR.}\label{tab:p7.9}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+\hline
+Scenár & Q & MIX & LD & DCX & KH & Q $-$ MIX \\ \hline
+Acosta & 0,853 & 0,809 & 0,800 & 0,683 & 0,561 & +0,044 (+0,030 až +0,058) \\ \hline
+Acosta + okolie & 0,853 & 0,820 & – & 0,685 & 0,558 & +0,033 (+0,025 až +0,041) \\ \hline
+Pasubio & 0,853 & 0,816 & 0,803 & 0,700 & 0,557 & +0,038 (+0,029 až +0,046) \\ \hline
+Pasubio + okolie & 0,856 & 0,817 & – & 0,702 & 0,557 & +0,039 (+0,025 až +0,053) \\ \hline
+\end{tabularx}
+\end{table}
+
+Na všetkých variantoch platí pri CAM aj uplinku rovnaké poradie Q > MIX $\approx$ LD > DCX > KH. Q je lepšie než DICART o 0,15 až 0,17 a než KH o 0,29 až 0,30 PRR. Voči MIX má základné Q o 0,012 až 0,028 horšie CPM, pretože CPM posiela hlavnou technológiou.
+
+Oproti náhodnému rozdeleniu s rovnakými skúškami zlepší QTR15 PRR na Acoste o +0,041 (+0,032 až +0,049) a uplink o +0,034, pri CPM je o 0,022 horšie. Vo variante dopravnej špičky na Pasubiu (981 vozidiel) je zisk rovnaký, +0,041 PRR a +0,035 uplink. Na Pasubiu mimo špičky výber nepomáha (+0,008 a bez skúšok mierne horšie). Výsledok zodpovedá prahu záťaže z časti~\ref{sec:p7.13}.
+
+\section{Spravodlivosť a informácia v križovatke}\label{sec:p7.5}
+
+Priemerné PRR môže skrývať, že niektoré vozidlá sú na tom zle. Preto sa PRR počítalo aj po vozidlách a pre bezpečnosť v križovatke sa meral vek poslednej CAM, ktorú má vozidlo o vozidle na kolmom ramene tej istej križovatky.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\caption{Mesto bez zón. PRR po odosielateľoch (5. / 10. percentil, podiel vozidiel s PRR < 0,9) a čerstvosť informácie v križovatke (podiel času s CAM nie staršou než 0,5 / 1 s, podiel dvojíc bez akejkoľvek CAM).}\label{tab:p7.5}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+\hline
+Politika & PRR 5. / 10. perc. & vozidlá < 0,9 & $\leq$ 0,5 s & $\leq$ 1 s & nikdy \\ \hline
+FW & 0,764 / 0,793 & 78 \% & 0,734 & 0,917 & 1,8 \% \\ \hline
+MIX & 0,830 / 0,847 & 54 \% & 0,754 & 0,922 & 3,0 \% \\ \hline
+Q & 0,846 / 0,866 & 31 \% & 0,782 & 0,957 & 0,8 \% \\ \hline
+KH & 0,677 / 0,698 & 99,5 \% & 0,664 & 0,841 & 4,7 \% \\ \hline
+\end{tabularx}
+\end{table}
+
+Q zdvihne najmä najhoršie vozidlá: podiel vozidiel pod 0,9 klesne voči MIX z 54 na 31 \%. V križovatke má vozidlo čerstvú informáciu o vozidle na kolmom ramene v 95,7 \% času (MIX 92,2 \%) a dvojíc, ktoré o sebe nevedia vôbec, je 0,8 \% oproti 3,0 \% pri MIX. V zónach je efekt výraznejší: 10. percentil PRR po vozidlách stúpne voči MIX o 0,16 až 0,20 a čerstvá informácia v križovatke o 0,08 až 0,12.
+
+\section{Zmes výbavy a jednoduché pravidlá bez merania}\label{sec:p7.11}
+
+Pri flotile, v ktorej má 30 \% vozidiel len 802.11p, 30 \% len NR a 40 \% obe technológie, spôsobuje straty hlavne nekompatibilita: CAM odchádza technológiou, ktorú sused nemá. Samotné Q tu pomôže málo (+0,022 voči MIX). Rozšírenie QC, ktoré pošle kópiu druhou technológiou pre suseda s inou výbavou, dosiahne +0,117 (+0,101 až +0,134) PRR, teda 92 \% zisku pravidla, ktoré vyberá podľa výbavy susedov, a výbavu zisťuje len z prijatých CAM.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\caption{Jednoduché pravidlá voči vlastnej referencii bez reaktívnej logiky a voči Q, mesto bez zón.}\label{tab:p7.11}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+\hline
+Pravidlo & Referencia & PRR voči referencii & Voči Q (PRR) & Poznámka \\ \hline
+1 DCC offload 20 ms & FW & +0,053 & +0,000 & v zónach škodí \\ \hline
+2 výbava susedov & zmes bez výberu & +0,10 až +0,14 & – & s Q neporovnateľné \\ \hline
+3 RSU na trase & RSU bez výberu & +0,017 až +0,018 & – & uplink +0,16 až +0,19 \\ \hline
+4 kópia blízko križovatky & FW & +0,063 & +0,010 & CPM o 0,073 horšie než Q \\ \hline
+5 geometria LOS/NLOS & FW & +0,038 & $-$0,015 &  \\ \hline
+6 CAM cez NR, CPM cez 802.11p & FW & +0,101 & +0,048 & v zónach CPM o 0,122 horšie než Q \\ \hline
+\end{tabularx}
+\end{table}
+
+Statické pravidlá sú dobré pri stálych podmienkach, reaktívny výber pri meniacich sa. Pevné rozdelenie podľa typu správy dáva bez zón najväčší zisk, v zónach sa však nevie prispôsobiť. Vstupy pravidiel (výbava susedov a RSU, typ správy) sú od merania kvality nezávislé, takže sa dajú s Q kombinovať.
+
+\section{Citlivosť, cena a presnosť hodín}\label{sec:p7.6}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\caption{Zmena jedného parametra Q, scenár C, rozdiel PRR voči predvolenému nastaveniu.}\label{tab:p7.6}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+\hline
+Zmena & PRR & Poznámka \\ \hline
+rezerva $m$ = 0,02 (predvolené 0,05) & +0,001, n. s. & bez vplyvu \\ \hline
+rezerva $m$ = 0,10 & $-$0,003, n. s. & menej prepnutí \\ \hline
+skúšky 0,2 Hz (predvolené 0,5) & $-$0,013 ($-$0,016 až $-$0,010) & málo meraní druhej technológie \\ \hline
+skúšky 2 Hz & +0,049 & väčšina CAM ide oboma cestami, nejde o zisk pravidla \\ \hline
+rozpočet 50 ms (predvolené 100) & $-$0,013 ($-$0,018 až $-$0,007) & CPM $-$0,015 \\ \hline
+rozpočet 200 ms & $-$0,009 ($-$0,015 až $-$0,003) &  \\ \hline
+\end{tabularx}
+\end{table}
+
+Na veľkosť rezervy je výsledok necitlivý, menej skúšok aj iný rozpočet oneskorenia preukázateľne škodia, predvolené hodnoty sú teda rozumné. Prísnejší rozpočet hodnotí ako zlú aj technológiu s krátkym čakaním na DCC, voľnejší prehliada zahltenie.
+
+Cena metódy. Vozidlo pošle 0,5 skúšky za sekundu, teda asi 15 \% CAM ide oboma priamymi technológiami. Hlavná technológia sa mení 1 až 1,8-krát na vozidlo za minútu, pri hustej premávke menej. Prevádzka cez LTE sa medzi Q a referenciami v žiadnom porovnaní preukázateľne nelíšila a metóda nepotrebuje žiadne ďalšie správy.
+
+Presnosť hodín. Ak má každá stanica hodiny posunuté o náhodnú hodnotu so smerodajnou odchýlkou 50 ms, odhad kvality v autách klesne (802.11p 0,875 $\rightarrow$ 0,725), PRR sa však preukázateľne nezmení, pretože chyba zníži odhad oboch technológií podobne. Pri relatívnom oneskorení (časť~\ref{sec:p5.3}) chybu metóda úplne vyruší: odhad kvality aj počet prepnutí sú rovnaké ako pri presných hodinách. Metóda teda nepotrebuje synchronizované hodiny, na rozdiel od metód, ktoré rozhodujú podľa jednosmerného oneskorenia \cite{khalid2024hybrid}.
+
+\section{Overenie v druhom simulátore}\label{sec:p7.10}
+
+Aby sa vylúčilo, že výsledok je artefaktom modelov ns-3, rovnaký scenár (tá istá mapa, trasy a počiatočné hodnoty náhodných čísel SUMO) bol implementovaný v OMNeT++ 6 s rámcom Veins 5.2 \cite{varga2008omnet} \cite{Standards2}. Veins nemá model NR-V2X, preto vozidlo používa dve 802.11p rádiá na oddelených kanáloch a druhé zastupuje NR. Kanál je vlastná implementácia mestského modelu TR 37.885 s budovami a kvalitu aj rozhodnutie počíta ten istý kód jadra metódy ako v ns-3. Samotné 802.11p sa v oboch simulátoroch zhodovalo (PRR do 100 m 0,936 a 0,929, po vzdialenostiach do 0,01 až 0,02).
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\caption{Výber technológie v oboch simulátoroch, scenár C, PRR.}\label{tab:p7.10}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+\hline
+Politika & ns-3 & OMNeT++ \\ \hline
+FW & 0,712 & 0,709 \\ \hline
+MIX & 0,707 & 0,704 \\ \hline
+Q & 0,859 & 0,845 \\ \hline
+PM & 0,800 & 0,820 \\ \hline
+PX & 0,863 & 0,848 \\ \hline
+\end{tabularx}
+\end{table}
+
+Poradie politík je v oboch simulátoroch rovnaké (PX > Q > PM > FW > MIX) a rozdiel Q $-$ MIX je +0,151 v ns-3 a +0,141 v OMNeT++. Výsledok teda nie je vlastnosťou jedného simulátora.
+
+\section{Vplyv realistických prvkov modelu}\label{sec:p7.12}
+
+Pôvodná konfigurácia VaN3Twin \cite{pegurri2026van3twin} používa pre 802.11p logaritmický model útlmu bez únikov a pre NR model 3GPP pre diaľnicu. Dosah 802.11p tak končí ostro okolo 130 až 145 m a dosah NR je 400 až 450 m, rozdiel pochádza hlavne z modelu. V takom prostredí je NR vždy lepšie a výber nemá o čom rozhodovať.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\caption{Doručenie podľa vzdialenosti (30 vozidiel, každá CAM oboma technológiami, pred doplnením rýchlych únikov a šumu).}\label{tab:p7.12}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+\hline
+Spoj & 0–50 m & 50–100 & 100–150 & 150–200 & 200–250 & 250–300 & 300–350 \\ \hline
+802.11p, kanál autorov & 1,00 & 1,00 & 0,75 & 0 & – & – & – \\ \hline
+802.11p, mestský & 0,99 & 0,75 & 0,43 & 0,11 & 0,11 & 0,08 & 0,03 \\ \hline
+NR, mestský & 0,93 & 0,93 & 0,86 & 0,60 & 0,48 & 0,28 & 0,17 \\ \hline
+\end{tabularx}
+\end{table}
+
+V mestskom kanáli určujú doručenie budovy: za rohom padá 802.11p už pod 100 m. NR je odolnejšie, zblízka však stráca kvôli kolíziám náhodného výberu prostriedkov. Pri spoločnom pásme (802.11p celé v pásme NR) sa zhoršilo všetko, napríklad SPATEM cez 802.11p z 0,90 na 0,85, čo zodpovedá zisteniam Bazziho a kol. \cite{bazzi2020coexistence}; preto základná konfigurácia používa susedné kanály. DCC mení správanie 802.11p zásadne: oneskorenie s čakaním na bránu je desiatky milisekúnd, a preto metóda počíta spoľahlivosť s rozpočtom oneskorenia. Podpis zväčší CAM priemerne zo 118 na asi 250 B; bez podpisu a bez CPM je kanál takmer prázdny a výber technológie nemá čo zlepšiť.

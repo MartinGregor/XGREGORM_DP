@@ -1,0 +1,119 @@
+\chapter{Simulačné prostredia}\label{chap:a7}
+
+Výskum vehikulárnych sietí sa opiera hlavne o simulácie, pretože skúšať nové metódy na stovkách skutočných vozidiel je drahé a takmer nemožné zopakovať za rovnakých podmienok. V tejto kapitole sú opísané požiadavky na simulačné prostredie a nástroje, ktoré sa na simuláciu VANET bežne používajú.
+
+\section{Požiadavky na simulačné prostredie}
+
+Simulácia vehikulárnej siete musí verne napodobniť dve veci naraz: pohyb vozidiel po cestách a šírenie rádiového signálu medzi nimi.
+
+\subsection{Model pohybu vozidiel}
+
+Model pohybu (model mobility) určuje, kde sa ktoré vozidlo v danom okamihu nachádza. Aby bol pohyb realistický, musí zohľadniť:
+\begin{itemize}
+\item cestnú sieť, teda ulice, pruhy a križovatky,
+\item dopravné pravidlá, napríklad semafory a prednosť v jazde,
+\item správanie vodičov, napríklad zrýchľovanie, brzdenie a odstup od vozidla vpredu.
+\end{itemize}
+Od pohybu vozidiel závisí, ktoré vozidlá sú si dosť blízko na to, aby sa navzájom počuli, a preto má zásadný vplyv na výsledky.
+
+\subsection{Model rádiového kanála}
+
+Model rádiového kanála určuje, s akou silou dorazí signál od vysielača k prijímaču a či ho prijímač dokáže prijať. Musí zohľadniť:
+\begin{itemize}
+\item zoslabnutie signálu so vzdialenosťou,
+\item odrazy signálu a jeho zatienenie budovami či inými vozidlami,
+\item rušenie od iných vysielačov.
+\end{itemize}
+Príliš zjednodušený model kanála môže výsledky výrazne skresliť, napríklad keď signál prechádza cez budovy, akoby tam neboli.
+
+\subsection{Reprodukovateľnosť experimentov}
+
+Reprodukovateľnosť znamená, že ten istý pokus spustený znova dá rovnaký výsledok. Simulácia síce používa náhodné čísla (napríklad kedy presne vozidlo vyšle správu), ale tie sa dajú vytvárať z pevne zvolenej počiatočnej hodnoty. Pri rovnakej hodnote vznikne rovnaká postupnosť náhodných čísel, a teda aj rovnaký beh. Reprodukovateľnosť vyžaduje:
+\begin{itemize}
+\item aby scenár (mapa, vozidlá, ich trasy) vznikal vždy rovnako,
+\item aby sa počiatočné hodnoty náhodných čísel nastavovali a zaznamenávali,
+\item aby bolo zdokumentované celé nastavenie simulácie.
+\end{itemize}
+Bez reprodukovateľnosti nemôže nikto iný výsledky overiť.
+
+\section{SUMO}
+
+SUMO (Simulation of Urban Mobility) je open-source simulátor cestnej dopravy. Simuluje pohyb vozidiel v meste aj mimo neho \cite{lopez2018sumo}.
+
+\subsection{Simulácia dopravy}
+
+SUMO sleduje každé vozidlo samostatne: jeho polohu, rýchlosť a rozhodnutia, napríklad kedy zabrzdí pred semaforom alebo kedy zmení pruh. Dopravu môže vytvoriť:
+\begin{itemize}
+\item zo skutočných máp, napríklad z OpenStreetMap,
+\item z počtu vozidiel, ktoré majú prejsť jednotlivými cestami,
+\item s riadením križovatiek semaformi.
+\end{itemize}
+
+\subsection{Spolupráca so sieťovým simulátorom}
+
+SUMO samo komunikáciu medzi vozidlami nesimuluje. Poskytuje však rozhranie TraCI, cez ktoré mu iný program môže počas behu posielať príkazy a čítať z neho stav. Sieťový simulátor sa tak môže v každom kroku opýtať, kde sú vozidlá, a podľa toho vypočítať, ktoré správy sa doručia. Opačným smerom môže SUMO dostať príkaz, napríklad prepnúť semafor alebo zmeniť rýchlosť vozidla.
+
+\section{ns-3}
+
+ns-3 je open-source simulátor počítačových sietí \cite{riley2010ns3}. Simulácia v ňom neplynie rovnomerne. Program si udržiava zoznam naplánovaných udalostí (napríklad „o 2 ms začne vozidlo 5 vysielať“ alebo „o 0,3 ms prijímač dostane paket“) a vždy spracuje najbližšiu z nich. Medzi udalosťami sa nič nepočíta, preto simulácia jednej sekundy môže trvať kratšie alebo dlhšie než sekundu, podľa toho, koľko sa v nej deje.
+
+\subsection{Simulácia siete}
+
+ns-3 obsahuje podrobné modely sieťových vrstiev:
+\begin{itemize}
+\item rádiového prenosu a prístupu ku kanálu (napríklad 802.11p, LTE),
+\item protokolu IP,
+\item transportných protokolov ako UDP a TCP.
+\end{itemize}
+Model 802.11p je pre VANET kľúčový, pretože ide o technológiu priamej komunikácie medzi vozidlami.
+
+\subsection{Vlastné protokoly}
+
+ns-3 je napísaný v jazyku C++ a do jeho modelov sa dá priamo zasahovať. Vďaka tomu sa v ňom dajú implementovať a skúšať vlastné protokoly, napríklad smerovacie protokoly AODV a DSR alebo smerovanie podľa polohy vozidiel. Výhodou je, že model siete je veľmi podrobný.
+
+\section{OMNeT++}
+
+OMNeT++ je druhý rozšírený simulátor sietí \cite{varga2008omnet}. Rovnako ako ns-3 spracúva simuláciu po naplánovaných udalostiach. Na rozdiel od ns-3 má grafické prostredie, v ktorom sa dá simulácia sledovať.
+
+\subsection{Skladanie modelov z blokov}
+
+Model siete sa v OMNeT++ skladá z blokov (modulov), napríklad vozidlo sa poskladá z bloku aplikácie, bloku sieťovej vrstvy a bloku rádia. Bloky sa dajú vymieňať a znova používať. OMNeT++ sám obsahuje len tento mechanizmus. Modely protokolov dodávajú frameworky, napríklad INET (internetové protokoly) alebo Veins (vehikulárne siete).
+
+\section{Veins}
+
+Veins (Vehicles in Network Simulation) je framework pre OMNeT++, ktorý ho prepája so SUMO \cite{Standards2}. Obsahuje model 802.11p a pomocné časti pre simuláciu vehikulárnych sietí.
+
+\subsection{Prepojenie OMNeT++ a SUMO}
+
+Veins zabezpečuje, že oba simulátory postupujú v čase spolu: SUMO posunie vozidlá o krok a OMNeT++ podľa nových polôh simuluje komunikáciu.
+
+\subsection{Vplyv v oboch smeroch}
+
+Prepojenie funguje oboma smermi:
+\begin{itemize}
+\item pohyb vozidiel ovplyvňuje komunikáciu, napríklad keď sa vozidlá od seba vzdialia, správy sa prestanú doručovať,
+\item komunikácia môže ovplyvniť pohyb vozidiel, napríklad vozidlo po prijatí varovania zabrzdí.
+\end{itemize}
+
+\section{Eclipse MOSAIC}
+
+Eclipse MOSAIC je framework, ktorý spája viacero samostatných simulátorov do jednej simulácie inteligentného dopravného systému \cite{schrab2023mosaic}.
+
+\subsection{Viac oblastí naraz}
+
+MOSAIC simuluje naraz:
+\begin{itemize}
+\item dopravu (pohyb vozidiel),
+\item komunikáciu (doručovanie správ),
+\item aplikácie (čo vozidlá a infraštruktúra so správami robia).
+\end{itemize}
+
+\subsection{Pripojenie rôznych simulátorov}
+
+Pre každú z týchto oblastí môže použiť iný existujúci simulátor, napríklad SUMO pre dopravu a ns-3 pre komunikáciu, a sám riadi, aby postupovali v čase spolu.
+
+\section{Porovnanie simulačných nástrojov}
+
+Nástroje sa líšia tým, na čo sú zamerané. SUMO simuluje dopravu, ns-3 komunikáciu so značnou podrobnosťou. OMNeT++ s frameworkom Veins prepája komunikáciu a dopravu do jedného celku. Eclipse MOSAIC spája viacero simulátorov a pridáva k nim aplikácie.
+
+Táto práca potrebuje podrobne simulovať komunikáciu a zasahovať do modelov technológií, preto bola zvolená kombinácia ns-3 a SUMO. Spája realistický pohyb vozidiel s podrobným modelom komunikácie.

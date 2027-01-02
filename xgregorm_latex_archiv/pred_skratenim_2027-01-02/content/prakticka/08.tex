@@ -1,0 +1,43 @@
+\chapter{Diskusia}\label{chap:p8}
+
+\section{Odpovede na výskumné otázky}\label{sec:p8.1}
+
+VO1: Zlepší výber podľa nameranej kvality doručenie oproti stavu bez reaktívnej logiky? Áno, ale veľkosť zisku závisí od toho, ako sa kvalita technológií líši v priestore a čase. Oproti jednej technológii je zisk vždy preukázateľný (+0,05 oproti len 802.11p, +0,16 oproti len NR). Oproti náhodnému rozdeleniu s rovnakými skúškami pomáha výber bez umelých zhoršení vtedy, keď sú priame kanály vyťažené: na mape 3 $\times$ 3 od 245 vozidiel (+0,06 až +0,09 PRR a lepšie všetky štyri metriky), na mape 5 $\times$ 5 od 750 vozidiel (+0,05), na Acoste a v špičke na Pasubiu (+0,04). Pri nižšej záťaži je rovnako dobrý ako pevné rozdelenie. Pri lokálnych zhoršeniach príjmu je zisk najväčší (+0,05 až +0,10 oproti MIXP, +0,08 až +0,13 oproti MIX). Najviac sa zlepšia najhoršie vozidlá a čerstvosť informácie v križovatke, teda veličiny dôležité pre bezpečnosť.
+
+VO2: Je metóda lepšia než publikované metódy? Áno. Na tých istých scenároch s tými istými počiatočnými hodnotami náhodných čísel prekonáva metódu Khalida a kol. o 0,15 až 0,30, výber podľa záťaže (Mir a kol.) o 0,05 a DICART o 0,04 až 0,17 PRR. Všetky tri rozhodujú podľa veličín, ktoré so spoľahlivosťou súvisia len nepriamo: vzdialenosť odosielateľov opisuje dosah, nie stratovosť; obsadenosť kanála v meste s DCC zostáva nízka, hoci straty spôsobujú budovy; kapacita a oneskorenie v prístupovej vrstve nevidia straty na rádiovom kanáli. Q meria priamo to, o čo ide.
+
+VO3: Koľko prinesie predikcia? Málo. Horná hranica pozerania dopredu je pri dokonalej znalosti budúcnosti len +0,007 až +0,011 PRR. Väčšinu priestoru medzi reaktívnym výberom a dokonalou znalosťou tvorí oneskorenie, s ktorým meranie zachytí zmenu, a cena skúšok. Preto rýchla reakcia (QF) priniesla viac než ktorákoľvek predikcia. Preukázateľne prínosná bola len predikcia z mapy s kontrolou čerstvosti, a to iba pri stálych zónach (+0,009). Mapa bez kontroly a naučené modely pri zmenách v čase škodili.
+
+VO4: Je metóda robustná? Na veľkosť rezervy je necitlivá, frekvencia skúšok a rozpočet oneskorenia majú optimum blízko predvolených hodnôt. Nepotrebuje synchronizované hodiny a rovnaké poradie politík dáva aj nezávislý simulátor.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\caption{Vyhodnotenie hypotéz z časti~\ref{sec:p3.1}.}\label{tab:p8.1}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+\hline
+Hypotéza & Výsledok & Doklad \\ \hline
+H1 presnosť predikcie & potvrdená: mapa aj naučené modely majú menšiu chybu než persistencia & časti~\ref{sec:p6.2} a~\ref{sec:p6.3} \\ \hline
+H2 načasovanie & čiastočne: mapa prepína pred vstupom do zóny častejšie, pri zmenách v čase to však neprevládne & časť~\ref{sec:p7.3} \\ \hline
+H3 prínos predikcie & zamietnutá pre mapu a naučené modely, potvrdená pre PX len pri stálych zónach & časti~\ref{sec:p6.3} a~\ref{sec:p7.4} \\ \hline
+H4 kontrola bez zón & potvrdená: bez zón je rozdiel PM aj PX voči Q nepreukázateľný, pri naučených modeloch len $-$0,005 & časť~\ref{sec:p7.4} \\ \hline
+H5 cena & potvrdená: 0,5 skúšky na vozidlo za sekundu, záťaž LTE bez zmeny & časť~\ref{sec:p7.6} \\ \hline
+\end{tabularx}
+\end{table}
+
+Vopred stanovené kritérium úspechu vyžaduje aj nehoršie doručenie CPM. Základná metóda Q ho voči MIX nesplnila, pretože CPM posiela hlavnou technológiou. Rozšírenie CPM-Q kritérium v meste splnilo, preto je súčasťou odporúčanej konfigurácie. Na scenároch Bologna ostáva CPM o 0,01 až 0,03 horšie.
+
+\section{Obmedzenia a hrozby platnosti}\label{sec:p8.3}
+
+\begin{itemize}
+\item Simulácia namiesto merania. Mestský kanál 3GPP a model budov sú štandardné, ale zjednodušené, napríklad odrazy sa modelujú len štatisticky. Ray tracing, ktorý VaN3Twin umožňuje \cite{pegurri2026van3twin}, bol pri stovkách vozidiel výpočtovo neúnosný.
+\item Zóny sú kontrolovaný experiment, nie fyzikálny model. Výsledky bez zón a na scenároch Bologna sú od nich nezávislé.
+\item NR režim 2 bez sensingu. NR má preto viac kolízií, než by malo podľa Release 16. Výber podľa kvality túto vlastnosť nameria a zohľadní, mení sa však absolútna úroveň NR.
+\item Symetria kanála. Metóda predpokladá, že kvalita príjmu od susedov odráža kvalitu doručenia k nim. Pri rušení len pri jednom vozidle je odhad skreslený.
+\item Neštandardné pole. Poradové číslo a značka technológie v poli Reserved hlavičky GeoNetworking sú rozšírením normy a pri nasadení by sa museli normalizovať.
+\item Skúšky. Hlavná metrika počíta CAM ako doručenú, ak prišla aspoň jednou technológiou, a skúšky idú oboma. Preto sa kľúčové výsledky uvádzajú aj voči referencii s rovnakými skúškami a bez započítania skúšok.
+\item Odhady v modeli. Obsadenosť NR sa v 5G-LENA nedá zmerať podľa TS 38.215 a odhaduje sa zdola z dekódovaných riadiacich kanálov. Norma DCC neuvádza T\_off pre rámce dlhšie než 1 ms, preto sa škáluje úmerne dĺžke rámca.
+\item Počet opakovaní. Najväčšie scenáre majú 3 behy, pri 1000 vozidlách jeden. Smer výsledku je však konzistentný s menšími scenármi s 5 až 10 behmi.
+\item Pravdepodobnostné prepínanie nebolo overené oddelene. QF prepína deterministicky a neškodí, čo naznačuje, že pri silnom signále losovanie potrebné nie je.
+\end{itemize}

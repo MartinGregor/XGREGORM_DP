@@ -1,0 +1,58 @@
+\chapter{Zhodnotenie}\label{chap:p9}
+
+Práca sa zaoberala výberom rádiovej prístupovej technológie pre správy V2X vo vozidle, ktoré má rozhrania 802.11p, NR-V2X a LTE. Navrhla metódu, ktorá rozhoduje podľa priamo nameranej spoľahlivosti doručenia, teda podielu správ od susedov doručených každou technológiou do 100 ms. Meranie umožňuje jeden bajt s poradovým číslom a značkou technológie v rezervovanom poli hlavičky GeoNetworking. Rozhodnutie je pravdepodobnostné s hysteréziou, aby sa vozidlá nepresúvali hromadne. Metódu dopĺňa rýchla reakcia na prudký pokles kvality, výber technológie pre správy CPM a kópia správy do takmer voľného kanála. Metóda sa vyhodnotila v rozšírenom simulačnom prostredí ns-3 a SUMO s mestským kanálom, budovami, riadením zahltenia a plnou záťažou správ, na vlastnej mape pri 70 až 1000 vozidlách, na dvoch publikovaných scenároch mesta Bologna a kontrolne v simulátore OMNeT++.
+
+\section*{Prínos práce}
+
+Prínosom práce je merané a štatisticky overené zlepšenie doručenia správ oproti existujúcim riešeniam za rovnakých podmienok. Tabuľka~\ref{tab:p9.1} zhŕňa rozdiel PRR medzi navrhovanou metódou a jednotlivými riešeniami.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\caption{Zlepšenie PRR CAM navrhovanou metódou oproti iným riešeniam. Porovnanie s metódami z literatúry a s jednou technológiou je pre základnú metódu Q, porovnanie s náhodným rozdelením a s posielaním všetkými technológiami pre odporúčanú konfiguráciu (QTR15, na mape 5 $\times$ 5 QFT).}\label{tab:p9.1}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+\hline
+Porovnávané riešenie & Mesto & Bologna a ďalšie scenáre \\ \hline
+Khalid a kol. 2024 (rozhodovací strom) & +0,155 & +0,29 až +0,30 \\ \hline
+Mir a kol. 2015 (podľa záťaže) & +0,051 & +0,050 až +0,053 \\ \hline
+DICART 2022 (TOPSIS) & +0,037 (s CPM-Q +0,055) & +0,15 až +0,17 \\ \hline
+len 802.11p / len NR & +0,053 / +0,156 & – \\ \hline
+náhodné rozdelenie s rovnakými skúškami & +0,038 (140 vozidiel) & hustá premávka +0,05 až +0,09, Bologna +0,04, lokálne zhoršenia +0,05 až +0,10 \\ \hline
+každá správa všetkými technológiami & rovnaké PRR, CPM +0,117, SPATEM +0,112 & bez kópií cez LTE \\ \hline
+\end{tabularx}
+\end{table}
+
+Zlepšenie sa neobmedzuje na priemer. Podiel vozidiel s PRR pod 0,9 klesne oproti náhodnému rozdeleniu z 54 na 31 \%, vozidlo má v križovatke čerstvú informáciu o vozidle na kolmom ramene v 95,7 \% času a pri lokálnych zhoršeniach a hustej premávke sa zlepší aj uplink k infraštruktúre a vek informácie, ktorú má radič semafora. Metóda pritom nepotrebuje infraštruktúru, synchronizované hodiny ani ďalšie správy.
+
+Práca tiež ukázala, kde je hranica prínosu. Výber pomáha, keď sú priame kanály vyťažené alebo keď sa kvalita lokálne mení; pri nízkej záťaži stačí pevné rozdelenie. Predikcia kvality má malú hornú hranicu (do +0,011 PRR) a rýchla reakcia na meranie prináša viac než predpoveď.
+
+\section*{Čo je vlastným prínosom a čo bolo prevzaté}
+
+Prevzaté sú simulačné nástroje a ich modely: ns-3 s modulmi LTE a Wi-Fi, model NR-V2X 5G-LENA, SUMO a prostredie VaN3Twin (ms-van3t) so zásobníkom ETSI a aplikáciou riadenia semaforov, modely kanála 3GPP, ktoré obsahuje ns-3, publikované scenáre mesta Bologna a na kontrolné porovnanie OMNeT++ s rámcom Veins. Porovnávané metódy z literatúry navrhli ich autori, v práci sú len implementované podľa ich opisu, s odchýlkami uvedenými v časti~\ref{sec:p7.8}.
+
+Vlastnou prácou autora sú:
+\begin{itemize}
+\item návrh a implementácia výberu technológie podľa nameranej kvality vrátane značkovania správ, odhadu spoľahlivosti, rozhodovacieho pravidla a rozšírení; jadro metódy je samostatný modul nezávislý od simulátora,
+\item hybridný prepínač ciest pod vrstvou GeoNetworking pre 802.11p, NR-V2X a LTE,
+\item rozšírenie simulačného prostredia (mestský kanál s budovami, vzájomné rušenie 802.11p a NR, DCC a limit CR podľa ETSI, model podpisov, pozadie SPATEM, MAPEM a CPM, prevádzka v mobilnej sieti, zmes výbavy, merania),
+\item generátor scenárov, import publikovaných scenárov, spúšťač sérií a vyhodnocovacie skripty,
+\item implementácia porovnávaných metód, alternatív a aplikácie s dvoma rádiami v OMNeT++,
+\item opravy chýb v prevzatom softvéri (časť~\ref{sec:p4.8}, príloha~\ref{app:tech}),
+\item návrh experimentov, všetky simulácie a ich vyhodnotenie.
+\end{itemize}
+
+\section*{Pokračovanie v nasledujúcom semestri}
+
+V nasledujúcom semestri sa dá práca posunúť týmito krokmi:
+
+\begin{itemize}
+\item zjednotiť rozšírenia do jednej konfigurácie (rýchla reakcia, CPM-Q a adaptívna redundancia) a vyhodnotiť ju na scenároch Bologna vrátane CPM, kde metóda zatiaľ zaostáva,
+\item porovnať metódu s ďalšími prácami, ktoré rozhodujú v každom vozidle: CARHet \cite{sepulcre2021carhet} a učenie viacerých agentov \cite{schaffenroth2026marl}; druhá z nich používa rovnaké prostredie VaN3Twin, takže porovnanie je možné za rovnakých podmienok,
+\item overiť predpoklad symetrie spojenia: porovnať spoľahlivosť, ktorú vozidlo odhadne z prijatých správ, so skutočným doručením jeho vlastných správ, najmä pri nerovnomernom rušení,
+\item spresniť prah záťaže: viac behov pri 1000 vozidlách a ďalšie hustoty na scenároch Bologna,
+\item preveriť vplyv modelu: NR so sensingom a ray tracing VaN3Twin aspoň na menšom scenári,
+\item spojiť výber technológie s mechanizmami súbežnej prevádzky 802.11p a C-V2X v tom istom kanáli, ktoré navrhuje ETSI \cite{etsi_tr103766},
+\item navrhnúť štandardnú podobu značky poradového čísla, napríklad ako rozšírenie CAM,
+\item ak to bude možné, overiť metódu na skutočných jednotkách s dvoma rádiami.
+\end{itemize}

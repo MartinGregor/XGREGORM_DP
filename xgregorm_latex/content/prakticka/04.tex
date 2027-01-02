@@ -10,6 +10,8 @@ Použité verzie: VaN3Twin s vývojovou vetvou ns-3 a modulom 5G-LENA NR-v2.2, S
 
 Na overenie nezávislosti výsledkov od simulátora bol ten istý scenár implementovaný aj v OMNeT++ \cite{varga2008omnet} s rámcom Veins \cite{Standards2} (časť~\ref{sec:p7.10}).
 
+Aby prostredie fungovalo správne aj so stovkami vozidiel a so všetkými technológiami naraz, bolo potrebné opraviť niekoľko chýb prevzatého softvéru a upraviť jeho predvolené nastavenia. Tieto zásahy nie sú prínosom práce, bez nich by však výsledky neboli platné. Opisuje ich príloha~\ref{sec:tech-opravy}.
+
 \section{Hybridná architektúra vozidla}\label{sec:p4.2}
 
 Každé vozidlo má tri rozhrania: 802.11p, NR-V2X sidelink (režim 2, bez základňovej stanice) a LTE UE. Cestné jednotky (RSU) stoja pri každej križovatke so semaforom. Majú 802.11p a NR-V2X a sú pripojené pevnou sieťou (CSMA 100 Mbit/s) k serveru v jadre mobilnej siete. Radič semafora beží na RSU a riadi len semafor svojej križovatky podľa počtu vozidiel na jednotlivých príjazdoch, ktorý odhaduje z prijatých CAM.
@@ -33,8 +35,10 @@ Výber technológie má zmysel len vtedy, keď sa kvalita technológií v priest
 \item Útlm šírením. 802.11p aj NR-V2X používajú model 3GPP TR 37.885 V2V Urban \cite{3gpp_tr37885}. Mimo budov sa stav LOS/NLOSv určuje pravdepodobnostne podľa vzdialenosti a výšky antén. Model zahŕňa korelované tienenie a stav kanála sa obnovuje každých 100 ms. LTE používa model TR 38.901 UMa s budovami \cite{3gpp_tr38901}.
 \item Rýchle úniky. 802.11p má Nakagamiho úniky s parametrom m = 3 do 50 m, 1,5 do 150 m a 1 ďalej \cite{cheng2007channel}. NR používa model rýchlych únikov 3GPP zo spektrálneho modelu 5G-LENA.
 \item Šum a výkon. Šumové číslo NR UE je 9 dB podľa TR 37.885 (5G-LENA má predvolených 5 dB). Rušenie zo susedných buniek LTE je vyjadrené rezervou +3 dB. Výkon vozidiel je 23 dBm pre 802.11p aj NR, výška antén je 1,5 m pre vozidlá, 5 m pre RSU a 25 m pre eNB.
-\item Citlivosť 802.11p. Prah detekcie je $-$88 dBm, čo zodpovedá požiadavke EN 302 663 pri 6 Mbit/s \cite{etsi_en302663}. Predvolený prah ns-3 ($-$82 dBm) by 802.11p znevýhodňoval o 6 dB.
+\item Citlivosť 802.11p. Prah detekcie je $-$88 dBm, čo zodpovedá požiadavke EN 302 663 pri 6 Mbit/s \cite{etsi_en302663}.
 \end{itemize}
+
+V pôvodnej konfigurácii VaN3Twin (802.11p bez budov a únikov, NR s diaľničným modelom) bolo NR všade lepšie a výber by nemal o čom rozhodovať. Porovnanie dosahov oboch konfigurácií je v prílohe~\ref{sec:tech-opravy}.
 
 \section{Prevádzka}\label{sec:p4.4}
 
@@ -55,7 +59,7 @@ DCC pre 802.11p je implementované reaktívne podľa TS 102 687, prílohy A tejt
 
 Koexistencia. 802.11p a NR sú v ns-3 dva oddelené kanály. Pri každom vysielaní jednej technológie sa prijímačom druhej pridá cudzí signál vo výkone, ktorý zodpovedá prekrytiu pásiem, plus únik do susedného pásma potlačený o ACLR 30 dB \cite{3gpp_ts38101_1}. Útlm sa počíta samostatným modelom rovnakého typu ako kanál 802.11p. Pri 802.11p sa cudzí signál započíta do SINR aj do počúvania kanála podľa energie od $-$65 dBm \cite{etsi_en302571}, takže 802.11p pred NR ustúpi. Pri NR sa započíta do interferencie sidelinku. Táto implementácia nezasahuje do jadra ns-3 a je vypínateľná.
 
-Pásmo bolo nastavené ako variant rozdelenia pásma z časti~\ref{sec:p1.6}: 802.11p na 5900 MHz (10 MHz, 6 Mbit/s), NR-V2X 20 MHz pri 5885 MHz, teda susedné kanály bez prekrytia. Únik do susedného kanála sa modeluje mechanizmom koexistencie s ACLR 30 dB. Kalibrácia ukázala, že pri NR so šírkou 40 MHz na tom istom kanáli, ako má pôvodná konfigurácia VaN3Twin, je NR natoľko zvýhodnené, že všetky vozidlá skončia na NR a nie je o čom rozhodovať. V zvolenej konfigurácii majú obe technológie porovnateľnú kapacitu a výber má reálnu protiváhu.
+Pásmo bolo nastavené ako variant rozdelenia pásma z časti~\ref{sec:p1.6}: 802.11p na 5900 MHz (10 MHz, 6 Mbit/s), NR-V2X 20 MHz pri 5885 MHz, teda susedné kanály bez prekrytia. Únik do susedného kanála sa modeluje mechanizmom koexistencie s ACLR 30 dB. Pri pôvodnej konfigurácii VaN3Twin (NR 40 MHz na tom istom kanáli ako 802.11p) skončili všetky vozidlá na NR. V zvolenej konfigurácii majú obe technológie porovnateľnú kapacitu a výber má reálnu protiváhu (príloha~\ref{sec:tech-opravy}).
 
 \section{Scenáre}\label{sec:p4.6}
 
@@ -93,30 +97,3 @@ Publikované scenáre Bologna. Na overenie mimo vlastnej mapy práca používa o
 \includegraphics[width=0.8\textwidth]{assets/PICs/xgregorm_sumo_acosta.png}
 \caption{Publikovaný scenár Bologna Acosta \cite{bieker2015bologna} v SUMO v 20. s simulácie: doplnené budovy mimo vozovky, 16 cestných jednotiek pri semaforizovaných križovatkách (oranžové body) a vozidlá (žlté, zväčšené štvornásobne). Vlastný záber zo \texttt{sumo-gui}.}\label{fig:p4.acosta}
 \end{figure}
-
-\section{Úpravy prevzatého softvéru}\label{sec:p4.8}
-
-Pri tvorbe prostredia bolo nutné opraviť niekoľko chýb v prevzatom softvéri. Opravy sú uvedené len stručne, pretože nie sú vedeckým prínosom práce. Bez nich by však výsledky neboli platné. Úplný zoznam zmien, postup prekladu a overenia je v technickej dokumentácii (príloha~\ref{app:tech}).
-
-\begin{table}[H]
-\centering
-\footnotesize
-\renewcommand{\arraystretch}{1.2}
-\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
-\hline
-Komponent & Problém & Riešenie \\ \hline
-aplikácie V2I ms-van3t & vozidlá vzniknuté v rovnakom okamihu vysielali CAM synchronizovane (rovnaká počiatočná hodnota generátora náhodných čísel) a kolidovali & náhodný posun cez generátor ns-3, ako v iných aplikáciách autorov \\ \hline
-GeoNetworking ms-van3t & únik pamäte: zoznamy CBR v tabuľke polôh rástli s každým prijatým paketom & ukladajú sa len pri zapnutom module DCC autorov \\ \hline
-5G-LENA, MAC & pri viac než 255 zariadeniach sa 8-bitové zdrojové ID v SCI opakovalo & plné ID sa prenáša ako značka paketu \\ \hline
-5G-LENA, RRC & prijímací kanál sidelinku sa vkladal do zlej tabuľky & oprava tabuľky \\ \hline
-5G-LENA, PHY & vysielanie počas dobiehajúceho príjmu ukončilo simuláciu & príjem sa predčasne ukončí (half-duplex) \\ \hline
-5G-LENA, sieťové zariadenie & poškodený paket ukončil simuláciu & paket sa zahodí a započíta \\ \hline
-LTE RRC (ns-3) & neskoré správy RRC pre zrušený kontext UE pri odovzdaní ukončili simuláciu & správy sa zahodia a započítajú \\ \hline
-meranie PRR v ms-van3t & poloha odosielateľa z tabuľky polôh starej až 1 s & vlastné meranie s polohami zo SUMO \\ \hline
-riadenie semaforov (trafficManager) & každá RSU riadila všetky semafory v meste a RSU si ich navzájom prepínali; pri prázdnej križovatke delenie 0/0 zacyklilo simuláciu & každá RSU riadi len semafor svojej križovatky; prázdna križovatka sa neprepočítava \\ \hline
-802.11p v ms-van3t & broadcast išiel 3 Mbit/s bez ohľadu na nastavenú rýchlosť, prah detekcie $-$82 dBm & rýchlosť a prah nastaviteľné podľa EN 302 663 (časť~\ref{sec:p7.1}) \\ \hline
-\end{tabularx}
-\end{table}
-
-Každá oprava je vypínateľná alebo pri nevýskyte chyby nemení výsledok. To bolo overené referenčným behom, ktorého výstup musí po zmene zostať bit po bite rovnaký.
-

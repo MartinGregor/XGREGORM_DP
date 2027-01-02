@@ -1,0 +1,152 @@
+\clearpage
+\setcounter{page}{1}
+\renewcommand{\thepage}{B-\arabic{page}}
+\chapter{Technická dokumentácia}\label{app:pA}\label{app:tech}
+
+Príloha opisuje softvérovú časť práce: požiadavky, návrh, implementáciu, preklad a spustenie, overenie a údržbu. Zdrojové texty sú na elektronickom médiu (príloha~\ref{app:media}). Podrobný zoznam zmien v prevzatom kóde s dôvodmi a zálohami pôvodných súborov je v súbore \path{CLAUDE.md} (časť „Moje zmeny v kóde autorov“) a v priečinku \path{xgregorm_kod_zaloha/}.
+
+\section{Požiadavky}
+
+\begin{itemize}
+\item Výber technológie beží v každom vozidle samostatne a používa len informácie, ktoré vozidlo má: prijaté správy, vlastné merania záťaže kanálov a stav svojich rádií.
+\item Veľkosť správ CAM sa nesmie zmeniť a frekvencia CAM musí ostať v súlade s ETSI EN 302 637-2.
+\item Bez zapnutia nových volieb sa simulácia musí správať bit po bite rovnako ako pred zmenou (kontrolný beh, časť~\ref{sec:tech-overenie}).
+\item Výsledky musia byť reprodukovateľné: každá séria je opísaná súborom JSON s voľbami a počiatočnými hodnotami náhodných čísel a každý beh ukladá úplný výpis.
+\end{itemize}
+
+\section{Návrh}
+
+Vozidlo má tri rozhrania (802.11p, NR-V2X sidelink, LTE). Služby ETSI (CA, CP) generujú správy ako u autorov VaN3Twin. Pod vrstvu GeoNetworking je vložený prepínač ciest (\path{xgregorm-hybrid-socket.h}), ktorý každý paket odošle zvolenými rozhraniami a do poľa Reserved základnej hlavičky GeoNetworking zapíše poradové číslo a značku technológie. Príjem z 802.11p a NR prechádza klientom vozidla, ktorý značku prečíta a odovzdá ju jadru metódy (\path{xgregorm-qos-core.h}). Jadro je napísané v C++17 bez závislosti od ns-3, preto ho rovnako používa aj aplikácia v OMNeT++. Klient raz za sekundu (pri rýchlej reakcii každých 100 ms) zavolá rozhodnutie jadra a nastaví hlavnú technológiu prepínača. Merania pre vyhodnotenie (\path{xgregorm-stats.h}) čítajú polohy zo SUMO a nijako neovplyvňujú správanie siete.
+
+\section{Implementácia}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\caption{Hlavné súčasti vlastnej implementácie.}\label{tab:impl}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.3cm}|>{\raggedright\arraybackslash}p{5.4cm}|>{\raggedright\arraybackslash}X|}
+\hline
+Súčasť & Súbor & Opis \\ \hline
+jadro metódy & \path{src/automotive/model/Applications/xgregorm-qos-core.h} & C++17 bez závislosti od simulátora: záznam CAM, uzavretie, chýbajúce poradové čísla, zabúdanie, relatívne oneskorenie, rozhodnutie Q, QF, PX \\ \hline
+klient vozidla & \path{trafficManagerClient80211p.cc/.h} & volanie jadra, skúšky, CPM-Q, porovnávacie metódy KH, LD, DICART, bandit, stromy \\ \hline
+prepínač ciest & \path{xgregorm-hybrid-socket.h} & soket pod GeoNetworking, značkovanie, DCC 802.11p, limit CR pre NR, výpadky technológií \\ \hline
+scenár ns-3 & \path{src/automotive/examples/xgregorm-hybrid.cc} & hybridná sieť, mestský kanál a budovy, koexistencia, pozadie SPATEM/MAPEM/CPM, telefóny a okolie, merania \\ \hline
+merania & \path{xgregorm-stats.h} & skutočné PRR, uplink, vek informácie, PRR po vozidlách, informácia v križovatke, záťaž technológií \\ \hline
+naučené stromy & \path{xgregorm-gbm.h}, \path{xgregorm_gbm_export.py} & vyhodnotenie stromov GBM vo vozidle \\ \hline
+generátor scenárov & \path{xgregorm_gen_scenario.py} & mapy, budovy, RSU, spustenie a súhrn behu \\ \hline
+import scenárov & \path{xgregorm_import_scenario.py} & prehranie publikovaného scenára SUMO do zvoleného času \\ \hline
+OMNeT++ & \path{xgregorm_omnet/} & aplikácia CAM s dvoma rádiami, mestský kanál, porovnávací skript \\ \hline
+vyhodnotenie & \path{xgregorm_pair.py}, \path{xgregorm_eval.py}, \path{xgregorm_gap_eval.py}, \path{xgregorm_car_eval.py} & párové porovnanie, podiel dosiahnuteľného zisku, metriky po vozidlách \\ \hline
+spúšťač sérií & \path{xgregorm_logs/xgregorm_series.py} & spúšťanie sérií podľa JSON, pokračovanie po prerušení \\ \hline
+\end{tabularx}
+\end{table}
+
+
+\section{Inštalácia a preklad}
+
+Prostredie beží na Ubuntu 24.04 (aj vo WSL2). Potrebné sú SUMO 1.18.0 preložené zo zdrojových textov v režime Release (verzia z balíčkov Ubuntu má zapnuté kontroly a padá), knižnica gRPC 1.60.0, ktorú vyžaduje konfigurácia VaN3Twin, a prekladač C++ s CMake. Postup prenosu na iný počítač je v súbore \path{xgregorm_PRENOS_NA_NOVY_PC.md}.
+
+{\small\begin{verbatim}
+cd ns-3-dev
+CXXFLAGS="-include cstdint" ./ns3 configure --build-profile=optimized \
+   --enable-examples --disable-python --disable-werror
+./ns3 build            # po kazdej zmene C++; priecinok build/ nemazat
+\end{verbatim}}
+
+\section{Používanie}
+
+Všetky scenáre generuje a spúšťa skript \path{xgregorm_gen_scenario.py}. Vypíše súhrn behu a riadky s meraniami \texttt{XGREGORM-*}. Príklady:
+
+{\small\begin{verbatim}
+# kontrolny beh (30 vozidiel, 20 s)
+python3 xgregorm_gen_scenario.py --vehicles 30 --sim-time 20 \
+   --run hybrid --name OVER
+# navrhovana metoda Q s CPM-Q, mesto 140 vozidiel, plna konfiguracia
+python3 xgregorm_gen_scenario.py --map city-center \
+   --vehicles 140 --run hybrid \
+   --channel urban ... --clean 1 --init-main 2 \
+   --qos-rat 1 --probe-hz 0.5 --cpm-q 1
+# seria podla specifikacie JSON (hotove behy preskoci)
+bash xgregorm_logs/xgregorm_chain.sh meno xgregorm_logs/d280.json
+# parove porovnanie dvoch konfiguracii
+python3 xgregorm_pair.py "A=xgregorm_logs/qred/QTR15" \
+   "B=xgregorm_logs/mixp/MIXP" 201-205
+\end{verbatim}}
+
+Úplné voľby každej série sú v súboroch \path{xgregorm_logs/<seria>.json}, prehľad volieb a príkladov je v \path{CLAUDE.md} (časť „Ako sa pracuje“). Kódy politík sú v prílohe~\ref{app:pB}, základné parametre v prílohe~\ref{app:pC}.
+
+\section{Overenie}\label{sec:tech-overenie}
+
+Po každej zmene kódu sa spustil kontrolný beh (30 vozidiel, 20 s, bez nových volieb) a porovnal sa s referenciou: počet očakávaných a prijatých CAM \path{XGREGORM-V2V,EXP:2129,RX:2129}, rovnaké hodnoty bez skúšok a počet a veľkosť rámcov 802.11p \path{WIFIFRAMES,N:2966,BYTES:323086}. Zhoda znamená, že zmena bez zapnutia novej voľby správanie nezmenila. Nové voľby sa overovali krátkymi behmi s výpismi (napríklad počty kópií, prepnutí a skúšok) a kontrolou dodržania odstupov CAM podľa ETSI (\texttt{XGREGORM-GAP}). Opravy chýb prevzatého softvéru sa overili zopakovaním behu, ktorý predtým padal. Rovnaký scenár v OMNeT++ s Veins slúžil ako nezávislá kontrola modelu 802.11p a poradia politík (časť~\ref{sec:p7.10}).
+
+\section{Údržba a rozšírenie}
+
+Všetky vlastné miesta v prevzatom kóde sú označené komentárom \texttt{xgregorm} a zálohy pôvodných súborov sú v \path{xgregorm_kod_zaloha/}. Zmeny v moduloch, ktoré repozitár nesleduje (\path{src/lte}, \path{src/buildings}, \path{src/spectrum}), sú uložené ako rozdielové súbory v tom istom priečinku. Novú politiku výberu stačí doplniť do jadra \path{xgregorm-qos-core.h} a do klienta vozidla ako atribút s predvolenou hodnotou, ktorá zachová pôvodné správanie, a pridať voľbu do skriptu. Novú sériu opisuje nový súbor JSON. Chyby nájdené v prevzatom softvéri (VaN3Twin, 5G-LENA, ns-3 LTE) je vhodné nahlásiť ich autorom.
+
+\clearpage
+\setcounter{page}{1}
+\renewcommand{\thepage}{C-\arabic{page}}
+\chapter{Prehľad politík}\label{app:pB}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+\hline
+Kód & Politika \\ \hline
+FW / FN & len 802.11p / len NR-V2X \\ \hline
+MIX & náhodne 50/50, bez zmeny \\ \hline
+MIXP & MIX + skúšky 0,5 Hz ako pri Q \\ \hline
+MIXPR15 & MIXP + kópia do kanála so záťažou pod 0,15, bez výberu \\ \hline
+ALL & každá CAM všetkými technológiami \\ \hline
+Q & výber podľa nameranej kvality (navrhovaná metóda) \\ \hline
+QF & Q + rýchla reakcia na prudký pokles \\ \hline
+QT & Q + CPM podľa kvality \\ \hline
+QTR15 & QT + kópia CAM do kanála so záťažou pod 0,15 (odporúčaná konfigurácia v meste) \\ \hline
+QFT & Q + rýchla reakcia + CPM podľa kvality \\ \hline
+QC & Q + kópia pre susedov s inou výbavou \\ \hline
+PX & Q + predikcia z mapy s kontrolou čerstvosti \\ \hline
+PM & predikcia z mapy bez kontroly \\ \hline
+GS & predikcia naučenými stromami GBM \\ \hline
+B, B2 & kontextový bandit, s obmedzenými / plnými skúškami \\ \hline
+O0, O3, O8 & orákulum s dokonalou znalosťou zón, výhľad 0 / 3 / 8 s \\ \hline
+KH & Khalid a kol. 2024, rozhodovací strom \\ \hline
+LD & Mir a kol. 2015, podľa záťaže kanála \\ \hline
+DCX & DICART, Karoui a kol. 2022, TOPSIS s kontrolnými správami \\ \hline
+I1–I6 & jednoduché pravidlá bez merania (časť~\ref{sec:p6.6}) \\ \hline
+\end{tabularx}
+\end{table}
+
+
+\clearpage
+\setcounter{page}{1}
+\renewcommand{\thepage}{D-\arabic{page}}
+\chapter{Parametre základnej konfigurácie}\label{app:pC}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+\hline
+Parameter & Hodnota \\ \hline
+mapa & city-center, 9 križovatiek so semaforom, 3 pruhy, 9 RSU \\ \hline
+vozidlá & 140 (citlivosť 70, 280, 1000) \\ \hline
+dĺžka behu / meranie od & 120 s / 30 s \\ \hline
+802.11p & 5900 MHz, 10 MHz, 6 Mbit/s, 23 dBm, prah $-$88 dBm, Nakagami \\ \hline
+NR-V2X & 5885 MHz, 20 MHz, režim 2, 23 dBm, MCS 14, šumové číslo 9 dB \\ \hline
+LTE & 1 bunka, 10 MHz (50 PRB), UMa, UE 23 dBm \\ \hline
+kanál & 3GPP TR 37.885 V2V Urban s budovami, obnova stavu 100 ms; LTE TR 38.901 UMa \\ \hline
+správy & CAM (EN 302 637-2), CPM 100 \% vozidiel, SPATEM 10 Hz, MAPEM 1 Hz, podpis (model veľkosti) \\ \hline
+riadenie zahltenia & DCC reaktívne (TS 102 687), limit CR (TS 103 574) \\ \hline
+koexistencia & áno, ACLR 30 dB, CCA podľa energie $-$65 dBm \\ \hline
+telefóny & 50 \% vozidiel, 20 kbit/s \\ \hline
+Q & rozpočet 100 ms, uzavretie 200 ms, $\tau$ = 2 s, rezerva $m$ = 0,05, perióda 1 s, pravdepodobnosť zisk/0,4, skúšky 0,5 Hz, prah zahltenia 0,3 \\ \hline
+QF & krátke okno 0,5 s, pokles 0,15, aspoň 5 CAM, kontrola 100 ms \\ \hline
+PX & bunky 20 $\times$ 20 m, $\tau$ mapy 30 s, horizont 1–3 s, tolerancia súhlasu 0,15 \\ \hline
+\end{tabularx}
+\end{table}
+
+

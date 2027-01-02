@@ -1,0 +1,46 @@
+\chapter{Technické podrobnosti pre praktickú časť}\label{chap:p1}
+
+Technológie 802.11p, LTE-V2X a NR-V2X, komunikačné modely a základné metriky opisujú kapitoly~\ref{chap:a3} a~\ref{chap:a4}. Táto kapitola dopĺňa len podrobnosti, na ktorých stojí návrh metódy a simulačné prostredie: aké správy vozidlá posielajú, ako presne fungujú jednotlivé technológie, ako sa riadi zahltenie kanála a ako sa technológie navzájom rušia.
+
+\section{Správy a ich zabezpečenie}\label{sec:p1.1}
+
+V Európe popisujú komunikáciu vozidiel normy ETSI. Správy vytvára vrstva služieb, nad ňou bežia aplikácie a pod ňou sieťová vrstva GeoNetworking, ktorá doručuje správy podľa polohy, napríklad všetkým vozidlám v okolí \cite{SystemStandard} \cite{etsi_en302636_4_1}. V práci sa používajú tieto správy:
+
+\begin{itemize}
+\item \textbf{CAM (Cooperative Awareness Message)} \\
+Pravidelná správa o polohe, rýchlosti, smere a stave vozidla \cite{etsi_en302637_2}. Vozidlo ju pošle, keď sa od poslednej správy posunulo o viac než 4 m, zmenilo smer o viac než 4\textdegree{} alebo rýchlosť o viac než 0,5 m/s, najskôr však po 100 ms a najneskôr po 1 s. V meste tak vozidlo posiela 1 až 10 správ CAM za sekundu, v simuláciách tejto práce priemerne 3,4. Doručenie CAM je hlavnou metrikou práce.
+
+\item \textbf{CPM (Collective Perception Message)} \\
+Správa so zoznamom objektov, ktoré zachytili senzory vozidla, napríklad iné vozidlá alebo chodci \cite{etsi_ts103324}. Vozidlo každých 100 ms kontroluje, či má objekt do správy zaradiť. CPM je oveľa väčšia než CAM, pretože rastie s počtom objektov.
+
+\item \textbf{SPATEM a MAPEM} \\
+Posiela ich cestná jednotka pri semafore \cite{etsi_ts103301}. SPATEM nesie aktuálnu fázu semafora a čas do jej zmeny (zvyčajne 10-krát za sekundu), MAPEM tvar križovatky a jej jazdné pruhy (zvyčajne raz za sekundu).
+\end{itemize}
+
+Každá správa je podpísaná \cite{etsi_ts103097}. Podpis pridá k správe odtlačok certifikátu a raz za sekundu celý certifikát. Pri malých správach ako CAM tak podpis výrazne zvyšuje záťaž kanála.
+
+\section{Podrobnosti o 802.11p}\label{sec:p1.2}
+
+Európska verzia 802.11p sa označuje ITS-G5 \cite{ieee80211_2020} \cite{etsi_en302663}. Pracuje v pásme 5,9 GHz v kanáloch so šírkou 10 MHz a na hlavnom kanáli má predvolenú rýchlosť 6 Mbit/s \cite{etsi_en302663}. Stanica pred vysielaním počúva, a ak je kanál voľný, vysiela. Správy pre všetkých v okolí sa nepotvrdzujú ani neopakujú, takže stratená správa sa už nedoručí. V prázdnom kanáli je oneskorenie zlomok milisekundy. Pri vyššej záťaži však pribúdajú kolízie, najmä keď sa dve stanice navzájom nepočujú a vysielajú naraz k tretej.
+
+\section{Podrobnosti o NR-V2X}\label{sec:p1.3}
+
+NR-V2X prenáša dáta priamo medzi vozidlami cez rozhranie nazývané sidelink \cite{molina2017ltev} \cite{5GNRV2X}. V režime 2, ktorý práca používa, si vozidlo samo vyberá časť kanála, v ktorej bude vysielať, bez riadenia zo základňovej stanice. Norma predpokladá, že vozidlo pri výbere sleduje rezervácie ostatných a vyhýba sa im. Používaný model 5G-LENA \cite{patriciello2019lena} \cite{ali2021nrv2x} však v konfigurácii VaN3Twin vyberá náhodne, preto pri veľa vozidlách dochádza ku kolíziám. Oproti 802.11p má NR-V2X lepšie kódovanie a citlivejší prijímač, takže zvyčajne dosiahne ďalej. O koľko, závisí od modelu kanála a nastavenia \cite{molina2020comparison} \cite{naik2019v2x}.
+
+\section{Mobilná sieť}\label{sec:p1.4}
+
+Cez mobilnú sieť ide správa z vozidla na základňovú stanicu a ďalej cez jadro siete na server alebo k cestnej jednotke. Okolité vozidlá by ju dostali len ďalšou cestou späť cez základňovú stanicu. V práci preto mobilná sieť slúži len na spojenie s infraštruktúrou, teda s riadením semafora, a na hlásenia do mapy kvality. Oneskorenie je v desiatkach milisekúnd a pri vyťaženej bunke rýchlo rastie, pretože bunku zdieľajú vozidlá aj ostatní používatelia, napríklad telefóny cestujúcich \cite{piro2011lte}.
+
+\section{Riadenie zahltenia}\label{sec:p1.5}
+
+Obsadenosť kanála (CBR) opisuje kapitola~\ref{chap:a4}. Keď je kanál priveľmi obsadený, doručenie klesá. Pre 802.11p preto ETSI predpisuje riadenie zahltenia DCC \cite{etsi_ts102687}. Stanica meria, aký podiel času je kanál obsadený, a podľa toho prechádza medzi stavmi Relaxed, Active a Restrictive. Čím je kanál plnší, tým dlhšie musí stanica po každom vysielaní počkať, kým smie vysielať znova. Pre priame 5G platí podobné pravidlo: pri vyššej obsadenosti smie vozidlo zaberať len menší podiel kanála \cite{etsi_ts103574}. Obsadenosť priameho 5G sa označuje SL-CBR \cite{3gpp_ts38215} a vyťaženie bunky mobilnej siete sa vyjadruje podielom použitých blokov PRB \cite{3gpp_ts36314}.
+
+\section{Vzájomné rušenie 802.11p a 5G}\label{sec:p1.6}
+
+802.11p aj priame 5G pracujú v rovnakom pásme 5,9 GHz. Ak vysielajú na tom istom alebo susednom kanáli, navzájom sa rušia. 802.11p pred cudzím signálom ustúpi a počká, kým sa kanál uvoľní. Priame 5G vysiela v pevných časových úsekoch a na 802.11p neberie ohľad. Bazzi a kol. ukázali, že na spoločnom kanáli sa dosah 802.11p výrazne zhorší, zatiaľ čo celulárnu technológiu to zasiahne len málo \cite{bazzi2020coexistence}.
+
+V Európe je pre bezpečnostné aplikácie v doprave vyhradené pásmo 5 875 až 5 935 MHz a predpisy neurčujú, ktorá technológia ho má používať \cite{eu_2020_1426}. Zvažuje sa preto buď spoločný kanál s pravidlami pre spolužitie technológií \cite{etsi_tr103766}, alebo rozdelenie pásma tak, aby mala každá technológia vlastný kanál. Do pásma môže čiastočne vyžarovať aj Wi-Fi 6E zo susedného pásma \cite{ecc_dec_20_01} \cite{eu_2021_1067}.
+
+\section{Metriky praktickej časti}\label{sec:p1.7}
+
+Základné metriky (PDR, latencia, jitter, CBR a počet prepnutí) opisuje kapitola~\ref{chap:a4}. Praktická časť používa ich spresnené verzie podľa 3GPP. Spoľahlivosť je podľa TS 22.186 podiel správ doručených do určeného času na danú vzdialenosť \cite{3gpp_ts22186}. Práca používa limit 100 ms, ktorý zodpovedá správam o polohe. Hlavnou metrikou je PRR (packet reception ratio) podľa TR 37.885 \cite{3gpp_tr37885}. Na rozdiel od PDR, ktoré počíta doručené pakety, PRR pri každej odoslanej správe zisťuje, koľko vozidiel v okruhu ju prijalo, čo zodpovedá správam vysielaným všetkým v okolí. Pomocné metriky sú čas medzi dvoma prijatými správami od toho istého vozidla (PIR) a vek informácie (AoI) \cite{kaul2012aoi}, teda ako stará je najnovšia správa, ktorú má príjemca o odosielateľovi. Pre riadenie semafora a pre bezpečnosť v križovatke je vek informácie názornejší než samotné PRR.
