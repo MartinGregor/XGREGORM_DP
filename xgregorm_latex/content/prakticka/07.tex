@@ -183,7 +183,7 @@ Kombinácie. QFT (Q + QF + CPM-Q) zlepší CPM vo všetkých scenároch a v zón
 
 \section{Porovnanie s metódami z literatúry}\label{sec:p7.8}
 
-Metódy KH \cite{khalid2024hybrid}, LD \cite{mir2015qosrat} a DICART \cite{karoui2022dicart}, opísané v častiach~\ref{sec:aMir} až~\ref{sec:aKhalid}, boli implementované v tom istom prostredí a bežali na tých istých seedoch ako Q. Všetky používajú len informácie dostupné vozidlu.
+Metódy KH \cite{khalid2024hybrid}, LD \cite{mir2015qosrat} a DICART \cite{karoui2022dicart}, opísané v častiach~\ref{sec:aMir} až~\ref{sec:aKhalid}, boli implementované v tom istom prostredí a bežali s tými istými počiatočnými hodnotami náhodných čísel ako Q. Všetky používajú len informácie dostupné vozidlu.
 
 \begin{itemize}
 \item KH zachováva prahy z článku (125 a 250 m, okno 5 s). Limit oneskorenia je 100 ms ako pri Q, článok odporúča nastaviť ho podľa aplikácie. Vetva „len Uu“ používa NR, pretože CAM cez LTE v našej architektúre dostane len RSU.
@@ -305,7 +305,7 @@ Presnosť hodín. Ak má každá stanica hodiny posunuté o náhodnú hodnotu so
 
 \section{Overenie v druhom simulátore}\label{sec:p7.10}
 
-Aby sa vylúčilo, že výsledok je artefaktom modelov ns-3, rovnaký scenár (tá istá mapa, trasy a seedy SUMO) bol implementovaný v OMNeT++ 6 s rámcom Veins 5.2 \cite{varga2008omnet} \cite{Standards2}. Veins nemá model NR-V2X, preto vozidlo používa dve 802.11p rádiá na oddelených kanáloch a druhé zastupuje NR. Kanál je vlastná implementácia mestského modelu TR 37.885 s budovami a kvalitu aj rozhodnutie počíta ten istý kód jadra metódy ako v ns-3. Samotné 802.11p sa v oboch simulátoroch zhodovalo (PRR do 100 m 0,936 a 0,929, po vzdialenostiach do 0,01 až 0,02).
+Aby sa vylúčilo, že výsledok je artefaktom modelov ns-3, rovnaký scenár (tá istá mapa, trasy a počiatočné hodnoty náhodných čísel SUMO) bol implementovaný v OMNeT++ 6 s rámcom Veins 5.2 \cite{varga2008omnet} \cite{Standards2}. Veins nemá model NR-V2X, preto vozidlo používa dve 802.11p rádiá na oddelených kanáloch a druhé zastupuje NR. Kanál je vlastná implementácia mestského modelu TR 37.885 s budovami a kvalitu aj rozhodnutie počíta ten istý kód jadra metódy ako v ns-3. Samotné 802.11p sa v oboch simulátoroch zhodovalo (PRR do 100 m 0,936 a 0,929, po vzdialenostiach do 0,01 až 0,02).
 
 \begin{table}[H]
 \centering
